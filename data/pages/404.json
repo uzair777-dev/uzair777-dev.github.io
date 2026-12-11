@@ -1,0 +1,32 @@
+{
+  "type": "404",
+  "title": "Page not found",
+  "heading": "404",
+  "asked": "You asked for <censor>{path}</censor>.",
+  "lines": [
+    "Oops! The page you're looking for doesn't exist, has been removed, or is temporarily unavailable. Or you're plain stupid."
+  ],
+  "links": [
+    {
+      "text": "Back to the cover sheet",
+      "link": "home"
+    },
+    {
+      "text": "Read devLOGS",
+      "link": "/devlogs/"
+    }
+  ],
+  "clippy": {
+    "say": "It looks like you're lost. Would you like help? I've been lost since 2007. <span aria-hidden=\"true\">👉👈</span>",
+    "options": [
+      {
+        "label": "Take me to the cover sheet",
+        "page": "home"
+      },
+      {
+        "label": "Read devLOGS instead",
+        "href": "/devlogs/"
+      }
+    ]
+  }
+}

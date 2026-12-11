@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /devlogs/editor.html
-Disallow: /test_*.html
-
-Sitemap: https://uzairshaikh.pages.dev/sitemap.xml

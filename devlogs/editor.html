@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Editorial Custom XML composer and live preview studio for Uzair Shaikh's devLOGS.">
     <title>devLOGS — Custom XML Composer</title>
-    <link rel="icon" type="image/png" href="/res/img/logo.png">
+    <link rel="icon" type="image/png" href="/res/img/clippy.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;800&family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" media="print" onload="this.media='all'">
@@ -31,6 +31,7 @@
         })();
     </script>
     <link rel="stylesheet" href="/styles.css">
+    <script src="/tags.js"></script>
     <script src="/theme-engine.js" defer></script>
     <style>
         /* ═══════════════════════════════════════════════════════════
@@ -861,7 +862,7 @@
         <!-- Compose Pane -->
         <section class="editor-pane" aria-label="Compose devlog entry">
             <div class="pane-header">
-                <span class="pane-title"><span class="pane-title-index">01</span> Compose</span>
+                <span class="pane-title">Compose</span>
                 <span class="pane-meta" id="compose-stats">0 words · 1 min read</span>
             </div>
             <div class="pane-body">
@@ -961,7 +962,7 @@
         <!-- Preview & Custom XML Output Pane -->
         <section class="preview-pane" aria-label="Live preview and Custom XML output">
             <div class="pane-header">
-                <span class="pane-title"><span class="pane-title-index">02</span> Live Preview</span>
+                <span class="pane-title">Live Preview</span>
                 <div class="pane-header-actions">
                     <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-xml-2">Copy Custom XML</button>
                     <button type="button" class="btn btn-secondary btn-sm" id="btn-download-xml-2">Download</button>
@@ -979,7 +980,7 @@
 
                 <div class="xml-output-section" id="xml-output-section" style="display:none;">
                     <div class="xml-header">
-                        <span class="pane-title"><span class="pane-title-index">03</span> Custom XML Snippet (insert into logs.xml)</span>
+                        <span class="pane-title">Custom XML Snippet (insert into logs.xml)</span>
                         <span class="xml-status" id="xml-status">Valid Custom XML</span>
                     </div>
                     <pre class="xml-output" id="xml-output"></pre>
@@ -1002,35 +1003,11 @@
         let toastTimer = null;
         let existingEntries = [];
 
-        const GLITCH_FONT_NAMES = [
-            'glitch-font-0', 'glitch-font-1', 'glitch-font-2', 'glitch-font-3',
-            'glitch-font-4', 'glitch-font-5', 'glitch-font-6'
-        ];
-        const GLITCH_CHAR_POOL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-_=+';
-        const FONT_CACHE_NAME = 'devlogs-glitch-fonts-v1';
+        const GLITCH_FONT_NAMES = Tags.fonts;
+        const GLITCH_CHAR_POOL = Tags.pool;
         let glitchShimmerTimer = null;
 
-        async function loadGlitchFonts() {
-            const files = [
-                '/data/fonts/font-0.ttf', '/data/fonts/font-1.ttf',
-                '/data/fonts/font-2.otf', '/data/fonts/font-3.otf',
-                '/data/fonts/font-4.ttf', '/data/fonts/font-5.ttf',
-                '/data/fonts/font-6.otf'
-            ];
-            let cache = null;
-            try { cache = await caches.open(FONT_CACHE_NAME); } catch (_) {}
-
-            await Promise.allSettled(files.map(async (file, i) => {
-                const name = GLITCH_FONT_NAMES[i];
-                if (cache) {
-                    const cached = await cache.match(file);
-                    if (!cached) await cache.add(file);
-                }
-                const face = new FontFace(name, `url(${file})`, { display: 'swap' });
-                await face.load();
-                document.fonts.add(face);
-            }));
-        }
+        function loadGlitchFonts() { Tags.loadFonts(); return Promise.resolve(); }
 
         function startPreviewGlitchLoop() {
             if (glitchShimmerTimer) {
@@ -1243,68 +1220,9 @@
             }
         }
 
-        function renderGlitchText(text, intensity) {
-            if (!text || text.trim().length === 0) {
-                const len = Math.floor(Math.random() * 5) + 3;
-                text = Array.from({ length: len }, () => GLITCH_CHAR_POOL[Math.floor(Math.random() * GLITCH_CHAR_POOL.length)]).join('');
-            }
-            // Photosensitive-safe period (>= 0.85s / < 1.2 Hz, strictly below 3 Hz WCAG threshold)
-            const speed = Math.max(0.85, 1.45 - intensity * 0.055);
-            const spans = text.split('').map(ch => {
-                if (/\s/.test(ch)) return ' ';
-                const display = escHtml(GLITCH_CHAR_POOL[Math.floor(Math.random() * GLITCH_CHAR_POOL.length)]);
-                const font = GLITCH_FONT_NAMES[Math.floor(Math.random() * GLITCH_FONT_NAMES.length)];
-                const fontCSS = `font-family:'${font}',monospace;`;
-                return `<span class="glitch-char" style="${fontCSS}--glitch-speed:${speed}s;">${display}</span>`;
-            }).join('');
-            return `<span class="glitch-container" title="Custom XML glitch effect">${spans}</span>`;
-        }
 
         // ── Content Processing (mirrors /devlogs/index.js Custom XML parser) ──
-        function processContentPreview(content) {
-            if (!content.trim()) return '';
-
-            content = content.replace(/<(img|input|source|embed|area|col|track)\s+([^>]*?)\/>/gi, '<$1 $2>');
-            content = content.replace(/<(br|hr|wbr)\s*\/>/gi, '<$1>');
-
-            // Multi-line full censor
-            content = content.replace(/<censor>([\s\S]*?)<\/censor>/gi, (_m, p1) =>
-                `<span class="censor-text" aria-label="Redacted text">${'█'.repeat(p1.replace(/\s+/g, ' ').length)}</span>`
-            );
-
-            // Multi-line partial censor
-            content = content.replace(/<PCensor>([\s\S]*?)<\/PCensor>/gi, (_m, p1) => {
-                return p1.split(/(\s+)/).map(token => {
-                    if (/^\s+$/.test(token) || token.length <= 2) return token;
-                    if (token.length === 3) return token[0] + '*' + token[2];
-                    const secondToLast = token.length - 2;
-                    return token.split('').map((ch, i) => (i === 0 || i === secondToLast) ? ch : '*').join('');
-                }).join('');
-            });
-
-            // Multi-line & self-closing glitch (real custom glitch fonts + safe jitter matching /devlogs/ reader)
-            content = content.replace(/<glitch(?:\s+intensity="(\d+)")?\s*>([\s\S]*?)<\/glitch>/gi, (_m, int, txt) => {
-                const level = int ? Math.min(Math.max(parseInt(int, 10), 2), 10) : 5;
-                return renderGlitchText(txt, level);
-            });
-            content = content.replace(/<glitch(?:\s+intensity="(\d+)")?\s*\/>/gi, (_m, int) => {
-                const level = int ? Math.min(Math.max(parseInt(int, 10), 2), 10) : 5;
-                return renderGlitchText('', level);
-            });
-
-            // Strip script tags & inline event handlers in preview
-            const tmp = document.createElement('div');
-            tmp.innerHTML = content;
-            tmp.querySelectorAll('script, iframe, object, embed').forEach(node => node.remove());
-            tmp.querySelectorAll('*').forEach(el => {
-                Array.from(el.attributes).forEach(attr => {
-                    if (attr.name.toLowerCase().startsWith('on')) {
-                        el.removeAttribute(attr.name);
-                    }
-                });
-            });
-            return tmp.innerHTML;
-        }
+        function processContentPreview(content) { return Tags.render(content); }
 
         // ── Generate XML ──
         function escapeCdata(str) {

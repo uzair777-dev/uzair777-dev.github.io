@@ -2,9 +2,9 @@
   "type": "about",
   "title": "About Me",
   "content": [
-    "Hello! I'm a passionate Linux developer with a heart to learn stuff. I love turning complex problems into simple, beautiful, and intuitive solutions. I'm a quick learner and I'm always looking for new challenges and opportunities to grow.",
-    "My journey in cybersecurity related stuff started during my computer science studies, where I discovered my passion for creating digital experiences that make a difference. Since then, I've worked with various technologies and frameworks, always staying up-to-date with the latest industry trends.",
-    "When I'm not coding, you can find me contributing to open-source projects, reading technical blogs, or exploring new technologies. I believe in continuous learning and sharing knowledge with the developer community."
+    "I'm Uzair, a Computer Science & Engineering student at Mumbai University (Blockchain, IoT and Cybersecurity), and I live in Linux, mostly Fedora and Ubuntu.",
+    "I build the tools I wish I had. Wrench is a Git GUI for Linux, because Electron clients eat RAM for breakfast. Virtual Gamepads Plus is my overhaul of an old project that turns your phone into a controller, because I'm a broke student and controllers aren't free.",
+    "What I actually care about: Linux internals, security tooling, digital forensics, and making stuff accessible. This website runs on JSON files and stubbornness. Turn any sheet over to see."
   ],
   "featured": [
     {
@@ -27,12 +27,20 @@
     {
       "name": "Python",
       "level": "Advanced",
-      "icon": "res/svg/python.svg"
+      "icon": "res/svg/python.svg",
+      "proof": {
+        "label": "Wrench",
+        "href": "https://github.com/uzair777-dev/Wrench"
+      }
     },
     {
       "name": "Linux",
       "level": "Advanced",
-      "icon": "res/svg/linux.svg"
+      "icon": "res/svg/linux.svg",
+      "proof": {
+        "label": "Virtual Gamepads Plus",
+        "href": "https://github.com/uzair777-dev/Virtual-gamepads-plus"
+      }
     },
     {
       "name": "Github",
@@ -47,14 +55,17 @@
     {
       "name": "Git",
       "level": "Advanced",
-      "icon": "res/svg/git.svg"
+      "icon": "res/svg/git.svg",
+      "proof": {
+        "label": "Wrench",
+        "href": "https://github.com/uzair777-dev/Wrench"
+      }
     },
     {
       "name": "SQL",
       "level": "Intermediate",
       "icon": "res/svg/sql.svg"
     },
-    
     {
       "name": "AWS",
       "level": "Intermediate",
@@ -73,7 +84,11 @@
     {
       "name": "NodeJS",
       "level": "Basic",
-      "icon": "res/svg/node-js.svg"
+      "icon": "res/svg/node-js.svg",
+      "proof": {
+        "label": "Virtual Gamepads Plus",
+        "href": "https://github.com/uzair777-dev/Virtual-gamepads-plus"
+      }
     },
     {
       "name": "Docker",
@@ -85,5 +100,26 @@
       "level": "Basic",
       "icon": "res/svg/cisco.svg"
     }
-  ]
+  ],
+  "headings": {
+    "featured": "What I bring",
+    "skills": "What I use"
+  },
+  "proofText": "see {label}",
+  "clippy": {
+    "say": "I just hold the paper around here. Only job I've had since Office 2007. <span aria-hidden=\"true\">👉👈</span>",
+    "options": [
+      {
+        "label": "Where has he worked?",
+        "page": "experience"
+      },
+      {
+        "label": "Read his devLOGS",
+        "href": "/devlogs/"
+      },
+      {
+        "label": "Bye, Clippy"
+      }
+    ]
+  }
 }

@@ -4,7 +4,9 @@
   "resume": {
     "link": "/res/resume/resume.pdf",
     "insideText": "Preview PDF",
-    "outsideText": "Want a formatted PDF of my Resume?"
+    "outsideText": "Want a formatted PDF of my Resume?",
+    "downloadText": "Download PDF",
+    "sizeText": "PDF, {size}"
   },
   "work": [
     {
@@ -17,7 +19,13 @@
         "Open to collaborating on security assessments, infrastructure hardening, and automation projects",
         "Ready to contribute immediately and adapt to team workflows"
       ],
-      "technologies": ["Linux", "Bash", "Python", "Cloud", "Security"]
+      "technologies": [
+        "Linux",
+        "Bash",
+        "Python",
+        "Cloud",
+        "Security"
+      ]
     },
     {
       "title": "Back-up engineer",
@@ -25,38 +33,49 @@
       "duration": "November 2025 - December 2025",
       "location": "Mumbai, Maharashtra, India",
       "description": [
-        "Served as a backup Engineer,providing secondary support for technical operations amd issue resolution",
-        "Assisted in Systen maintainance, troubleshooting and operational support as required",
-        "Stepped in to handle technical tasks and incident management when primary engineers weren't avaliable",
-        "Worked at technical spaces of organisation like Motilal Oswal Financial Service Limited"
+        "Basically an extra set of hands for Locuz's clients.",
+        "Served as a backup engineer, providing secondary support for technical operations and issue resolution",
+        "Assisted in system maintenance, troubleshooting and operational support as required",
+        "Stepped in to handle technical tasks and incident management when primary engineers weren't available",
+        "Worked at technical spaces of organisations like Motilal Oswal Financial Services Limited"
       ],
-      "technologies": ["React", "Node.js", "AWS", "Docker", "PostgreSQL", "TypeScript"]
+      "technologies": []
     }
   ],
   "academic": [
     {
-      "title": "Under graduate Degree in Computer Science and Engineering",
+      "title": "Bachelor of Engineering in Computer Science & Engineering",
       "institution": "Mumbai University",
-      "duration": "2024 - Present",
+      "duration": "2024 – 2027 (pursuing)",
       "location": "Mumbai",
       "description": [
-        "Yet to be Graduated",
-        "Major In Cybersecurity, IOT, Block Chain",
-        "Senior project: Yet to Develop"
+        "Direct Second Year (DSE)",
+        "Major: Blockchain, IoT & Cybersecurity"
       ],
-      "technologies": ["Python", "Bash", "Linux", "Git", "Networking"]
+      "technologies": [
+        "Python",
+        "Bash",
+        "Linux",
+        "Git",
+        "Networking"
+      ]
     },
     {
       "title": "Diploma in Computer Engineering",
       "institution": "Vidyalankar Polytechnic",
-      "duration": "2021 - 2024",
+      "duration": "2021 – 2024 (completed)",
       "location": "Vadala, Mumbai",
       "description": [
         "Graduated with honors (73%)",
         "Relevant coursework: Data Structures, Algorithms, Database Systems, Software Engineering",
         "Senior project: Developed a Website that display information using python within the browser (M2ADB)"
       ],
-      "technologies": ["Java", "Python", "Bash", "C++"]
+      "technologies": [
+        "Java",
+        "Python",
+        "Bash",
+        "C++"
+      ]
     },
     {
       "title": "Standard 10th",
@@ -66,8 +85,35 @@
       "description": [
         "Passed With Total Percentage of 85%"
       ],
-      "technologies": ["Maths","Languages (English, Marathi, Hindi)","Biology","Physics", "Chemistry","History", "Geography"]
+      "technologies": [
+        "Maths",
+        "Languages (English, Marathi, Hindi)",
+        "Biology",
+        "Physics",
+        "Chemistry",
+        "History",
+        "Geography"
+      ]
     }
-  ]
+  ],
+  "headings": {
+    "work": "Work history",
+    "academic": "Education"
+  },
+  "clippy": {
+    "say": "It looks like you're checking his work history. He's a student, so it's short. Want the PDF? <span aria-hidden=\"true\">👉👈</span>",
+    "options": [
+      {
+        "label": "Open the CV (PDF)",
+        "href": "/res/resume/resume.pdf"
+      },
+      {
+        "label": "Write to him",
+        "page": "contact"
+      },
+      {
+        "label": "I'll keep reading"
+      }
+    ]
+  }
 }
-

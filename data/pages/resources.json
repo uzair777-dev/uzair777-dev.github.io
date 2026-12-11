@@ -1,7 +1,7 @@
 {
   "type": "resources",
   "title": "Resources",
-  "note1": "It will take some time to load data after clicking on any buttons. Please be patient.<br>If any of the folders are empty, they will be updated.If not updated for a while, reach out to me via my contacts.",
+  "note1": "It will take some time to load data after clicking on any buttons. Please be patient.<br>If any of the folders are empty, they will be updated. If not updated for a while, reach out to me via my contacts.",
   "folders": [
     {
       "sem": 4,
@@ -29,5 +29,25 @@
       "link": "https://drive.google.com/drive/folders/1ozAj-qsko1j5riuU4PnJFUIhoUjiQOFA?usp=sharing"
     }
   ],
-  "note2": "This are notes are just general educational purposes only, You are not authorised to redistribute them in any form or structure. "
+  "note2": "These notes are for general educational purposes only. You are not authorised to redistribute them in any form or structure.",
+  "linkText": "Open in Google Drive",
+  "newTab": "opens in a new tab",
+  "peek": {
+    "open": "Look inside here",
+    "close": "Close it",
+    "title": "{name} notes, in Google Drive",
+    "embed": "https://drive.google.com/embeddedfolderview?id={id}#list"
+  },
+  "clippy": {
+    "say": "It looks like you're studying. Would you like help? Please say no. I was in Office, not college. <span aria-hidden=\"true\">👉👈</span>",
+    "options": [
+      {
+        "label": "No, Clippy"
+      },
+      {
+        "label": "Whose notes are these?",
+        "page": "about"
+      }
+    ]
+  }
 }

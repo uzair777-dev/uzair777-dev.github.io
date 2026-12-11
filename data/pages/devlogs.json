@@ -1,0 +1,40 @@
+{
+  "type": "devlogs",
+  "title": "devLOGS",
+  "source": "/devlogs/logs.xml",
+  "tagline": "If there's a will, you'll hear my crying <br> <sub><sup>Someone with common sense:  The saying isn't like that though?</sup></sub><br> Shut up Meg",
+  "readTime": "{n} min read",
+  "back": "Back to devLOGS",
+  "copy": "Copy link",
+  "copied": "Link copied",
+  "short": "Short version: {description}",
+  "itemFile": "{file} (just the <item> for entry {id})",
+  "newer": "Newer: {title}",
+  "older": "Older: {title}",
+  "pager": "Other entries",
+  "try": {
+    "title": "Try the tags",
+    "label": "Same tags as the devlogs. Edit it and watch it redraw.",
+    "from": "1"
+  },
+  "clippy": {
+    "say": "It looks like you're reading a blog. He swears a <PCensor>freaking</PCensor> lot in these. Open one and I'll offer you the short version. <span aria-hidden=\"true\">👉👈</span>",
+    "options": [
+      {
+        "label": "Deal"
+      }
+    ]
+  },
+  "entryClippy": {
+    "say": "It looks like you're reading a devlog. Want the short version?",
+    "options": [
+      {
+        "label": "Yes, short version",
+        "action": "short"
+      },
+      {
+        "label": "No, I'm reading"
+      }
+    ]
+  }
+}

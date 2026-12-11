@@ -1,18 +1,18 @@
 {
   "type": "contact",
-  "title": "Get In Touch",
-  "description": "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out!",
+  "title": "Write to me",
+  "description": "If you're hiring, want to build something, or found a bug on this site (there's probably a few), put it on the memo. The button opens your own mail app with all of it filled in, and nothing gets stored anywhere.",
   "form": {
     "fields": [
       {
         "name": "name",
-        "label": "Name",
+        "label": "From",
         "type": "text",
         "required": true
       },
       {
         "name": "email",
-        "label": "Email",
+        "label": "Reply to",
         "type": "email",
         "required": true
       },
@@ -28,7 +28,22 @@
         "type": "textarea",
         "required": true
       }
-    ]
+    ],
+    "to": {
+      "label": "To",
+      "value": "Uzair Shaikh",
+      "email": "uzairshaikhking777@gmail.com"
+    },
+    "submit": "Open it in my mail app",
+    "mail": {
+      "subject": "{subject}",
+      "body": "{message}\n\n{name}\n{email}"
+    },
+    "errors": {
+      "required": "{label} is empty.",
+      "email": "That email address doesn't look right.",
+      "sent": "Your mail app should be open now, with the memo in it. Nothing happened? Write to {email} directly."
+    }
   },
   "social": [
     {
@@ -56,5 +71,17 @@
       "url": "https://uzairshaikh.pages.dev",
       "icon": "res/svg/internet.svg"
     }
-  ]
+  ],
+  "clippy": {
+    "say": "It looks like you're writing a letter. Would you like help?",
+    "options": [
+      {
+        "label": "Just give me his email",
+        "href": "mailto:uzairshaikhking777@gmail.com"
+      },
+      {
+        "label": "I can write a letter, Clippy"
+      }
+    ]
+  }
 }

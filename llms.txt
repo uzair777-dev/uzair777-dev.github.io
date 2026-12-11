@@ -16,8 +16,8 @@
 - [devLOGS Blog](https://uzair777-dev.github.io/devlogs/): Developer thoughts, Linux kernel notes, and project logs.
 
 ## Projects & Repositories
-- [FusionDb Repository](https://github.com/The-RJ-Studios/FusionDb): High performance database system experiments.
-- [Project-Adam-and-Eve Repository](https://github.com/Rj2537/Project-Adam-and-Eve): Collaborative software development project.
+- [Project-Adam-and-Eve Repository](https://github.com/Rj2537/Project-Adam-and-Eve): A whole penetration testing suite supported by AI models. Rj2537's repo; Uzair contributed.
+- [Wrench Repository](https://github.com/uzair777-dev/Wrench): The open-source, Linux-native Git GUI with Sublime-class speed and undo that stays plain Git.
 - [Virtual Gamepads Plus Repository](https://github.com/uzair777-dev/Virtual-gamepads-plus): Virtual gamepad input utility.
 - [Habit Tracker Repository](https://github.com/uzair777-dev/habit_tracker): Personal productivity and habit tracking application.
 - [Portfolio Source Code Repository](https://github.com/uzair777-dev/uzair777-dev.github.io): Source code for this portfolio website.
