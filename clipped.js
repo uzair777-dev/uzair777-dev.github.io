@@ -139,31 +139,28 @@
   };
   setInterval(function () { if (root.hasAttribute('data-light') && root.getAttribute('data-light') !== lightNow()) C.look(); }, 60000);
 
-  // Light to dark is a camera move: it rises off the desk (everything shrinks), then tilts up to the blackboard on the wall.
-  // Dark to light plays it backwards. Reduced motion or no View Transitions: instant.
-  var camBusy = false, P = 'perspective(1400px) ';
-  var AWAY = [[0, 'translateY(0) rotateX(0deg) scale(1)'], [.42, 'translateY(0) rotateX(0deg) scale(.68)'], [1, 'translateY(115%) rotateX(58deg) scale(.68)']];
-  var ARRIVE = [[0, 'translateY(-115%) rotateX(-58deg) scale(.68)'], [.42, 'translateY(-115%) rotateX(-58deg) scale(.68)'],
-    [.82, 'translateY(0) rotateX(0deg) scale(.68)'], [1, 'translateY(0) rotateX(0deg) scale(1)']];
-  function frames(list, back) {
-    return (back ? list.slice().reverse() : list).map(function (f) { return { offset: back ? 1 - f[0] : f[0], transform: P + f[1] }; });
-  }
-  C.camera = function (toDark, apply) {
+  // Light/dark switch: the old site's pinhole iris. Dark opens out of the button, light closes back into it.
+  // Reduced motion or no View Transitions: instant. One full-screen move at a time.
+  var irisBusy = false;
+  C.iris = function (from, toDark, apply) {
     if (C.still() || typeof document.startViewTransition !== 'function') { apply(); return; }
-    if (camBusy) return; // one full-screen move at a time
-    camBusy = true;
-    var safety = setTimeout(function () { camBusy = false; }, 1800);
-    root.setAttribute('data-cam', toDark ? 'up' : 'down');
+    if (irisBusy) return;
+    irisBusy = true;
+    var safety = setTimeout(function () { irisBusy = false; }, 3500);
+    var r = from.getBoundingClientRect(), w = W.innerWidth, h = W.innerHeight;
+    var x = r.width ? r.left + r.width / 2 : w / 2, y = r.height ? r.top + r.height / 2 : h / 2;
+    var at = 'px at ' + x + 'px ' + y + 'px)';
+    var shut = 'circle(0' + at, wide = 'circle(' + (Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) + 2) + at;
+    root.setAttribute('data-iris', toDark ? 'to-dark' : 'to-light');
     var vt = document.startViewTransition(apply);
     vt.ready.then(function () {
-      var o = { duration: 1500, easing: 'cubic-bezier(0.45, 0.05, 0.25, 1)', fill: 'both' };
-      root.animate(frames(toDark ? AWAY : ARRIVE, !toDark), Object.assign({ pseudoElement: '::view-transition-old(root)' }, o));
-      root.animate(frames(toDark ? ARRIVE : AWAY, !toDark), Object.assign({ pseudoElement: '::view-transition-new(root)' }, o));
+      root.animate({ clipPath: toDark ? [shut, wide] : [wide, shut] }, { duration: 1700, easing: 'cubic-bezier(0.45, 0.05, 0.25, 1)',
+        fill: 'both', pseudoElement: toDark ? '::view-transition-new(root)' : '::view-transition-old(root)' });
     }, function () {});
     function done() {
-      root.removeAttribute('data-cam');
+      root.removeAttribute('data-iris');
       clearTimeout(safety);
-      setTimeout(function () { camBusy = false; }, 80);
+      setTimeout(function () { irisBusy = false; }, 80);
     }
     vt.finished.then(done, done);
   };
@@ -209,7 +206,7 @@
     function tool(id, text, key, on, off) {
       var b = el('button', { class: 'tool', id: id, type: 'button', text: text, onclick: function () {
         var v = root.getAttribute('data-' + key) === on ? off : on;
-        if (key === 'theme') C.camera(v === 'dark', function () { C.look(key, v); });
+        if (key === 'theme') C.iris(b, v === 'dark', function () { C.look(key, v); });
         else C.look(key, v);
       } });
       function sync() { b.setAttribute('aria-pressed', String(root.getAttribute('data-' + key) === on)); }
@@ -218,7 +215,14 @@
       return b;
     }
     var dark = tool('t-theme', ui.dark, 'theme', 'dark', 'light');
-    dark.setAttribute('aria-label', ui.darkName);
+    function darkText() { // the button says what it does next, in his words
+      var d = root.getAttribute('data-theme') === 'dark';
+      dark.textContent = d ? ui.light : ui.dark;
+      dark.setAttribute('aria-label', d ? ui.lightName : ui.darkName);
+      dark.removeAttribute('aria-pressed');
+    }
+    C.on('look', darkText);
+    darkText();
     parts.tabs = el('nav', { class: 'tabs', 'aria-label': ui.tabs }, menu.map(function (m) {
       var a = C.link(m, 'tab');
       a.setAttribute('data-page', m.page || '');
@@ -230,9 +234,41 @@
     parts.back = el('section', { class: 'back', hidden: true });
     parts.sheet = el('article', { class: 'sheet', id: 'sheet', tabindex: '-1' }, [parts.turn, parts.front, parts.back]);
     // The study desk around the clipboard: things at the edges, mostly off-screen. Listed in global.json desk.props.
-    var props = el('div', { class: 'props', 'aria-hidden': 'true' }, (desk0.props || []).map(function (p) {
-      return el('img', { class: 'prop ' + p.name, src: p.src, alt: '' });
+    // The desk (light) and the wall (dark) are one layer behind the file that scrolls slower than it, so the things
+    // on it drift past. Listed in global.json desk.props and wall.props; a prop with several src files is stacked (the clock).
+    function gone() { var n = this.closest('.prop') || this; n.remove(); } // a missing drawing leaves no broken-image box
+    function prop(p, room) {
+      if (Array.isArray(p.src)) return el('div', { class: 'prop ' + p.name, 'data-room': room },
+        p.src.map(function (s, i) { return el('img', { class: 'part p' + i, src: s, alt: '', onerror: gone }); }));
+      return el('img', { class: 'prop ' + p.name, 'data-room': room, src: p.src, alt: '', decoding: 'async', onerror: gone });
+    }
+    var wall = g.wall || {};
+    // A different handful of things lies about on every visit, so the desk never looks like a catalogue.
+    // The lamp always stays (it lights the night); ?props=all shows everything.
+    function pick(list, n, keep) {
+      list = list || [];
+      if (/[?&]props=all\b/.test(location.search)) return list;
+      var out = list.filter(function (p) { return keep.indexOf(p.name) >= 0; });
+      var rest = list.filter(function (p) { return keep.indexOf(p.name) < 0; });
+      while (out.length < n && rest.length) out.push(rest.splice(Math.floor(Math.random() * rest.length), 1)[0]);
+      return list.filter(function (p) { return out.indexOf(p) >= 0; });
+    }
+    var props = el('div', { class: 'props', 'aria-hidden': 'true' }, pick(desk0.props, desk0.show || 7, ['lamp']).map(function (p) { return prop(p, 'light'); })
+      .concat(pick(wall.props, wall.show || 3, []).map(function (p) { return prop(p, 'dark'); })));
+    parts.ledge = el('div', { class: 'ledge', 'aria-hidden': 'true' }, (wall.ledge || []).map(function (p) {
+      return el('img', { class: 'lp ' + p.name, src: p.src, alt: '' });
     }));
+    // Phones: the flags fold into one bookmark that names the sheet you're on; it fans them out.
+    parts.tabs.id = 'tabs-list';
+    parts.index = el('button', { class: 'index', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'tabs-list' },
+      [el('span', { class: 'ix-k', text: ui.index || 'Pages' }), el('span', { class: 'ix-v' })]);
+    function fold(open) { parts.index.setAttribute('aria-expanded', String(open)); }
+    parts.index.addEventListener('click', function () { fold(parts.index.getAttribute('aria-expanded') !== 'true'); });
+    parts.tabs.addEventListener('click', function (e) { if (e.target.closest('a')) fold(false); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('.index,.tabs')) fold(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && parts.index.getAttribute('aria-expanded') === 'true') { fold(false); parts.index.focus(); }
+    });
     var light = ['light', 'sun', 'glow'].map(function (c) { return el('div', { class: c, 'aria-hidden': 'true' }); }); // tint, window, lamp
     var stamp = ui.cia ? [el('p', { class: 'stamp', 'aria-hidden': 'true', text: ui.cia.stamp }),
       el('p', { class: 'case', 'aria-hidden': 'true', text: ui.cia.label })] : null; // only shown on the CIA file
@@ -241,9 +277,9 @@
       el('header', { class: 'desk-top' }, [
         el('a', { class: 'brand', href: C.target({ page: 'home' }), text: g.site.logo }),
         el('div', { class: 'tools' }, [dark])]),
-      el('main', { class: 'file', id: 'main' }, [parts.tabs, el('div', { class: 'board' }, [
+      el('main', { class: 'file', id: 'main' }, [el('div', { class: 'board' }, [
         clamp ? el('img', { class: 'clamp', src: clamp, alt: '' }) : null, stamp,
-        el('div', { class: 'stack' }, parts.sheet)])]),
+        el('div', { class: 'stack' }, [parts.index, parts.tabs, parts.sheet]), parts.ledge])]),
       el('footer', { class: 'desk-foot' }, [
         el('ul', { class: 'links' }, (f.links || []).map(function (l) {
           return el('li', null, el('a', { href: l.url, target: away(l.url), rel: away(l.url) && 'noopener' }, [C.icon(l.icon), l.name]));
@@ -252,6 +288,40 @@
         el('p', { class: 'copy', text: C.fmt(f.copyright, { year: new Date().getFullYear() }) })])]);
     var skip = el('a', { class: 'skip', href: '#sheet', text: ui.skip, onclick: function (e) { e.preventDefault(); focusSheet(); } });
     document.body.prepend.apply(document.body, [skip, props, desk].concat(light));
+    // Where the desk sits for a scroll position p (0 top, 1 bottom): it moves with the file near both ends and lags in
+    // the middle, so the file slides over it and both arrive together. Cubic: f(0)=0, f(1)=1, f'(0)=f'(1)=k.
+    var travel = 0, tick = 0, k = 1, kf = el('style'), timeline = !!(W.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'));
+    document.head.appendChild(kf);
+    function lag(p) { var a = 2 * (k - 1), b = -3 * (k - 1); return ((a * p + b) * p + k) * p; }
+    function room() { tick = 0;
+      if (timeline || C.still()) return;
+      var max = root.scrollHeight - W.innerHeight, p = max > 0 ? Math.min(1, Math.max(0, W.scrollY / max)) : 0;
+      props.style.transform = 'translate3d(0,' + (-travel * lag(p)).toFixed(1) + 'px,0)';
+    }
+    function measure() {
+      var max = root.scrollHeight - W.innerHeight;
+      travel = Math.round(Math.max(0, Math.min(max * 0.45, 2600)));
+      k = travel > 0 ? Math.min(2.6, Math.max(1, max / travel)) : 1;
+      root.style.setProperty('--travel', travel + 'px');
+      if (timeline) {
+        for (var i = 0, s = '@keyframes room-travel{'; i <= 20; i++) s += i * 5 + '%{transform:translate3d(0,' + (-travel * lag(i / 20)).toFixed(1) + 'px,0)}';
+        kf.textContent = s + '}';
+      }
+      room();
+    }
+    W.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(room); }, { passive: true });
+    W.addEventListener('resize', measure);
+    if (W.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(measure); }).observe(desk);
+    measure();
+    var clock = props.querySelector('.prop.clock'); // the classroom clock keeps the visitor's time
+    function hands() {
+      if (!clock) return;
+      var d = new Date(), m = d.getMinutes() + d.getSeconds() / 60;
+      clock.style.setProperty('--hr', ((d.getHours() % 12) + m / 60) * 30 + 'deg');
+      clock.style.setProperty('--mn', m * 6 + 'deg');
+    }
+    hands();
+    setInterval(hands, 20000);
     // Easter egg: type c, i, a anywhere outside a text field and the clipboard becomes a classified file. Again to put it back.
     var typed = '';
     document.addEventListener('keydown', function (e) {
@@ -307,11 +377,17 @@
       put(el('p', { text: C.fmt(C.ui.broken, { error: e.message }) }), ctx, user);
     });
   }
+  var turning = false;
+  function dark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
+  function tidy() { [parts.front, parts.back].forEach(function (n) { if (n.getAttribute('style') === '') n.removeAttribute('style'); }); }
+  function tabOrder() { return [].map.call(parts.tabs.children, function (a) { return a.getAttribute('data-page'); }); }
   function put(node, ctx, user) {
-    var first = !current;
+    var first = !current, hold = false;
     function fill() {
       if (!parts.back.hidden) flip(false, true);
-      parts.front.replaceChildren(node, C.receipt(ctx.files, ctx.t0, ctx.extra));
+      var note = ctx.data && ctx.data.scribble; // his pencil note in the top margin (chalk, on the blackboard)
+      parts.front.replaceChildren.apply(parts.front, [note ? el('p', { class: 'scribble', html: note }) : null, node,
+        C.receipt(ctx.files, ctx.t0, ctx.extra)].filter(Boolean));
       current = ctx;
       parts.sheet.removeAttribute('aria-busy');
       document.title = C.fmt(C.ui.docTitle, { page: ctx.title || ctx.data.title, site: C.global.site.name });
@@ -319,11 +395,39 @@
         if (a.getAttribute('data-page') === ctx.route.page) a.setAttribute('aria-current', 'page');
         else a.removeAttribute('aria-current');
       });
+      var on = parts.tabs.querySelector('[aria-current]');
+      parts.index.lastChild.textContent = on ? on.childNodes[0].textContent : '';
+      if (!hold) land();
+    }
+    function land() {
       if (pending) reveal(); else if (user) focusSheet();
       C.emit('sheet', ctx);
     }
-    if (first) fill();
-    else C.play(parts.sheet, 'leaving', function () { fill(); C.play(parts.sheet, 'arriving'); });
+    if (first || turning || !W.Turn || C.still()) { fill(); return; }
+    // the old sheet stays as a stand-in and turns away (or gets rubbed out) over the new one
+    var from = parts.back.hidden ? parts.front : parts.back, order = tabOrder();
+    var dir = order.indexOf(ctx.route.page) < order.indexOf(current.route.page) ? 'back' : 'forward';
+    var ghost = from.cloneNode(true);
+    ghost.removeAttribute('id');
+    ghost.setAttribute('aria-hidden', 'true');
+    ghost.inert = true;
+    [].forEach.call(ghost.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+    parts.sheet.insertBefore(ghost, parts.front);
+    hold = true;
+    turning = true;
+    fill();
+    parts.front.hidden = true;
+    var run = dark() ? W.Turn.board(ghost, parts.front, { home: parts.ledge.querySelector('.duster') })
+      : W.Turn.page(ghost, parts.front, { dir: dir });
+    run.then(function () {
+      ghost.remove();
+      turning = false;
+      tidy();
+      parts.front.hidden = false;
+      var top = parts.sheet.getBoundingClientRect().top;
+      if (top < 0) W.scrollTo(0, W.scrollY + top - 12);
+      land();
+    });
   }
   function stamp(ctx) { // late files (GitHub) arrived: the receipt and the back say so
     var old = parts.front.querySelector('.receipt');
@@ -333,8 +437,13 @@
 
   C.turn = function (toBack) {
     var want = toBack == null ? parts.back.hidden : !!toBack;
-    if (!current || want === !parts.back.hidden) return;
-    C.play(parts.sheet, 'flip-out', function () { flip(want); C.play(parts.sheet, 'flip-in'); });
+    if (!current || turning || want === !parts.back.hidden) return;
+    if (!W.Turn || C.still()) { flip(want); return; }
+    if (want) back(current);
+    turning = true;
+    var from = want ? parts.front : parts.back, to = want ? parts.back : parts.front;
+    (dark() ? W.Turn.board(from, to, { home: parts.ledge.querySelector('.duster') })
+      : W.Turn.page(from, to, { dir: want ? 'forward' : 'back' })).then(function () { turning = false; tidy(); flip(want); });
   };
   function flip(toBack, quiet) {
     if (toBack) back(current);
@@ -471,32 +580,42 @@
   // Shown only if the first sheet takes longer than preloader.showAfter ms. It lists the files as they really
   // arrive, then Clippy lets go and the file opens. No minimum display time.
   function cover(g, t0) {
-    var pre = g.preloader || {}, ui = C.ui, node = null, log = null, done = false, timer = 0, ready;
+    var pre = g.preloader || {}, ui = C.ui, node = document.getElementById('cover'), log = null, done = false, timer = 0, ready;
+    var shown = 0; // the cover written into the HTML has been up since the first paint
     C.opened = new Promise(function (ok) { ready = ok; });
-    if (!pre.enabled) { ready(); return; }
+    if (!pre.enabled) { if (node) node.remove(); ready(); return; }
     function row(f) {
       if (log) log.appendChild(el('li', null, [el('span', { class: 'f', text: f.file }),
         el('span', { class: 'b', text: C.size(f.bytes) }), el('span', { class: 't', text: C.ms(f.ms) })]));
     }
     function later(ms, fn) { setTimeout(fn, C.still() ? 0 : ms); }
-    timer = setTimeout(function () {
-      log = el('ol', { class: 'cover-log' });
-      node = el('div', { class: 'cover', 'aria-hidden': 'true' }, el('div', { class: 'cover-file' }, [
-        g.clippy && g.clippy.clip ? el('img', { class: 'cover-clip', src: g.clippy.clip, alt: '' }) : null,
-        el('p', { class: 'cover-label' }, [ui.cover, el('small', { text: ui.coverNote })]), log]));
-      C.log.forEach(row);
-      document.body.appendChild(node);
-    }, Math.max(0, (pre.showAfter || 0) - (performance.now() - t0)));
+    function make() {
+      if (!node) {
+        shown = performance.now();
+        node = el('div', { class: 'cover', id: 'cover', 'aria-hidden': 'true' }, el('div', { class: 'cover-file' }, [
+          g.clippy && g.clippy.clip ? el('img', { class: 'cover-clip', src: g.clippy.clip, alt: '' }) : null,
+          el('p', { class: 'cover-label' }), el('ol', { class: 'cover-log' })]));
+        document.body.appendChild(node);
+      }
+      var label = node.querySelector('.cover-label'); // the words come from global.json, like everywhere else
+      if (label && ui.cover) label.replaceChildren(ui.cover, el('small', { text: ui.coverNote }));
+      log = node.querySelector('.cover-log');
+      if (log) { log.replaceChildren(); C.log.forEach(row); }
+    }
+    if (node || !pre.showAfter) make();
+    else timer = setTimeout(make, Math.max(0, pre.showAfter - (performance.now() - t0)));
     C.on('file', row);
     C.on('sheet', function () {
       if (done) return;
       done = true;
       clearTimeout(timer);
       if (!node) { ready(); return; }
-      node.classList.add('unclip');
-      later(450, function () {
-        node.classList.add('open');
-        later(350, function () { node.remove(); log = null; ready(); });
+      later(Math.max(0, (pre.minShow || 0) - (performance.now() - shown)), function () {
+        node.classList.add('unclip');
+        later(900, function () {
+          node.classList.add('open');
+          later(1050, function () { node.remove(); log = null; ready(); });
+        });
       });
     });
   }
@@ -519,6 +638,8 @@
       console.error(e);
       var fail = document.getElementById('boot-fail'); // plain words kept in the HTML for when global.json can't load
       if (fail) fail.hidden = false;
+      var cv = document.getElementById('cover');
+      if (cv) cv.remove();
     });
   };
   // After every script has run (end of body or defer), so all renderers are registered first.

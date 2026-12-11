@@ -1,1 +1,207 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="360" viewBox="0 0 520 360"><defs><linearGradient id="d" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#d4d7dc"/><stop offset=".55" stop-color="#b9bcc2"/><stop offset="1" stop-color="#9da0a7"/></linearGradient><linearGradient id="s" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d5370"/><stop offset=".5" stop-color="#22303f"/><stop offset="1" stop-color="#141b24"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3c6cc"/><stop offset="1" stop-color="#a7aab1"/></linearGradient><linearGradient id="k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3d43"/><stop offset="1" stop-color="#1d1f23"/></linearGradient><pattern id="p" x="50" y="72" width="30" height="30" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="26" height="26" rx="4" fill="#121316"/><rect x="2.5" y="2" width="25" height="24" rx="4" fill="url(#k)"/><rect x="6" y="4" width="18" height="1.4" rx=".7" fill="#fff" opacity=".14"/></pattern></defs><rect y="2" width="520" height="46" rx="10" fill="#1d1f23"/><rect x="14" y="8" width="492" height="28" rx="4" fill="url(#s)"/><path d="M30 10h180l-40 24H30z" fill="#fff" opacity=".06"/><rect x="6" y="40" width="508" height="316" rx="20" fill="#7d8087"/><rect x="8" y="40" width="504" height="311" rx="18" fill="url(#d)"/><rect x="8" y="41" width="504" height="3" fill="#eef0f3" opacity=".8"/><rect x="46" y="68" width="428" height="158" rx="7" fill="#868990"/><rect x="48" y="70" width="424" height="154" rx="6" fill="#2a2c31"/><rect x="50" y="72" width="420" height="150" fill="url(#p)"/><rect x="188" y="240" width="144" height="94" rx="10" fill="#8f9299"/><rect x="189" y="241" width="142" height="91" rx="9" fill="url(#t)"/><rect x="196" y="243" width="128" height="1.5" fill="#fff" opacity=".5"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="360" viewBox="0 0 520 360">
+<defs>
+<linearGradient id="laptop-body" x1="0" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#d7dade"/><stop offset=".28" stop-color="#c3c7cc"/><stop offset=".6" stop-color="#aeb3b9"/><stop offset=".86" stop-color="#c9cdd1"/><stop offset="1" stop-color="#8f949b"/></linearGradient>
+<linearGradient id="laptop-body2" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#d2d6da"/><stop offset=".45" stop-color="#b9bec4"/><stop offset="1" stop-color="#9a9fa6"/></linearGradient>
+<linearGradient id="laptop-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd3d8"/><stop offset=".5" stop-color="#b4b9bf"/><stop offset="1" stop-color="#8d929a"/></linearGradient>
+<linearGradient id="laptop-bezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17191c"/><stop offset=".7" stop-color="#0e1012"/><stop offset="1" stop-color="#26292d"/></linearGradient>
+<linearGradient id="laptop-deck" x1="0" y1="0" x2=".25" y2="1"><stop offset="0" stop-color="#c9cdd2"/><stop offset=".35" stop-color="#b6bbc1"/><stop offset=".72" stop-color="#c3c7cc"/><stop offset="1" stop-color="#9da2a9"/></linearGradient>
+<linearGradient id="laptop-screen" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#0f1d18"/><stop offset=".45" stop-color="#0a1411"/><stop offset="1" stop-color="#060a09"/></linearGradient>
+<linearGradient id="laptop-key" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3e4249"/><stop offset=".2" stop-color="#33373d"/><stop offset=".8" stop-color="#22252a"/><stop offset="1" stop-color="#17191d"/></linearGradient>
+<linearGradient id="laptop-hinge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa0a6"/><stop offset=".35" stop-color="#5d636a"/><stop offset=".7" stop-color="#3b4046"/><stop offset="1" stop-color="#23272b"/></linearGradient>
+<linearGradient id="laptop-pad" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#d3d7db"/><stop offset=".5" stop-color="#c0c5ca"/><stop offset="1" stop-color="#a3a8ae"/></linearGradient>
+<radialGradient id="laptop-vign" cx=".5" cy=".5" r=".72"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient>
+<radialGradient id="laptop-webcam" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4b6a5c"/><stop offset="1" stop-color="#1b2c24"/></radialGradient>
+<pattern id="laptop-keys" x="43" y="227" width="30.3" height="15.2" patternUnits="userSpaceOnUse"><rect width="27.4" height="13" rx="2.2" fill="#141619"/><rect x=".5" y=".3" width="26.4" height="12.2" rx="2" fill="url(#laptop-key)"/><rect x=".9" y=".6" width="25.6" height="2.4" rx="1.2" fill="#fff" opacity=".07"/><path d="M5 4.2h7M5 6.2h4.5" stroke="#9aa0a6" stroke-width=".55" opacity=".4"/><path d="M20 4.2h3.4" stroke="#9aa0a6" stroke-width=".55" opacity=".3"/></pattern>
+<pattern id="laptop-grille" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.05" fill="#4a4f55"/><circle cx="2.2" cy="2.2" r=".9" fill="#202327"/></pattern>
+<pattern id="laptop-scan" width="2" height="3" patternUnits="userSpaceOnUse"><rect width="2" height="1" fill="#9fe3b0" opacity=".045"/></pattern>
+<filter id="laptop-brush" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".012 .7" numOctaves="2" seed="21" result="n"/><feColorMatrix in="n" values="0 0 0 0 .05 0 0 0 0 .05 0 0 0 0 .05 0 0 0 .5 -.2" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in"/></filter>
+<filter id="laptop-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 .02 0 0 0 0 .02 0 0 0 0 .02 0 0 0 .9 -.3"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+<filter id="laptop-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="laptop-soft1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation=".8"/></filter>
+<clipPath id="laptop-lidclip"><path d="M52 16H468q12 0 13 12l11 168q1 8-7 8H35q-8 0-7-8l11-168q1-12 13-12z"/></clipPath>
+<clipPath id="laptop-screenclip"><path d="M56 24H464q10 0 11 10l10 154q1 8-7 8H42q-8 0-7-8l10-154q1-10 11-10z"/></clipPath>
+<clipPath id="laptop-deckclip"><path d="M8 214h504v126q0 12-12 12H20q-12 0-12-12z"/></clipPath>
+</defs>
+
+<g>
+  <path d="M44 6H476q18 0 21 18l15 320q0 8-8 8H16q-8 0-8-8L23 24q3-18 21-18z" fill="#6d7278"/>
+  <path d="M44 8H476q15 0 18 16l15 318q0 6-6 6H17q-6 0-6-6L26 24q3-16 18-16z" fill="url(#laptop-body)"/>
+  <path d="M30 8h460l-6 10H36z" fill="#eef0f3" opacity=".5"/>
+</g>
+
+<g>
+  <path d="M52 16H468q12 0 13 12l11 168q1 8-7 8H35q-8 0-7-8l11-168q1-12 13-12z" fill="#2a2d31"/>
+  <path d="M52 17.5H468q10 0 11.4 10.5l10.8 166q.5 6-5.6 6H35.4q-6.1 0-5.6-6L40.6 28Q42 17.5 52 17.5z" fill="url(#laptop-bezel)"/>
+  <path d="M52 16H468q12 0 13 12l1.4 21H37.6L39 28q1-12 13-12z" fill="url(#laptop-lid)" opacity=".5"/>
+  <g clip-path="url(#laptop-lidclip)"><path d="M52 16H468q12 0 13 12l11 168q1 8-7 8H35q-8 0-7-8l11-168q1-12 13-12z" fill="#000" filter="url(#laptop-grain)" opacity=".25"/></g>
+  <path d="M40 24q2-9 12-9h416q10 0 12 9" fill="none" stroke="#f3f5f7" stroke-width="1.4" opacity=".55"/>
+  <circle cx="260" cy="13.6" r="2.6" fill="#0b0d0f"/>
+  <circle cx="260" cy="13.4" r="1.8" fill="url(#laptop-webcam)"/>
+  <circle cx="259.4" cy="12.9" r=".6" fill="#a7c7b6" opacity=".8"/>
+  <path d="M192 12h40" stroke="#3c4046" stroke-width="1" opacity=".6"/>
+  <path d="M288 12h36" stroke="#3c4046" stroke-width="1" opacity=".6"/>
+
+  <path d="M56 24H464q10 0 11 10l10 154q1 8-7 8H42q-8 0-7-8l10-154q1-10 11-10z" fill="#101315"/>
+  <path d="M57 26H463q8.5 0 9.4 8.5l9.6 152q.5 6.5-6 6.5H44q-6.5 0-6-6.5L47.6 34.5Q48.5 26 57 26z" fill="url(#laptop-screen)"/>
+  <g clip-path="url(#laptop-screenclip)">
+    <rect x="30" y="20" width="500" height="200" fill="url(#laptop-scan)"/>
+    <rect x="36" y="26" width="444" height="14" fill="#13211c" opacity=".8"/>
+    <circle cx="48" cy="33" r="2.1" fill="#7c8a80" opacity=".5"/>
+    <circle cx="56" cy="33" r="2.1" fill="#7c8a80" opacity=".35"/>
+    <circle cx="64" cy="33" r="2.1" fill="#7c8a80" opacity=".25"/>
+    <rect x="250" y="31" width="42" height="3" rx="1.5" fill="#9db9a6" opacity=".18"/>
+
+    <rect x="54" y="52" width="7" height="8" rx="1" fill="#a9e6b8" opacity=".85"/>
+    <rect x="66" y="55" width="34" height="2.2" rx="1.1" fill="#a9e6b8" opacity=".7"/>
+    <rect x="104" y="55" width="52" height="2.2" rx="1.1" fill="#89b497" opacity=".5"/>
+    <rect x="160" y="55" width="16" height="2.2" rx="1.1" fill="#e0b96a" opacity=".6"/>
+    <rect x="54" y="66" width="62" height="2" rx="1" fill="#7ea98b" opacity=".38"/>
+    <rect x="122" y="66" width="28" height="2" rx="1" fill="#7ea98b" opacity=".3"/>
+    <rect x="54" y="74" width="14" height="2" rx="1" fill="#a9e6b8" opacity=".5"/>
+    <rect x="72" y="74" width="86" height="2" rx="1" fill="#7ea98b" opacity=".35"/>
+    <rect x="54" y="82" width="48" height="2" rx="1" fill="#7ea98b" opacity=".3"/>
+    <rect x="106" y="82" width="34" height="2" rx="1" fill="#e0b96a" opacity=".35"/>
+    <rect x="54" y="90" width="36" height="2" rx="1" fill="#7ea98b" opacity=".3"/>
+    <rect x="94" y="90" width="72" height="2" rx="1" fill="#7ea98b" opacity=".24"/>
+    <rect x="54" y="98" width="7" height="8" rx="1" fill="#a9e6b8" opacity=".8"/>
+    <rect x="66" y="101" width="18" height="2.2" rx="1.1" fill="#a9e6b8" opacity=".55"/>
+    <rect x="54" y="112" width="96" height="2" rx="1" fill="#7ea98b" opacity=".32"/>
+    <rect x="154" y="112" width="40" height="2" rx="1" fill="#7ea98b" opacity=".22"/>
+    <rect x="54" y="120" width="58" height="2" rx="1" fill="#7ea98b" opacity=".28"/>
+    <rect x="54" y="128" width="80" height="2" rx="1" fill="#7ea98b" opacity=".25"/>
+    <rect x="138" y="128" width="20" height="2" rx="1" fill="#a9e6b8" opacity=".35"/>
+    <rect x="54" y="136" width="40" height="2" rx="1" fill="#7ea98b" opacity=".22"/>
+    <rect x="54" y="152" width="68" height="2.2" rx="1.1" fill="#d9c08a" opacity=".45"/>
+    <rect x="128" y="150" width="122" height="6" rx="3" fill="#233a30"/>
+    <rect x="129" y="151" width="74" height="4" rx="2" fill="#d9b168" opacity=".8"/>
+    <rect x="129" y="151" width="40" height="4" rx="2" fill="#f0d79c" opacity=".5"/>
+    <rect x="54" y="166" width="52" height="2" rx="1" fill="#7ea98b" opacity=".28"/>
+    <rect x="110" y="166" width="30" height="2" rx="1" fill="#7ea98b" opacity=".22"/>
+    <rect x="54" y="178" width="7" height="8" rx="1" fill="#a9e6b8" opacity=".75"/>
+    <rect x="65" y="181" width="3" height="2" rx="1" fill="#a9e6b8" opacity=".6"/>
+    <rect x="54" y="190" width="30" height="1.6" rx=".8" fill="#5c7c68" opacity=".3"/>
+    <rect x="420" y="52" width="24" height="1.8" rx=".9" fill="#7ea98b" opacity=".25"/>
+    <rect x="420" y="57" width="16" height="1.8" rx=".9" fill="#7ea98b" opacity=".2"/>
+    <path d="M352 178v-12M360 178v-18M368 178v-8M376 178v-22M384 178v-14M392 178v-19M400 178v-10M408 178v-16" stroke="#7ea98b" stroke-width="3" opacity=".18"/>
+    <path d="M410 148l10-12 10 20 10-14" fill="none" stroke="#d9b168" stroke-width="1" opacity=".35"/>
+
+    <path d="M56 40L300 26h164l-6 14-402 168z" fill="#fff" opacity=".045"/>
+    <path d="M330 26l-14 170h40L370 26z" fill="#fff" opacity=".035"/>
+    <path d="M70 26h22L48 192h-4z" fill="#fff" opacity=".025"/>
+    <rect x="30" y="20" width="500" height="200" fill="url(#laptop-vign)"/>
+    <path d="M64 170c70 24 180 30 300 22" fill="none" stroke="#e8f0ea" stroke-width="10" opacity=".03" filter="url(#laptop-soft)"/>
+  </g>
+  <rect x="246" y="203" width="28" height="2.4" rx="1.2" fill="#000" opacity=".55"/>
+  <path d="M42 24q9 1 10 10" fill="none" stroke="#fff" stroke-width="1" opacity=".25"/>
+  <circle cx="45" cy="28" r="1.2" fill="#fff" opacity=".35"/>
+</g>
+
+<g>
+  <rect x="12" y="204" width="496" height="14" rx="6" fill="#141619"/>
+  <rect x="13" y="205" width="494" height="11" rx="5" fill="url(#laptop-hinge)"/>
+  <path d="M18 207h484" stroke="#dfe3e7" stroke-width="1" opacity=".35"/>
+  <rect x="176" y="203" width="70" height="17" rx="7" fill="#111315"/>
+  <rect x="177" y="204" width="68" height="14" rx="6" fill="#3b4046"/>
+  <path d="M182 206h58" stroke="#c3c8cd" stroke-width=".8" opacity=".4"/>
+  <rect x="274" y="203" width="70" height="17" rx="7" fill="#111315"/>
+  <rect x="275" y="204" width="68" height="14" rx="6" fill="#3b4046"/>
+  <path d="M280 206h58" stroke="#c3c8cd" stroke-width=".8" opacity=".4"/>
+  <circle cx="164" cy="211" r="1.7" fill="#1c1e21"/><circle cx="356" cy="211" r="1.7" fill="#1c1e21"/>
+</g>
+
+<g>
+  <path d="M8 214h504v126q0 12-12 12H20q-12 0-12-12z" fill="#757a81"/>
+  <path d="M9 216h502v124q0 10-10 10H19q-10 0-10-10z" fill="url(#laptop-deck)"/>
+  <g clip-path="url(#laptop-deckclip)">
+    <path d="M8 214h504v126q0 12-12 12H20q-12 0-12-12z" fill="#000" filter="url(#laptop-brush)" opacity=".35"/>
+    <path d="M26 218h468v296H26z" fill="none"/>
+    <path d="M20 222h480" stroke="#fff" stroke-width="1.2" opacity=".5"/>
+    <path d="M14 226h492v96H14z" fill="#000" opacity=".06"/>
+    <path d="M30 330c120 8 340 8 460-2" fill="none" stroke="#dfe3e7" stroke-width="1" opacity=".25"/>
+
+    <rect x="34" y="224" width="452" height="82" rx="7" fill="#8f949b"/>
+    <rect x="35" y="225" width="450" height="80" rx="6" fill="#3a3e44"/>
+    <rect x="35" y="225" width="450" height="80" rx="6" fill="#000" filter="url(#laptop-grain)" opacity=".35"/>
+    <path d="M35 231h450" stroke="#0b0d0f" stroke-width="4" opacity=".5"/>
+    <rect x="40" y="226" width="439" height="76" fill="url(#laptop-keys)"/>
+    <rect x="40" y="226" width="439" height="76" fill="#000" opacity=".08"/>
+    <path d="M40 302h439" stroke="#0d0f12" stroke-width="3" opacity=".5"/>
+    <path d="M40 226h439" stroke="#7f858c" stroke-width=".8" opacity=".35"/>
+
+    <rect x="20" y="228" width="12" height="74" fill="url(#laptop-grille)" opacity=".85"/>
+    <rect x="488" y="228" width="12" height="74" fill="url(#laptop-grille)" opacity=".85"/>
+    <rect x="20" y="228" width="12" height="2" fill="#0b0d0f" opacity=".5"/>
+    <rect x="488" y="228" width="12" height="2" fill="#0b0d0f" opacity=".5"/>
+
+    <rect x="196" y="311" width="128" height="36" rx="5" fill="#8b9097"/>
+    <rect x="197" y="312" width="126" height="34" rx="4.4" fill="url(#laptop-pad)"/>
+    <rect x="197" y="312" width="126" height="34" rx="4.4" fill="none" stroke="#f4f6f8" stroke-width=".8" opacity=".35"/>
+    <path d="M197 314h126" stroke="#6f757c" stroke-width="1" opacity=".4"/>
+
+    <g opacity=".5">
+      <ellipse cx="238" cy="329" rx="17" ry="6" fill="#fff" opacity=".14" filter="url(#laptop-soft1)" transform="rotate(-14 238 329)"/>
+      <path d="M228 332c6-6 14-8 20-5" fill="none" stroke="#fff" stroke-width=".7" opacity=".2"/>
+      <path d="M226 327c7-5 15-6 21-3" fill="none" stroke="#fff" stroke-width=".6" opacity=".15"/>
+      <path d="M232 323c4-2 9-2 12 0" fill="none" stroke="#fff" stroke-width=".5" opacity=".15"/>
+    </g>
+
+    <g transform="rotate(-9 90 331) translate(90 331) scale(.88) translate(-90 -331)">
+      <circle cx="90" cy="326" r="24" fill="#f3eee2"/>
+      <circle cx="90" cy="326" r="22" fill="#fbf8ef"/>
+      <ellipse cx="90" cy="331" rx="13" ry="15" fill="#1c1e20"/>
+      <ellipse cx="90" cy="333" rx="9" ry="12" fill="#f2efe6"/>
+      <circle cx="84" cy="317" r="3.3" fill="#1c1e20"/>
+      <circle cx="96" cy="317" r="3.3" fill="#1c1e20"/>
+      <circle cx="84.5" cy="316.4" r="1" fill="#fff"/>
+      <circle cx="96.5" cy="316.4" r="1" fill="#fff"/>
+      <path d="M86 322l4 3-4 1z" fill="#e39a3c"/>
+      <path d="M94 322l-4 3 4 1z" fill="#e39a3c"/>
+      <path d="M83 342l3-3 3 3-3 2zM94 342l3-3 3 3-3 2z" fill="#e39a3c"/>
+      <path d="M90 347v2" stroke="#c9802c" stroke-width="1"/>
+      <ellipse cx="84" cy="353" rx="5" ry="1.8" fill="#e39a3c"/>
+      <ellipse cx="96" cy="353" rx="5" ry="1.8" fill="#e39a3c"/>
+      <path d="M74 314c4-6 12-9 18-8" fill="none" stroke="#fff" stroke-width="1.2" opacity=".35"/>
+    </g>
+
+    <g transform="rotate(7 366 326)">
+      <circle cx="366" cy="326" r="18" fill="#f2ede0"/>
+      <path d="M352 322c0-9 6-15 14-15s14 6 14 15v6c0 2-2 4-4 4h-20c-2 0-4-2-4-4z" fill="#efe9da"/>
+      <path d="M352 322c0-9 6-15 14-15s14 6 14 15v6c0 2-2 4-4 4h-20c-2 0-4-2-4-4z" fill="none" stroke="#b9b1a0" stroke-width=".7"/>
+      <ellipse cx="359" cy="320" rx="4" ry="4.6" fill="#2b2a28"/>
+      <ellipse cx="373" cy="320" rx="4" ry="4.6" fill="#2b2a28"/>
+      <path d="M366 324l-2 4h4z" fill="#2b2a28"/>
+      <path d="M356 332h20M359 332v4M363 332v4M367 332v4M371 332v4" stroke="#8f8877" stroke-width=".8"/>
+      <path d="M355 315c3-4 8-6 12-5" fill="none" stroke="#fff" stroke-width="1" opacity=".5"/>
+    </g>
+
+    <g transform="rotate(6 428 332)" stroke="#3b3e42" stroke-width="1.7" fill="none" stroke-linecap="round">
+      <path d="M406 328c-3-1-5 0-5 2s5 1.4 5 3.2-2.4 2.8-5 2" opacity=".8"/>
+      <path d="M411 328v4.4c0 3 5.6 3 5.6 0V328" opacity=".8"/>
+      <path d="M425 324.5v11M424 329.2c-5-1.6-7 4.6-1.4 6 3.6.8 5-1.4 5-3.2" opacity=".8"/>
+      <path d="M438 329.2c-4.4-2-7 3-4.6 5s6-1 4.6-5z" opacity=".8"/>
+      <path d="M404 340c6 1.6 30 1.8 38 .4" opacity=".25" stroke-width=".8"/>
+    </g>
+
+    <path d="M150 306c30-3 60-3 90-2M330 305c14-1 28-1 42 0" stroke="#f2f4f6" stroke-width=".8" opacity=".25"/>
+    <path d="M28 318l26-4M50 340l18-2M444 318l22-3M460 344l14-2" stroke="#eef0f3" stroke-width=".6" opacity=".35"/>
+    <path d="M170 308l3 2M180 344l2 2M330 342l2 1M400 306l3 1" stroke="#6c7178" stroke-width=".7" opacity=".5"/>
+    <path d="M60 310c14 1 30 1 44 0" fill="none" stroke="#fff" stroke-width=".6" opacity=".2"/>
+    <path d="M120 344c16-2 26-1 38 1M92 348c10-1 18-1 26 0" fill="none" stroke="#6c7178" stroke-width=".7" opacity=".4"/>
+    <path d="M366 306c8-1 16-1 24 0M390 348c12-1 22-1 30 0" fill="none" stroke="#6c7178" stroke-width=".7" opacity=".35"/>
+    <ellipse cx="390" cy="342" rx="16" ry="5" fill="#fff" opacity=".07" filter="url(#laptop-soft1)"/>
+    <circle cx="120" cy="312" r=".8" fill="#5c6168" opacity=".5"/>
+    <circle cx="310" cy="346" r=".7" fill="#5c6168" opacity=".5"/>
+    <circle cx="450" cy="306" r=".6" fill="#5c6168" opacity=".4"/>
+    <circle cx="34" cy="314" r=".9" fill="#555a60" opacity=".45"/>
+    <circle cx="478" cy="330" r=".8" fill="#555a60" opacity=".4"/>
+  </g>
+  <path d="M9 216h502v10H9z" fill="#0d0f11" opacity=".35" filter="url(#laptop-soft)"/>
+</g>
+
+<g opacity=".6">
+  <path d="M42 28q9 1 10 10" fill="none" stroke="#fff" stroke-width=".8"/>
+  <path d="M470 18q9 1 10 9" fill="none" stroke="#fff" stroke-width=".7" opacity=".7"/>
+  <path d="M18 340q0 8 8 8" fill="none" stroke="#fff" stroke-width=".8" opacity=".6"/>
+  <path d="M300 22l12-2" stroke="#fff" stroke-width=".6" opacity=".5"/>
+</g>
+</svg>

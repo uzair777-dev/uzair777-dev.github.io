@@ -1,8 +1,9 @@
 {
+  "scribble": "certified nerd, uncertified adult",
   "type": "about",
   "title": "About Me",
   "content": [
-    "I'm Uzair, a Computer Science & Engineering student at Mumbai University (Blockchain, IoT and Cybersecurity), and I live in Linux, mostly Fedora and Ubuntu.",
+    "I'm Uzair, a Computer Science & Engineering student at Mumbai University (Blockchain, IoT and Cybersecurity), and I live in Linux, mostly Fedora and Linux Mint.",
     "I build the tools I wish I had. Wrench is a Git GUI for Linux, because Electron clients eat RAM for breakfast. Virtual Gamepads Plus is my overhaul of an old project that turns your phone into a controller, because I'm a broke student and controllers aren't free.",
     "What I actually care about: Linux internals, security tooling, digital forensics, and making stuff accessible. This website runs on JSON files and stubbornness. Turn any sheet over to see."
   ],

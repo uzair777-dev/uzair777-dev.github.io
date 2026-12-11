@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="76" viewBox="0 0 240 76">
+  <defs>
+    <linearGradient id="tape-body" x1="0" y1="0" x2=".08" y2="1">
+      <stop offset="0" stop-color="#c5a96d" stop-opacity=".64"/>
+      <stop offset=".08" stop-color="#ead7a4" stop-opacity=".76"/>
+      <stop offset=".25" stop-color="#f2e2b9" stop-opacity=".66"/>
+      <stop offset=".52" stop-color="#d9c18a" stop-opacity=".7"/>
+      <stop offset=".77" stop-color="#ead6a2" stop-opacity=".72"/>
+      <stop offset=".94" stop-color="#bda167" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#9d834f" stop-opacity=".6"/>
+    </linearGradient>
+    <linearGradient id="tape-wrinkle" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff5d4" stop-opacity="0"/>
+      <stop offset=".42" stop-color="#fff5d4" stop-opacity=".32"/>
+      <stop offset=".55" stop-color="#796137" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#796137" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="tape-smudge" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff6d8" stop-opacity=".2"/>
+      <stop offset=".6" stop-color="#8d7343" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#8d7343" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="tape-fibre" x="0" y="0" width="240" height="76" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse">
+      <feTurbulence type="fractalNoise" baseFrequency=".12 .72" numOctaves="3" seed="27" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 .42 0 0 0 0 .32 0 0 0 0 .16 0 0 0 1.7 -.72"/>
+    </filter>
+    <filter id="tape-soft" x="-30%" y="-50%" width="160%" height="200%">
+      <feGaussianBlur stdDeviation="1.1"/>
+    </filter>
+    <clipPath id="tape-clip">
+      <path d="M5 8L24 7L43 9L63 7L84 8L105 6L126 8L148 7L169 9L190 7L213 8L235 7L238 12L235 16L239 20L236 24L239 29L235 33L238 38L236 42L239 47L235 51L238 56L234 60L237 65L232 69L211 67L191 69L169 67L148 69L127 67L106 69L84 67L63 69L43 67L24 69L5 67L2 63L5 59L1 55L4 50L2 46L5 42L1 37L4 33L2 29L5 25L1 20L4 16L2 12Z"/>
+    </clipPath>
+  </defs>
+
+  <path d="M5 8L24 7L43 9L63 7L84 8L105 6L126 8L148 7L169 9L190 7L213 8L235 7L238 12L235 16L239 20L236 24L239 29L235 33L238 38L236 42L239 47L235 51L238 56L234 60L237 65L232 69L211 67L191 69L169 67L148 69L127 67L106 69L84 67L63 69L43 67L24 69L5 67L2 63L5 59L1 55L4 50L2 46L5 42L1 37L4 33L2 29L5 25L1 20L4 16L2 12Z" fill="url(#tape-body)"/>
+  <g clip-path="url(#tape-clip)">
+    <rect x="0" y="5" width="240" height="66" filter="url(#tape-fibre)" opacity=".25"/>
+    <path d="M4 11C48 9 85 12 126 10C166 8 201 11 236 10" fill="none" stroke="#fff5d5" stroke-width="1.4" opacity=".5"/>
+    <path d="M5 65C48 63 86 66 127 64C168 62 201 66 234 64" fill="none" stroke="#806536" stroke-width="1.2" opacity=".2"/>
+    <path d="M5 63C48 61 86 64 127 62C168 60 201 64 234 62" fill="none" stroke="#ffedbe" stroke-width=".8" opacity=".38"/>
+
+    <path d="M39 7C45 21 37 34 43 48C46 55 43 62 45 69L58 69C54 57 59 47 54 35C50 24 56 16 53 7Z" fill="url(#tape-wrinkle)" opacity=".72"/>
+    <path d="M43 8C47 22 40 34 46 48C49 56 46 62 48 68" fill="none" stroke="#fff1c8" stroke-width="1" opacity=".36"/>
+    <path d="M51 8C48 23 54 34 50 47C47 56 52 62 51 68" fill="none" stroke="#826a3c" stroke-width=".75" opacity=".16"/>
+    <path d="M145 7C139 20 147 30 142 43C138 53 144 60 140 69L153 69C157 57 150 49 155 37C159 25 153 17 158 8Z" fill="url(#tape-wrinkle)" opacity=".65"/>
+    <path d="M148 8C143 20 151 31 146 43C142 54 148 61 144 68" fill="none" stroke="#fff3cd" stroke-width="1" opacity=".34"/>
+    <path d="M155 9C150 22 157 31 152 44C149 54 154 60 151 67" fill="none" stroke="#806739" stroke-width=".7" opacity=".15"/>
+    <path d="M202 8C207 20 200 29 205 39C211 51 203 58 207 68" fill="none" stroke="#fff0c2" stroke-width="2.2" opacity=".18" filter="url(#tape-soft)"/>
+
+    <g fill="none" stroke-linecap="round">
+      <path d="M13 20C47 18 75 21 105 19M116 18C145 17 171 20 195 18M64 53C93 51 119 54 151 52M159 55C181 53 207 56 228 53" stroke="#fff4d0" stroke-width=".6" opacity=".25"/>
+      <path d="M17 29C39 28 63 30 83 28M93 40C124 38 150 41 178 39M18 58C37 57 55 59 72 57M180 28C197 27 215 29 230 27" stroke="#8f7442" stroke-width=".45" opacity=".16"/>
+      <path d="M72 12L93 11M111 61L134 60M165 14L182 13M26 44L42 43M211 46L230 45" stroke="#fff8dc" stroke-width=".5" opacity=".28"/>
+    </g>
+
+    <ellipse cx="104" cy="37" rx="28" ry="22" fill="url(#tape-smudge)" transform="rotate(-9 104 37)"/>
+    <g fill="none" stroke="#79623a" stroke-width=".45" opacity=".11" transform="rotate(-9 104 37)">
+      <ellipse cx="104" cy="37" rx="16" ry="20"/>
+      <ellipse cx="104" cy="37" rx="13" ry="17"/>
+      <ellipse cx="104" cy="37" rx="10" ry="14"/>
+      <path d="M96 20C105 25 112 36 112 49M92 24C101 29 108 40 108 53"/>
+    </g>
+    <g fill="#70582e" opacity=".14">
+      <circle cx="30" cy="17" r=".45"/><circle cx="79" cy="57" r=".4"/><circle cx="132" cy="25" r=".5"/>
+      <circle cx="188" cy="49" r=".45"/><circle cx="221" cy="19" r=".4"/><circle cx="18" cy="51" r=".35"/>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#e9d5a4" stroke-linecap="round" opacity=".6">
+    <path d="M4 16L1 15M4 25L1 26M4 34L1 34M4 42L1 43M4 51L1 52M5 59L2 60" stroke-width=".65"/>
+    <path d="M236 16L239 15M236 25L239 26M236 34L239 34M236 43L239 44M235 52L238 53M234 60L237 61" stroke-width=".65"/>
+  </g>
+</svg>

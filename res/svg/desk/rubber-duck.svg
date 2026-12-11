@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="470" height="330" viewBox="0 0 470 330">
+  <defs>
+    <radialGradient id="duck-body" cx=".42" cy=".2" r=".95">
+      <stop offset="0" stop-color="#ffe98c"/>
+      <stop offset=".26" stop-color="#fdd557"/>
+      <stop offset=".56" stop-color="#f1b827"/>
+      <stop offset=".82" stop-color="#d18d10"/>
+      <stop offset="1" stop-color="#8f5a08"/>
+    </radialGradient>
+    <radialGradient id="duck-head" cx=".42" cy=".22" r=".88">
+      <stop offset="0" stop-color="#fff4b6"/>
+      <stop offset=".26" stop-color="#fddc52"/>
+      <stop offset=".62" stop-color="#efac18"/>
+      <stop offset="1" stop-color="#9d6407"/>
+    </radialGradient>
+    <linearGradient id="duck-wing" x1=".1" y1="0" x2=".35" y2="1">
+      <stop offset="0" stop-color="#ffe58a"/>
+      <stop offset=".42" stop-color="#f9cb3f"/>
+      <stop offset=".78" stop-color="#e5a51a"/>
+      <stop offset="1" stop-color="#b8790a"/>
+    </linearGradient>
+    <linearGradient id="duck-beak" x1=".1" y1="0" x2=".2" y2="1">
+      <stop offset="0" stop-color="#ffd084"/>
+      <stop offset=".38" stop-color="#f79b38"/>
+      <stop offset="1" stop-color="#a94e0a"/>
+    </linearGradient>
+    <radialGradient id="duck-shade" cx=".44" cy=".28" r=".78">
+      <stop offset="0" stop-color="#6a4000" stop-opacity="0"/>
+      <stop offset=".58" stop-color="#6a4000" stop-opacity=".03"/>
+      <stop offset=".86" stop-color="#6a4000" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#412400" stop-opacity=".6"/>
+    </radialGradient>
+    <linearGradient id="duck-bounce" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1b0" stop-opacity="0"/>
+      <stop offset="1" stop-color="#ffdf86" stop-opacity=".5"/>
+    </linearGradient>
+    <filter id="duck-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4.5"/>
+    </filter>
+    <filter id="duck-tiny" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.4"/>
+    </filter>
+    <filter id="duck-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="3" seed="5"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <clipPath id="duck-clip">
+      <path d="M178 118C236 94 336 100 388 128 434 153 438 204 406 236 370 272 284 276 230 258 190 245 164 218 160 190 156 162 164 130 178 118Z"/>
+      <path d="M398 140C428 114 458 116 464 134 468 152 442 166 414 160 399 156 392 149 398 140Z"/>
+      <circle cx="148" cy="172" r="58"/>
+      <path d="M104 150C74 144 40 152 24 164 14 172 18 184 32 190 58 200 92 196 106 184Z"/>
+    </clipPath>
+    <clipPath id="duck-wing-clip-top">
+      <path d="M208 132C258 112 334 116 378 136 402 147 400 166 372 174 332 186 260 178 224 162 202 152 196 138 208 132Z"/>
+    </clipPath>
+  </defs>
+  <g transform="rotate(-22 240 195)">
+    <g clip-path="url(#duck-clip)">
+      <path d="M178 118C236 94 336 100 388 128 434 153 438 204 406 236 370 272 284 276 230 258 190 245 164 218 160 190 156 162 164 130 178 118Z" fill="url(#duck-body)"/>
+      <path d="M398 140C428 114 458 116 464 134 468 152 442 166 414 160 399 156 392 149 398 140Z" fill="#d3970f"/>
+      <path d="M398 140C428 114 458 116 464 134 468 152 442 166 414 160 399 156 392 149 398 140Z" fill="url(#duck-shade)" opacity=".55"/>
+      <path d="M402 146C424 128 444 128 450 138" fill="none" stroke="#f8dd90" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+      <path d="M208 132C258 112 334 116 378 136 402 147 400 166 372 174 332 186 260 178 224 162 202 152 196 138 208 132Z" fill="url(#duck-wing)"/>
+      <path d="M208 132C258 112 334 116 378 136 402 147 400 166 372 174 332 186 260 178 224 162 202 152 196 138 208 132Z" fill="#fff" opacity=".1"/>
+      <g clip-path="url(#duck-wing-clip-top)">
+        <path d="M208 132C258 112 334 116 378 136 402 147 400 166 372 174 332 186 260 178 224 162 202 152 196 138 208 132Z" fill="url(#duck-bounce)"/>
+      </g>
+      <path d="M210 138C258 120 330 124 374 144" fill="none" stroke="#fff6cd" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+      <path d="M214 158C252 172 316 180 358 172" fill="none" stroke="#9a5c06" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+      <path d="M216 156C254 170 314 178 356 170" fill="none" stroke="#ffe9ab" stroke-width="1.2" stroke-linecap="round" opacity=".4"/>
+      <path d="M216 236C266 258 344 258 384 236 406 224 400 206 372 202 330 196 258 202 224 218 206 226 204 232 216 236Z" fill="url(#duck-wing)"/>
+      <path d="M216 236C266 258 344 258 384 236 406 224 400 206 372 202 330 196 258 202 224 218 206 226 204 232 216 236Z" fill="#6a4000" opacity=".14"/>
+      <path d="M226 224C266 238 330 240 368 224" fill="none" stroke="#9a5c06" stroke-width="2.4" stroke-linecap="round" opacity=".38"/>
+      <path d="M230 226C268 240 328 242 366 226" fill="none" stroke="#ffe9ab" stroke-width="1.1" stroke-linecap="round" opacity=".32"/>
+      <path d="M244 190C294 182 352 184 396 196" fill="none" stroke="#8f5803" stroke-width="16" stroke-linecap="round" opacity=".2" filter="url(#duck-soft)"/>
+      <path d="M244 188C294 180 350 182 394 194" fill="none" stroke="#fff0b8" stroke-width="3" stroke-linecap="round" opacity=".3" filter="url(#duck-tiny)"/>
+      <path d="M266 200C310 194 358 196 394 204" fill="none" stroke="#a46a06" stroke-width="1.2" opacity=".28"/>
+      <path d="M186 126C198 148 198 196 184 220" fill="none" stroke="#7d4a02" stroke-width="2.6" stroke-linecap="round" opacity=".5"/>
+      <path d="M190 124C202 146 202 194 188 218" fill="none" stroke="#fff2c4" stroke-width="1.4" stroke-linecap="round" opacity=".35"/>
+      <circle cx="148" cy="172" r="58" fill="url(#duck-head)"/>
+      <path d="M186 136C198 156 198 196 184 214" fill="none" stroke="#8a5202" stroke-width="15" stroke-linecap="round" opacity=".28" filter="url(#duck-soft)"/>
+      <path d="M188 134C200 154 200 194 186 212" fill="none" stroke="#ffe9a8" stroke-width="4" stroke-linecap="round" opacity=".38" filter="url(#duck-tiny)"/>
+      <path d="M104 150C74 144 40 152 24 164 14 172 18 184 32 190 58 200 92 196 106 184Z" fill="url(#duck-beak)"/>
+      <path d="M104 152C80 146 48 154 32 166" fill="none" stroke="#8b3f06" stroke-width="2.8" stroke-linecap="round" opacity=".7"/>
+      <path d="M102 180C82 188 56 186 40 180" fill="none" stroke="#ffd695" stroke-width="1.8" stroke-linecap="round" opacity=".52"/>
+      <path d="M100 164C74 162 46 166 28 173" fill="none" stroke="#c96a12" stroke-width="1.2" stroke-linecap="round" opacity=".5"/>
+      <circle cx="88" cy="158" r="2.1" fill="#6e3503" opacity=".7"/>
+      <circle cx="86" cy="168" r="1.9" fill="#6e3503" opacity=".55"/>
+      <path d="M100 146C82 146 60 150 44 158" fill="none" stroke="#ffd79a" stroke-width="2.6" stroke-linecap="round" opacity=".6"/>
+      <path d="M28 162C20 166 18 173 23 178" fill="none" stroke="#fff3cd" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+      <path d="M140 126C158 118 180 118 196 124" fill="none" stroke="#fff4bd" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+      <ellipse cx="136" cy="142" rx="24" ry="12" fill="#fffbe4" opacity=".5" transform="rotate(-28 136 142)"/>
+      <ellipse cx="130" cy="136" rx="9.5" ry="4.4" fill="#fff" opacity=".75" transform="rotate(-28 130 136)"/>
+      <ellipse cx="300" cy="132" rx="46" ry="8.5" fill="#fff6c8" opacity=".22" transform="rotate(-6 300 132)"/>
+      <ellipse cx="290" cy="130" rx="17" ry="3.4" fill="#fff" opacity=".32" transform="rotate(-6 290 130)"/>
+      <ellipse cx="402" cy="214" rx="14" ry="4.6" fill="#fff0b0" opacity=".18" transform="rotate(24 402 214)"/>
+      <ellipse cx="122" cy="154" rx="6.6" ry="5.4" fill="#1d1610" transform="rotate(-34 122 154)"/>
+      <ellipse cx="120.4" cy="152.2" rx="2.1" ry="1.5" fill="#fff" opacity=".9"/>
+      <ellipse cx="122" cy="196" rx="5.8" ry="4.7" fill="#1d1610" transform="rotate(30 122 196)"/>
+      <ellipse cx="120.6" cy="194.4" rx="1.7" ry="1.2" fill="#fff" opacity=".72"/>
+      <path d="M109 138C116 133 126 132 134 135" fill="none" stroke="#875002" stroke-width="1.3" stroke-linecap="round" opacity=".42"/>
+      <path d="M110 210C118 215 130 215 137 212" fill="none" stroke="#875002" stroke-width="1.2" stroke-linecap="round" opacity=".32"/>
+      <path d="M146 114C156 110 168 110 178 113" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".22"/>
+      <path d="M368 156C380 160 388 166 393 174" fill="none" stroke="#a46a06" stroke-width="1.3" opacity=".3"/>
+      <path d="M272 254C290 260 312 260 330 256" fill="none" stroke="#9a6104" stroke-width="1.2" opacity=".26"/>
+      <rect x="0" y="0" width="470" height="330" filter="url(#duck-grain)" opacity=".08" clip-path="url(#duck-clip)"/>
+      <path d="M342 148l15 7-10 4" fill="none" stroke="#c9890c" stroke-width="1.1" opacity=".55"/>
+      <path d="M357 155l7 3" fill="none" stroke="#f7d887" stroke-width="1" opacity=".45"/>
+      <path d="M250 212C276 208 304 208 326 210" fill="none" stroke="#fff" stroke-width="1" opacity=".14"/>
+      <circle cx="358" cy="220" r="1.4" fill="#7c4d03" opacity=".28"/>
+      <circle cx="318" cy="238" r="1" fill="#7c4d03" opacity=".24"/>
+      <circle cx="246" cy="250" r="1.2" fill="#7c4d03" opacity=".2"/>
+      <path d="M182 246C244 268 330 268 386 234" fill="none" stroke="#ffe08a" stroke-width="2.2" stroke-linecap="round" opacity=".3" filter="url(#duck-tiny)"/>
+      <path d="M396 178C412 176 424 170 432 162" fill="none" stroke="#ffe8a8" stroke-width="1.6" stroke-linecap="round" opacity=".25"/>
+      <rect x="0" y="0" width="470" height="330" fill="url(#duck-shade)"/>
+    </g>
+  </g>
+</svg>

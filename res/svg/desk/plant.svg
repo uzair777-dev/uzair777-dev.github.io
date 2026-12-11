@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <defs>
+    <radialGradient id="plant-pot" cx=".38" cy=".3" r=".78">
+      <stop offset="0" stop-color="#c9764a"/>
+      <stop offset=".45" stop-color="#b25f37"/>
+      <stop offset=".78" stop-color="#8f4525"/>
+      <stop offset="1" stop-color="#6b3019"/>
+    </radialGradient>
+    <radialGradient id="plant-rim" cx=".36" cy=".24" r=".8">
+      <stop offset="0" stop-color="#dd8f60"/>
+      <stop offset=".42" stop-color="#c47145"/>
+      <stop offset=".8" stop-color="#9a4d29"/>
+      <stop offset="1" stop-color="#71341a"/>
+    </radialGradient>
+    <radialGradient id="plant-soil" cx=".42" cy=".34" r=".8">
+      <stop offset="0" stop-color="#5b4230"/>
+      <stop offset=".55" stop-color="#43301f"/>
+      <stop offset="1" stop-color="#2c1d12"/>
+    </radialGradient>
+    <radialGradient id="plant-leaf" cx=".4" cy=".3" r=".9">
+      <stop offset="0" stop-color="#a9c88b"/>
+      <stop offset=".35" stop-color="#7fa662"/>
+      <stop offset=".7" stop-color="#587f45"/>
+      <stop offset="1" stop-color="#34552c"/>
+    </radialGradient>
+    <radialGradient id="plant-leaf-in" cx=".42" cy=".36" r=".85">
+      <stop offset="0" stop-color="#c4d9a4"/>
+      <stop offset=".4" stop-color="#9dbd77"/>
+      <stop offset=".78" stop-color="#6d9455"/>
+      <stop offset="1" stop-color="#436936"/>
+    </radialGradient>
+    <radialGradient id="plant-tip" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#d78a86" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#b06a68" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="plant-soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="plant-tiny" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.6"/>
+    </filter>
+    <filter id="plant-clay" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="4" seed="17"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="plant-soiltex" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="3" seed="21"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="plant-leaftex" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".35" numOctaves="3" seed="6" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <clipPath id="plant-outer">
+      <circle cx="240" cy="240" r="196"/>
+    </clipPath>
+    <clipPath id="plant-inner">
+      <circle cx="240" cy="240" r="148"/>
+    </clipPath>
+  </defs>
+
+  <g transform="rotate(14 240 240)">
+    <circle cx="240" cy="242" r="198" fill="#5d2a16"/>
+    <circle cx="240" cy="240" r="196" fill="url(#plant-pot)"/>
+    <circle cx="240" cy="240" r="196" fill="url(#plant-clay)" opacity=".14"/>
+    <circle cx="240" cy="240" r="188" fill="none" stroke="#e09a6a" stroke-width="2" opacity=".25"/>
+    <path d="M84 148A180 180 0 0 1 220 58" fill="none" stroke="#e8a778" stroke-width="8" stroke-linecap="round" opacity=".25" filter="url(#plant-soft)"/>
+    <path d="M78 172A176 176 0 0 1 196 70" fill="none" stroke="#f2c4a0" stroke-width="3" stroke-linecap="round" opacity=".28"/>
+
+    <circle cx="240" cy="240" r="158" fill="#7a3a1f"/>
+    <circle cx="240" cy="240" r="156" fill="url(#plant-rim)"/>
+    <circle cx="240" cy="240" r="156" fill="url(#plant-clay)" opacity=".12"/>
+    <circle cx="240" cy="240" r="156" fill="none" stroke="#5e2814" stroke-width="2" opacity=".55"/>
+    <circle cx="240" cy="240" r="148" fill="none" stroke="#ebb088" stroke-width="2" opacity=".28"/>
+    <path d="M122 152A140 140 0 0 1 236 96" fill="none" stroke="#f0b98d" stroke-width="4" stroke-linecap="round" opacity=".35" filter="url(#plant-tiny)"/>
+
+    <circle cx="240" cy="240" r="148" fill="#2a1a10"/>
+    <circle cx="240" cy="240" r="146" fill="url(#plant-soil)"/>
+    <circle cx="240" cy="240" r="146" fill="url(#plant-soiltex)" opacity=".3"/>
+    <g opacity=".55">
+      <ellipse cx="180" cy="196" rx="7" ry="4" fill="#6b4d34" transform="rotate(-20 180 196)"/>
+      <ellipse cx="312" cy="220" rx="6" ry="3.4" fill="#6b4d34" transform="rotate(16 312 220)"/>
+      <ellipse cx="212" cy="318" rx="5.6" ry="3.2" fill="#7a5940" transform="rotate(-8 212 318)"/>
+      <ellipse cx="296" cy="304" rx="4.6" ry="2.6" fill="#7a5940" transform="rotate(24 296 304)"/>
+      <circle cx="158" cy="266" r="2.6" fill="#c9a582"/>
+      <circle cx="330" cy="268" r="2.2" fill="#c9a582"/>
+      <circle cx="258" cy="344" r="2" fill="#b99674"/>
+      <circle cx="196" cy="160" r="1.8" fill="#b99674"/>
+    </g>
+    <circle cx="240" cy="240" r="146" fill="none" stroke="#1a0f08" stroke-width="8" opacity=".35" filter="url(#plant-tiny)"/>
+    <path d="M146 320A140 140 0 0 1 120 250" fill="none" stroke="#000" stroke-width="10" opacity=".22" filter="url(#plant-soft)"/>
+
+    <g clip-path="url(#plant-inner)">
+      <g>
+        <path d="M240 240C214 218 196 188 198 160 232 166 252 196 252 228Z" fill="#2f4a28"/>
+        <path d="M240 240C252 206 276 184 306 178 306 210 282 238 252 246Z" fill="#32502b"/>
+        <path d="M240 240C264 244 288 262 298 290 268 294 244 274 236 250Z" fill="#2d4826"/>
+        <path d="M240 240C222 268 194 286 164 290 160 258 184 234 214 228Z" fill="#30502a"/>
+        <path d="M240 240C208 234 182 214 172 186 202 180 226 200 236 226Z" fill="#33522c"/>
+      </g>
+
+      <g filter="url(#plant-leaftex)">
+        <path d="M240 240C222 202 200 168 204 128 236 148 254 190 252 232Z" fill="url(#plant-leaf)"/>
+        <path d="M240 240C258 206 288 170 330 150 330 190 300 226 254 240Z" fill="url(#plant-leaf-in)"/>
+        <path d="M240 240C270 262 296 292 304 330 268 326 244 296 232 254Z" fill="url(#plant-leaf)"/>
+        <path d="M240 240C214 268 182 292 142 300 148 262 180 238 220 232Z" fill="url(#plant-leaf-in)"/>
+        <path d="M240 240C204 236 172 214 156 182 196 178 226 200 238 228Z" fill="url(#plant-leaf)"/>
+        <path d="M240 240C250 200 274 170 314 152 314 190 288 220 254 234Z" fill="url(#plant-leaf)"/>
+        <path d="M240 240C272 242 302 260 320 292 282 296 254 276 238 246Z" fill="url(#plant-leaf-in)"/>
+        <path d="M240 240C218 264 190 282 154 288 154 254 182 232 218 226Z" fill="url(#plant-leaf)"/>
+        <path d="M240 240C212 214 194 182 196 146 230 158 250 194 248 230Z" fill="url(#plant-leaf-in)"/>
+      </g>
+
+      <g>
+        <path d="M240 240C226 210 210 178 212 146" fill="none" stroke="#c3d9a0" stroke-width="2" opacity=".28"/>
+        <path d="M240 240C256 214 282 186 314 168" fill="none" stroke="#d2e4b0" stroke-width="1.8" opacity=".26"/>
+        <path d="M240 240C260 258 284 284 296 314" fill="none" stroke="#b9d096" stroke-width="1.6" opacity=".22"/>
+        <path d="M240 240C218 260 192 279 162 288" fill="none" stroke="#c3d9a0" stroke-width="1.6" opacity=".22"/>
+        <path d="M240 240C216 234 190 220 172 200" fill="none" stroke="#cfe1ad" stroke-width="1.4" opacity=".2"/>
+        <path d="M240 240C248 208 266 180 298 160" fill="none" stroke="#cfe1ad" stroke-width="1.4" opacity=".2"/>
+        <path d="M240 240C264 244 290 258 306 280" fill="none" stroke="#b9d096" stroke-width="1.4" opacity=".2"/>
+        <path d="M240 240C222 260 198 276 170 283" fill="none" stroke="#c3d9a0" stroke-width="1.4" opacity=".18"/>
+      </g>
+
+      <g>
+        <path d="M240 240C226 210 210 178 212 146 242 166 256 202 250 236Z" fill="#7fa662" opacity=".35" filter="url(#plant-tiny)"/>
+        <path d="M240 240C258 214 282 186 314 168 310 196 292 220 256 236Z" fill="#a3c184" opacity=".3" filter="url(#plant-tiny)"/>
+      </g>
+
+      <g>
+        <ellipse cx="212" cy="146" rx="10" ry="8" fill="#cf8f8a" opacity=".38" transform="rotate(-18 212 146)"/>
+        <ellipse cx="312" cy="168" rx="9" ry="7" fill="#cf8f8a" opacity=".32" transform="rotate(24 312 168)"/>
+        <ellipse cx="300" cy="320" rx="8" ry="6" fill="#c78580" opacity=".28" transform="rotate(14 300 320)"/>
+        <ellipse cx="146" cy="296" rx="9" ry="7" fill="#c78580" opacity=".3" transform="rotate(-16 146 296)"/>
+        <ellipse cx="158" cy="182" rx="8" ry="6" fill="#cf8f8a" opacity=".24" transform="rotate(-28 158 182)"/>
+      </g>
+
+      <g opacity=".5">
+        <path d="M228 196C232 188 236 180 238 172" fill="none" stroke="#e8f2d4" stroke-width="1" opacity=".6"/>
+        <path d="M268 196C272 190 278 184 284 180" fill="none" stroke="#e8f2d4" stroke-width=".9" opacity=".5"/>
+        <path d="M278 274C282 280 286 286 288 292" fill="none" stroke="#e8f2d4" stroke-width=".9" opacity=".5"/>
+      </g>
+
+      <g>
+        <path d="M214 280C206 288 202 298 202 306 210 302 218 294 222 286Z" fill="#5f7f48" opacity=".65"/>
+        <path d="M266 286C274 294 280 302 282 310 272 308 264 300 260 292Z" fill="#4f6d3c" opacity=".6"/>
+        <path d="M214 280C206 288 202 298 202 306" fill="none" stroke="#334c28" stroke-width="1" opacity=".5"/>
+        <path d="M266 286C274 294 280 302 282 310" fill="none" stroke="#334c28" stroke-width="1" opacity=".45"/>
+      </g>
+
+      <ellipse cx="240" cy="240" rx="16" ry="13" fill="#2c4524" opacity=".6"/>
+      <circle cx="236" cy="236" r="5" fill="#39582c" opacity=".5"/>
+      <circle cx="247" cy="246" r="3.4" fill="#39582c" opacity=".4"/>
+
+      <g opacity=".55">
+        <path d="M118 254C122 246 128 242 136 240" fill="none" stroke="#b9a08c" stroke-width="1" opacity=".5"/>
+        <path d="M348 286C352 278 358 274 364 272" fill="none" stroke="#b9a08c" stroke-width="1" opacity=".45"/>
+        <circle cx="352" cy="196" r="1.6" fill="#b9a08c"/>
+        <circle cx="126" cy="330" r="1.4" fill="#b9a08c"/>
+      </g>
+    </g>
+
+    <g clip-path="url(#plant-outer)">
+      <path d="M104 300A140 140 0 0 0 148 372" fill="none" stroke="#f0c39c" stroke-width="2" opacity=".18"/>
+      <path d="M400 172C416 196 422 226 420 254" fill="none" stroke="#000" stroke-width="4" opacity=".12"/>
+      <path d="M344 100C368 112 384 132 394 154" fill="none" stroke="#e8a778" stroke-width="2" opacity=".16"/>
+    </g>
+
+    <path d="M70 322A180 180 0 0 1 96 388" fill="none" stroke="#000" stroke-width="14" opacity=".18" filter="url(#plant-soft)"/>
+    <path d="M396 220A176 176 0 0 1 402 274" fill="none" stroke="#000" stroke-width="10" opacity=".14" filter="url(#plant-soft)"/>
+
+    <g>
+      <path d="M352 128C364 120 374 122 380 130 384 140 376 150 364 152 352 152 346 140 352 128Z" fill="#a95a34"/>
+      <path d="M352 128C364 120 374 122 380 130 384 140 376 150 364 152 352 152 346 140 352 128Z" fill="#5c2812" opacity=".55"/>
+      <path d="M352 130C360 124 370 124 376 130" fill="none" stroke="#f2c6a2" stroke-width="2" opacity=".55"/>
+      <path d="M380 130C386 136 384 146 376 150" fill="none" stroke="#3d1a0b" stroke-width="2" opacity=".4"/>
+    </g>
+    <g>
+      <path d="M112 250C102 246 96 236 100 228 108 220 122 224 126 234 130 244 122 252 112 250Z" fill="#9d522e"/>
+      <path d="M112 250C102 246 96 236 100 228 108 220 122 224 126 234 130 244 122 252 112 250Z" fill="#5c2812" opacity=".5"/>
+      <path d="M104 228C110 224 120 226 124 232" fill="none" stroke="#c9865c" stroke-width="1.6" opacity=".45"/>
+    </g>
+
+    <path d="M232 184C236 178 242 176 248 178" fill="none" stroke="#a9c88b" stroke-width="1.2" opacity=".22"/>
+    <path d="M188 322C194 326 200 328 206 328" fill="none" stroke="#a9c88b" stroke-width="1.2" opacity=".2"/>
+  </g>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='230' height='230' viewBox='0 0 230 230'>
+<defs>
+<linearGradient id='set-square-wood' x1='.2' y1='0' x2='.8' y2='1'>
+<stop offset='0' stop-color='#d8b184'/><stop offset='.22' stop-color='#c79b6a'/><stop offset='.55' stop-color='#b28450'/><stop offset='.82' stop-color='#96693a'/><stop offset='1' stop-color='#7a5229'/>
+</linearGradient>
+<linearGradient id='set-square-edge' x1='0' y1='0' x2='.4' y2='1'>
+<stop offset='0' stop-color='#fbe3c0' stop-opacity='.9'/><stop offset='.4' stop-color='#fbe3c0' stop-opacity='.08'/><stop offset='.72' stop-color='#3a2109' stop-opacity='.12'/><stop offset='1' stop-color='#2c1705' stop-opacity='.5'/>
+</linearGradient>
+<linearGradient id='set-square-knob' x1='.3' y1='0' x2='.7' y2='1'>
+<stop offset='0' stop-color='#e3bd90'/><stop offset='.3' stop-color='#c99a66'/><stop offset='.62' stop-color='#a87a48'/><stop offset='1' stop-color='#77512a'/>
+</linearGradient>
+<radialGradient id='set-square-dust' cx='.5' cy='.5' r='.5'>
+<stop offset='0' stop-color='#f8f5ea' stop-opacity='.6'/><stop offset='1' stop-color='#f8f5ea' stop-opacity='0'/>
+</radialGradient>
+<filter id='set-square-fibre' x='0' y='0' width='230' height='230' filterUnits='userSpaceOnUse' primitiveUnits='userSpaceOnUse'>
+<feTurbulence type='fractalNoise' baseFrequency='.014 .3' numOctaves='4' seed='8' stitchTiles='stitch'/>
+<feColorMatrix result='n' values='0 0 0 0 .3 0 0 0 0 .17 0 0 0 0 .06 0 0 0 1.7 -.65'/>
+<feComposite in='n' in2='SourceGraphic' operator='in'/>
+</filter>
+<filter id='set-square-grit' x='0' y='0' width='230' height='230' filterUnits='userSpaceOnUse' primitiveUnits='userSpaceOnUse'>
+<feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='2' seed='3' stitchTiles='stitch'/>
+<feColorMatrix result='n' values='0 0 0 0 .96 0 0 0 0 .95 0 0 0 0 .88 0 0 0 2.4 -1.05'/>
+<feComposite in='n' in2='SourceGraphic' operator='in'/>
+</filter>
+<filter id='set-square-blur' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='1.2'/></filter>
+<filter id='set-square-blur2' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='2.6'/></filter>
+<clipPath id='set-square-clip'><path d='M14,216 L14,22 Q14,14 22,14 L216,216 Z M42,188 L42,75 L154,188 Z' clip-rule='evenodd'/></clipPath>
+<clipPath id='set-square-hole'><path d='M42,188 L42,75 L154,188 Z'/></clipPath>
+</defs>
+
+<path d='M16.6,218.6 L16.6,23 Q16.6,16.6 23,16.6 L218.6,218.6 Z' fill='#5c3b1c' opacity='.55'/>
+<path d='M14,216 L14,22 Q14,14 22,14 L216,216 Z M42,188 L42,75 L154,188 Z' fill='url(#set-square-wood)' fill-rule='evenodd'/>
+<path d='M42,188 L42,75 L154,188 Z' fill='none' stroke='#4a2e14' stroke-width='1.8' opacity='.5'/>
+
+<g clip-path='url(#set-square-clip)'>
+<rect x='0' y='0' width='230' height='230' filter='url(#set-square-fibre)' opacity='.4'/>
+<g stroke='#7d532c' fill='none' opacity='.35'>
+<path d='M20,196 q40,1.6 80,.4 q50,-1.6 100,.6' stroke-width='.7'/>
+<path d='M20,202 q46,-1.4 92,-.2 q44,1.2 88,-.4' stroke-width='.5'/>
+<path d='M20,209 q42,1 84,.2 q48,-1 96,.2' stroke-width='.6'/>
+<path d='M26,26 q1.4,50 .2,100 q-1,40 -.2,80' stroke-width='.6'/>
+<path d='M33,26 q-1,54 .2,108 q1,34 .2,68' stroke-width='.45'/>
+</g>
+<g stroke='#f6d9b0' fill='none' opacity='.22'>
+<path d='M20,192 q44,-1.2 88,-.2 q46,1 90,-.2' stroke-width='.6'/>
+<path d='M26,22 q.8,60 .2,120' stroke-width='.5'/>
+</g>
+<path d='M60,96 q4,1 8,.4 q4,-.6 8,.2 q-8,1.2 -16,-.6 Z' fill='#8a5f31' opacity='.35'/>
+<ellipse cx='50' cy='150' rx='3' ry='1.6' fill='#7b5227' opacity='.3'/>
+<ellipse cx='120' cy='205' rx='9' ry='3' fill='#7b5227' opacity='.22' filter='url(#set-square-blur)'/>
+
+<g>
+<ellipse cx='118' cy='205' rx='15' ry='12' fill='#3a220c' opacity='.35' filter='url(#set-square-blur2)'/>
+<circle cx='116' cy='202' r='13.4' fill='#5e3d1a' opacity='.6'/>
+<circle cx='116' cy='201' r='12' fill='#6d4a24'/>
+<circle cx='116' cy='201' r='12' fill='url(#set-square-knob)'/>
+<circle cx='116' cy='201' r='9.6' fill='none' stroke='#8a6236' stroke-width='.7' opacity='.7'/>
+<circle cx='116' cy='201' r='6.4' fill='#c0945f'/>
+<circle cx='116' cy='201' r='6.4' fill='url(#set-square-knob)'/>
+<circle cx='116' cy='201' r='3' fill='#8f6537' opacity='.55'/>
+<ellipse cx='111.6' cy='196.4' rx='4.4' ry='2.8' fill='#f4d6ad' opacity='.45' transform='rotate(-38 111.6 196.4)'/>
+<path d='M105,206 q10,6 21,1' stroke='#4f3315' stroke-width='.8' fill='none' opacity='.4'/>
+<path d='M108,193 q6,-2.4 12,-.6' stroke='#fbe6c6' stroke-width='.6' fill='none' opacity='.5'/>
+</g>
+
+<circle cx='30' cy='60' r='3.4' fill='#2f1b08' opacity='.85'/>
+<circle cx='29.2' cy='59' r='1.2' fill='#8a6135' opacity='.6'/>
+
+<path d='M14,216 L14,22 Q14,14 22,14' stroke='url(#set-square-edge)' stroke-width='3.4' fill='none'/>
+<path d='M22,14 L216,216' stroke='#5f3d1c' stroke-width='1.6' opacity='.5'/>
+<path d='M20.4,14.8 L214.4,215' stroke='#f2d3aa' stroke-width='.6' opacity='.4'/>
+</g>
+<path d='M42,188 L42,75 L154,188 Z' fill='none' stroke='url(#set-square-edge)' stroke-width='2.6'/>
+<path d='M42,188 L42,75 L154,188 Z' fill='none' stroke='#4a2e14' stroke-width='.6' opacity='.5'/>
+
+<path d='M214,216 L216,216 L216,214 Q214.8,215.2 213.4,215.6 Z' fill='#e9c69b' opacity='.55'/>
+<path d='M16,20 q2,-4 6,-4' stroke='#3a2109' stroke-width='.6' fill='none' opacity='.4'/>
+
+<g clip-path='url(#set-square-clip)'>
+<ellipse cx='90' cy='205' rx='22' ry='6' fill='url(#set-square-dust)' opacity='.7'/>
+<ellipse cx='170' cy='150' rx='18' ry='7' fill='url(#set-square-dust)' opacity='.45' transform='rotate(-45 170 150)'/>
+<ellipse cx='28' cy='120' rx='8' ry='18' fill='url(#set-square-dust)' opacity='.45'/>
+<path d='M70,204 q18,-2 34,-.6' stroke='#f8f5ec' stroke-width='1.1' fill='none' opacity='.4'/>
+<path d='M180,178 q6,5 12,11' stroke='#f8f5ec' stroke-width='.9' fill='none' opacity='.3'/>
+<rect x='0' y='0' width='230' height='230' filter='url(#set-square-grit)' opacity='.22'/>
+<g fill='#fbf8ef' opacity='.5'>
+<circle cx='64' cy='207' r='.6'/><circle cx='78' cy='209' r='.4'/><circle cx='110' cy='212' r='.5'/><circle cx='150' cy='196' r='.45'/><circle cx='176' cy='170' r='.5'/><circle cx='30' cy='108' r='.4'/><circle cx='24' cy='150' r='.35'/>
+</g>
+<path d='M14,178 l3,6' stroke='#4d3013' stroke-width='.8' opacity='.5'/>
+<path d='M96,213 l7,-1.4' stroke='#5c3d1c' stroke-width='.7' opacity='.45'/>
+</g>
+</svg>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="154" viewBox="0 0 200 154">
+  <defs>
+    <linearGradient id="sticky-dne-paper" x1=".12" y1="0" x2=".88" y2="1">
+      <stop offset="0" stop-color="#fff9d9"/>
+      <stop offset=".24" stop-color="#f7edbd"/>
+      <stop offset=".54" stop-color="#eee1a8"/>
+      <stop offset=".8" stop-color="#e5d393"/>
+      <stop offset="1" stop-color="#cbb673"/>
+    </linearGradient>
+    <linearGradient id="sticky-dne-edge" x1="0" y1="0" x2=".25" y2="1">
+      <stop offset="0" stop-color="#fffde8" stop-opacity=".9"/>
+      <stop offset=".45" stop-color="#fffde8" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#75612e" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="sticky-dne-curl" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9d874d"/>
+      <stop offset=".38" stop-color="#d8c382"/>
+      <stop offset=".7" stop-color="#fff4c5"/>
+      <stop offset="1" stop-color="#b39b5c"/>
+    </linearGradient>
+    <linearGradient id="sticky-dne-tape" x1="0" y1="0" x2=".2" y2="1">
+      <stop offset="0" stop-color="#ead9a5" stop-opacity=".76"/>
+      <stop offset=".18" stop-color="#fff0c1" stop-opacity=".65"/>
+      <stop offset=".62" stop-color="#d5bd83" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#aa905b" stop-opacity=".68"/>
+    </linearGradient>
+    <radialGradient id="sticky-dne-age" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#9d792f" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#9d792f" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sticky-dne-fibre" x="0" y="0" width="200" height="154" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse">
+      <feTurbulence type="fractalNoise" baseFrequency=".48 .62" numOctaves="3" seed="19" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .11 0 0 0 1.8 -.75"/>
+    </filter>
+    <filter id="sticky-dne-soft" x="-30%" y="-50%" width="160%" height="200%">
+      <feGaussianBlur stdDeviation="1.5"/>
+    </filter>
+    <filter id="sticky-dne-ink" x="-3%" y="-8%" width="106%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="5" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale=".32" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <clipPath id="sticky-dne-clip">
+      <path d="M18 25L34 22L54 24L75 21L96 23L119 20L143 22L164 19L183 22L184 43L187 65L184 87L187 108L184 132L174 137L161 134L148 139L134 136L120 141L106 137L92 141L78 137L63 141L49 137L35 141L21 137L19 117L21 96L17 76L20 54Z"/>
+    </clipPath>
+    <clipPath id="sticky-dne-tape-left"><path d="M25 8L70 5L75 31L69 34L28 36L26 31L28 27L24 23L27 18L24 14Z"/></clipPath>
+    <clipPath id="sticky-dne-tape-right"><path d="M135 5L178 10L176 16L179 20L175 24L177 29L173 37L130 31Z"/></clipPath>
+  </defs>
+
+  <path d="M18 25L34 22L54 24L75 21L96 23L119 20L143 22L164 19L183 22L184 43L187 65L184 87L187 108L184 132L174 137L161 134L148 139L134 136L120 141L106 137L92 141L78 137L63 141L49 137L35 141L21 137L19 117L21 96L17 76L20 54Z" fill="url(#sticky-dne-paper)"/>
+  <g clip-path="url(#sticky-dne-clip)">
+    <path d="M18 25L74 21L61 139L21 137Z" fill="#fffbe0" opacity=".16"/>
+    <path d="M74 21L119 20L132 138L61 139Z" fill="#8d7334" opacity=".055"/>
+    <path d="M119 20L183 22L184 132L132 138Z" fill="#fff8d5" opacity=".11"/>
+    <ellipse cx="27" cy="119" rx="30" ry="34" fill="url(#sticky-dne-age)"/>
+    <ellipse cx="177" cy="46" rx="24" ry="32" fill="url(#sticky-dne-age)" opacity=".6"/>
+    <rect x="14" y="18" width="176" height="126" filter="url(#sticky-dne-fibre)" opacity=".25"/>
+
+    <g fill="none" stroke-linecap="round">
+      <path d="M67 22C65 38 72 48 69 62C66 79 71 90 65 108C62 119 65 129 62 140" stroke="#8e773d" stroke-width="2.8" opacity=".16" filter="url(#sticky-dne-soft)"/>
+      <path d="M69 22C67 39 74 48 71 63C68 79 73 91 67 109C64 120 67 130 64 140" stroke="#fffce2" stroke-width="1.5" opacity=".52"/>
+      <path d="M125 21C129 39 121 50 127 67C132 82 125 97 131 112C134 122 132 131 134 137" stroke="#8d7334" stroke-width="3" opacity=".13" filter="url(#sticky-dne-soft)"/>
+      <path d="M123 21C127 39 119 50 125 67C130 82 123 97 129 112C132 122 130 131 132 137" stroke="#fffbd9" stroke-width="1.4" opacity=".46"/>
+      <path d="M20 79C46 75 65 82 89 78C115 74 140 82 185 75" stroke="#8c7337" stroke-width="2.4" opacity=".12" filter="url(#sticky-dne-soft)"/>
+      <path d="M20 81C46 77 65 84 89 80C115 76 140 84 185 77" stroke="#fff9d7" stroke-width="1.2" opacity=".36"/>
+      <path d="M33 30L47 44L43 54" stroke="#9a8143" stroke-width="1.2" opacity=".25"/>
+      <path d="M34 29L49 43L45 53" stroke="#fffde5" stroke-width=".9" opacity=".6"/>
+      <path d="M151 114L160 122L177 120" stroke="#8c7134" stroke-width="1.2" opacity=".24"/>
+      <path d="M151 112L161 120L178 118" stroke="#fff8d4" stroke-width=".9" opacity=".48"/>
+      <path d="M91 24L98 34L96 42" stroke="#9a8142" stroke-width=".8" opacity=".22"/>
+      <path d="M28 126L38 121L47 124" stroke="#8d7438" stroke-width=".9" opacity=".2"/>
+    </g>
+
+    <g fill="none" stroke="#33434a" stroke-width="3.25" stroke-linecap="round" stroke-linejoin="round" filter="url(#sticky-dne-ink)">
+      <path d="M45 48L43 68M45 48C60 46 63 67 43 68"/>
+      <path d="M72 48C60 47 59 67 69 69C81 71 85 50 72 48Z"/>
+      <path d="M94 69L96 48L109 68L111 47"/>
+      <path d="M127 48C115 47 113 67 124 69C136 70 140 50 127 48Z"/>
+      <path d="M145 48L164 47M155 48L153 68"/>
+      <path d="M54 88L52 109M54 88L68 88M53 98L65 98M52 109L68 108"/>
+      <path d="M77 109L79 88M79 88C96 86 96 99 79 99M85 99L94 109"/>
+      <path d="M102 109L110 88L119 109M105 101L116 101"/>
+      <path d="M142 89C129 84 122 94 130 98C143 102 140 112 124 108"/>
+      <path d="M151 88L149 109M151 88L165 88M150 98L162 98M149 109L165 108"/>
+    </g>
+    <g fill="none" stroke="#637076" stroke-linecap="round" opacity=".28">
+      <path d="M45 49L44 61M72 49C65 49 63 55 64 60M96 49L105 64M127 49C120 49 118 54 119 60M146 49L158 48" stroke-width=".8"/>
+      <path d="M55 89L65 89M80 90C87 88 91 91 89 94M110 91L115 103M152 90L162 89" stroke-width=".75"/>
+    </g>
+    <path d="M55 120C79 117 113 123 148 118" fill="none" stroke="#3f4a4d" stroke-width="2.3" stroke-linecap="round" opacity=".82"/>
+    <path d="M60 123C87 121 112 125 139 121" fill="none" stroke="#3f4a4d" stroke-width=".8" stroke-linecap="round" opacity=".35"/>
+
+    <path d="M163 134L184 119L184 132L174 137Z" fill="url(#sticky-dne-curl)"/>
+    <path d="M163 134L184 119" stroke="#8f763b" stroke-width=".8" opacity=".5"/>
+    <path d="M167 133L181 123" stroke="#fff7d1" stroke-width=".8" opacity=".6"/>
+    <path d="M18 25L34 22L54 24L75 21L96 23L119 20L143 22L164 19L183 22" fill="none" stroke="#fffde8" stroke-width="1.1" opacity=".7"/>
+    <path d="M21 137L35 141L49 137L63 141L78 137L92 141L106 137L120 141L134 136L148 139L161 134" fill="none" stroke="url(#sticky-dne-edge)" stroke-width="1.4"/>
+    <g fill="#705b29" opacity=".2">
+      <circle cx="31" cy="69" r=".55"/><circle cx="176" cy="93" r=".6"/><circle cx="88" cy="132" r=".45"/>
+      <circle cx="114" cy="30" r=".45"/><circle cx="40" cy="113" r=".4"/><circle cx="154" cy="76" r=".5"/>
+    </g>
+  </g>
+
+  <path d="M29 35L72 31" stroke="#6f572c" stroke-width="3" opacity=".15" filter="url(#sticky-dne-soft)"/>
+  <path d="M132 31L173 37" stroke="#6f572c" stroke-width="3" opacity=".14" filter="url(#sticky-dne-soft)"/>
+  <path d="M25 8L70 5L75 31L69 34L28 36L26 31L28 27L24 23L27 18L24 14Z" fill="url(#sticky-dne-tape)"/>
+  <g clip-path="url(#sticky-dne-tape-left)" fill="none">
+    <path d="M25 11L72 8M26 30L73 26" stroke="#fff4ce" stroke-width="1" opacity=".5"/>
+    <path d="M31 7L34 35M48 6L50 34M65 6L68 33" stroke="#9d854f" stroke-width=".55" opacity=".22"/>
+    <path d="M24 18L73 14M26 24L74 20" stroke="#f8e9bc" stroke-width=".6" opacity=".32"/>
+  </g>
+  <path d="M135 5L178 10L176 16L179 20L175 24L177 29L173 37L130 31Z" fill="url(#sticky-dne-tape)"/>
+  <g clip-path="url(#sticky-dne-tape-right)" fill="none">
+    <path d="M134 8L177 13M132 27L175 33" stroke="#fff4ce" stroke-width="1" opacity=".48"/>
+    <path d="M142 6L138 33M158 8L154 35M172 9L168 36" stroke="#96804d" stroke-width=".55" opacity=".22"/>
+    <path d="M133 16L177 21M132 22L176 27" stroke="#f8e9bc" stroke-width=".6" opacity=".3"/>
+  </g>
+</svg>

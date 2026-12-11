@@ -1,0 +1,62 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='120' height='64' viewBox='0 0 120 64'>
+<defs>
+<linearGradient id='chalk-pieces-y' x1='0' y1='0' x2='0' y2='1'>
+<stop offset='0' stop-color='#c9ab45'/><stop offset='.14' stop-color='#e8d077'/><stop offset='.32' stop-color='#f3e29f'/><stop offset='.58' stop-color='#e4cd6d'/><stop offset='.82' stop-color='#c4a63c'/><stop offset='1' stop-color='#96781f'/>
+</linearGradient>
+<linearGradient id='chalk-pieces-p' x1='0' y1='0' x2='0' y2='1'>
+<stop offset='0' stop-color='#bd7c8f'/><stop offset='.14' stop-color='#dda0b0'/><stop offset='.32' stop-color='#edbcc8'/><stop offset='.58' stop-color='#d99aa9'/><stop offset='.82' stop-color='#b97e90'/><stop offset='1' stop-color='#8e5a6c'/>
+</linearGradient>
+<linearGradient id='chalk-pieces-b' x1='0' y1='0' x2='0' y2='1'>
+<stop offset='0' stop-color='#6390aa'/><stop offset='.14' stop-color='#8ab5cb'/><stop offset='.32' stop-color='#b2d3e2'/><stop offset='.58' stop-color='#86aec6'/><stop offset='.82' stop-color='#6290aa'/><stop offset='1' stop-color='#446c83'/>
+</linearGradient>
+<linearGradient id='chalk-pieces-fy' x1='0' y1='0' x2='1' y2='.3'><stop offset='0' stop-color='#f7edd0'/><stop offset='1' stop-color='#dcc36c'/></linearGradient>
+<linearGradient id='chalk-pieces-fp' x1='0' y1='0' x2='1' y2='.3'><stop offset='0' stop-color='#f6dfe6'/><stop offset='1' stop-color='#d79aa9'/></linearGradient>
+<linearGradient id='chalk-pieces-fb' x1='0' y1='0' x2='1' y2='.3'><stop offset='0' stop-color='#e2f0f6'/><stop offset='1' stop-color='#8ab3c9'/></linearGradient>
+<filter id='chalk-pieces-grit' x='0' y='0' width='120' height='64' filterUnits='userSpaceOnUse' primitiveUnits='userSpaceOnUse'>
+<feTurbulence type='fractalNoise' baseFrequency='.85 .9' numOctaves='2' seed='9' stitchTiles='stitch'/>
+<feColorMatrix in='noise' result='n' values='0 0 0 0 .42 0 0 0 0 .4 0 0 0 0 .35 0 0 0 2.4 -.95'/>
+<feComposite in='n' in2='SourceGraphic' operator='in'/>
+</filter>
+<filter id='chalk-pieces-powder' x='-10%' y='-20%' width='120%' height='140%'>
+<feTurbulence type='fractalNoise' baseFrequency='.5' numOctaves='2' seed='21'/>
+<feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .98 0 0 0 2.2 -1.15'/>
+</filter>
+<filter id='chalk-pieces-soft' x='-60%' y='-60%' width='220%' height='220%'><feGaussianBlur stdDeviation='.55'/></filter>
+</defs>
+
+<g transform='translate(9,13) rotate(-7)'>
+<path d='M2.2,1 H25.8 L31.6,2.7 Q33.4,3.4 33.2,4.3 Q33,5.2 30.8,5.8 L25.4,7.2 H2.2 Q.6,7.2 .6,4.1 Q.6,1 2.2,1 Z' fill='url(#chalk-pieces-y)'/>
+<path d='M2.2,1 H25.8 L31.6,2.7 Q33.4,3.4 33.2,4.3 Q33,5.2 30.8,5.8 L25.4,7.2 H2.2 Q.6,7.2 .6,4.1 Q.6,1 2.2,1 Z' filter='url(#chalk-pieces-grit)' opacity='.4'/>
+<path d='M3.2,2.1 H24.4' stroke='#faf0cf' stroke-width='.55' stroke-linecap='round' fill='none' opacity='.5'/>
+<path d='M25.8,7.1 q2.6,-.4 5,-1.3' stroke='#8b6d1c' stroke-width='.45' fill='none' opacity='.45'/>
+<path d='M2.2,1 L1.4,2.5 L2.7,3.5 L1.2,4.8 L2.5,5.9 L1.6,7.2 H2.2 Z' fill='url(#chalk-pieces-fy)'/>
+<path d='M1.4,2.5 L2.7,3.5 L1.2,4.8 L2.5,5.9' stroke='#bda44f' stroke-width='.26' fill='none' opacity='.6'/>
+<path d='M2.6,1.2 l-.5,1.3' stroke='#f8eecb' stroke-width='.35' opacity='.7'/>
+<ellipse cx='16' cy='7.3' rx='6' ry='.85' fill='#7d6114' opacity='.2' filter='url(#chalk-pieces-soft)'/>
+<g fill='#fdf6dd' opacity='.6'><circle cx='22.6' cy='5.9' r='.28'/><circle cx='26.8' cy='4.6' r='.24'/><circle cx='29.4' cy='6.2' r='.2'/><circle cx='19.4' cy='4.2' r='.2'/></g>
+</g>
+
+<g transform='translate(74,11) rotate(13)'>
+<path d='M2.4,1.1 H25.4 L30.8,2.8 Q32.6,3.5 32.4,4.4 Q32.2,5.3 30,5.9 L24.8,7.3 H2.4 Q.8,7.3 .8,4.2 Q.8,1.1 2.4,1.1 Z' fill='url(#chalk-pieces-p)'/>
+<path d='M2.4,1.1 H25.4 L30.8,2.8 Q32.6,3.5 32.4,4.4 Q32.2,5.3 30,5.9 L24.8,7.3 H2.4 Q.8,7.3 .8,4.2 Q.8,1.1 2.4,1.1 Z' filter='url(#chalk-pieces-grit)' opacity='.38'/>
+<path d='M3.4,2.1 H23.8' stroke='#f8e3e9' stroke-width='.5' stroke-linecap='round' fill='none' opacity='.5'/>
+<path d='M25,7.2 q2.6,-.4 4.8,-1.2' stroke='#8a5261' stroke-width='.4' fill='none' opacity='.4'/>
+<path d='M2.4,1.1 L1.6,2.6 L2.9,3.6 L1.4,4.9 L2.7,6 L1.8,7.3 H2.4 Z' fill='url(#chalk-pieces-fp)'/>
+<path d='M1.6,2.6 L2.9,3.6 L1.4,4.9 L2.7,6' stroke='#c58e9c' stroke-width='.24' fill='none' opacity='.6'/>
+<path d='M24.6,6.6 q2.2,.5 4.2,0' stroke='#f3d4dd' stroke-width='.4' fill='none' opacity='.55'/>
+<ellipse cx='15' cy='7.4' rx='5.6' ry='.8' fill='#5f2f3d' opacity='.18' filter='url(#chalk-pieces-soft)'/>
+<g fill='#fbe6ec' opacity='.55'><circle cx='21.8' cy='5.8' r='.26'/><circle cx='25.4' cy='4.8' r='.2'/><circle cx='27.6' cy='6' r='.22'/></g>
+</g>
+
+<g transform='translate(22,41) rotate(3)'>
+<path d='M2,.9 H28.4 L34.2,2.6 Q36,3.3 35.8,4.2 Q35.6,5.1 33.4,5.7 L28,7.1 H2 Q.4,7.1 .4,4 Q.4,.9 2,.9 Z' fill='url(#chalk-pieces-b)'/>
+<path d='M2,.9 H28.4 L34.2,2.6 Q36,3.3 35.8,4.2 Q35.6,5.1 33.4,5.7 L28,7.1 H2 Q.4,7.1 .4,4 Q.4,.9 2,.9 Z' filter='url(#chalk-pieces-grit)' opacity='.36'/>
+<path d='M3,1.9 H27' stroke='#dceff7' stroke-width='.55' stroke-linecap='round' fill='none' opacity='.5'/>
+<path d='M28.2,7 q2.8,-.4 5.2,-1.4' stroke='#3e6379' stroke-width='.42' fill='none' opacity='.45'/>
+<path d='M2,.9 L1.2,2.4 L2.5,3.4 L1,4.7 L2.3,5.8 L1.4,7.1 H2 Z' fill='url(#chalk-pieces-fb)'/>
+<path d='M1.2,2.4 L2.5,3.4 L1,4.7 L2.3,5.8' stroke='#7fa6bb' stroke-width='.24' fill='none' opacity='.6'/>
+<path d='M27.8,1.5 l3.2,1.2' stroke='#d9edf6' stroke-width='.3' fill='none' opacity='.4'/>
+<ellipse cx='16' cy='7.2' rx='7' ry='.85' fill='#2c4a5b' opacity='.2' filter='url(#chalk-pieces-soft)'/>
+<g fill='#e4f2f8' opacity='.55'><circle cx='25.6' cy='5.6' r='.24'/><circle cx='29.4' cy='4.8' r='.2'/><circle cx='31.6' cy='5.8' r='.2'/></g>
+</g>
+</svg>

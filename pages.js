@@ -172,8 +172,18 @@
           'aria-labelledby': id + ' ' + id + '-p', html: pk.open });
         btn.addEventListener('click', function () { // Drive's own folder view, loaded only when asked for
           var open = btn.getAttribute('aria-expanded') !== 'true';
-          if (open && !frame) li.appendChild(frame = el('iframe', { class: 'drive', src: C.fmt(pk.embed, { id: fid }),
-            title: C.fmt(pk.title, { name: W.Tags.plain(f.text) }) }));
+          if (open && !frame) {
+            // Drive sizes its list once, from the frame it loads in: so the frame gets its final size first, and reloads
+            // when its width changes a lot (window resized, phone rotated).
+            var url = C.fmt(pk.embed, { id: fid }), wide = 0, again = 0;
+            li.appendChild(frame = el('iframe', { class: 'drive', title: C.fmt(pk.title, { name: W.Tags.plain(f.text) }) }));
+            requestAnimationFrame(function () { wide = frame.clientWidth; frame.src = url; });
+            if (W.ResizeObserver) new ResizeObserver(function () {
+              if (!wide || frame.hidden || Math.abs(frame.clientWidth - wide) < 40) return;
+              clearTimeout(again);
+              again = setTimeout(function () { wide = frame.clientWidth; frame.src = url; }, 300);
+            }).observe(frame);
+          }
           frame.hidden = !open;
           btn.setAttribute('aria-expanded', String(open));
           btn.innerHTML = W.Tags.render(open ? pk.close : pk.open);

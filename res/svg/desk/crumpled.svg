@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="250" viewBox="0 0 260 250">
+  <defs>
+    <radialGradient id="crumpled-base" cx=".32" cy=".2" r=".88">
+      <stop offset="0" stop-color="#fffef2"/>
+      <stop offset=".34" stop-color="#eee9d8"/>
+      <stop offset=".66" stop-color="#d7d0bc"/>
+      <stop offset=".86" stop-color="#aaa18c"/>
+      <stop offset="1" stop-color="#716956"/>
+    </radialGradient>
+    <linearGradient id="crumpled-fold-a" x1=".12" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#fffdf0"/>
+      <stop offset=".4" stop-color="#e8e3d1"/>
+      <stop offset=".72" stop-color="#bab29c"/>
+      <stop offset="1" stop-color="#857b65"/>
+    </linearGradient>
+    <linearGradient id="crumpled-fold-b" x1="0" y1=".1" x2="1" y2=".8">
+      <stop offset="0" stop-color="#8d826c"/>
+      <stop offset=".25" stop-color="#c8c0aa"/>
+      <stop offset=".55" stop-color="#f4f0df"/>
+      <stop offset=".78" stop-color="#ddd6c2"/>
+      <stop offset="1" stop-color="#9d927a"/>
+    </linearGradient>
+    <linearGradient id="crumpled-fold-c" x1=".1" y1="0" x2=".75" y2="1">
+      <stop offset="0" stop-color="#a89e87"/>
+      <stop offset=".32" stop-color="#ded8c5"/>
+      <stop offset=".62" stop-color="#fffdf0"/>
+      <stop offset="1" stop-color="#b4aa93"/>
+    </linearGradient>
+    <radialGradient id="crumpled-crown" cx=".4" cy=".24" r=".76">
+      <stop offset="0" stop-color="#fffef5"/>
+      <stop offset=".58" stop-color="#e9e4d3"/>
+      <stop offset="1" stop-color="#a39983"/>
+    </radialGradient>
+    <linearGradient id="crumpled-hollow" x1="0" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#574e3f"/>
+      <stop offset=".45" stop-color="#8e826b"/>
+      <stop offset="1" stop-color="#d9d1ba"/>
+    </linearGradient>
+    <linearGradient id="crumpled-lip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf1"/>
+      <stop offset=".4" stop-color="#d6cdb5"/>
+      <stop offset=".55" stop-color="#8b806a"/>
+      <stop offset="1" stop-color="#ece5d0"/>
+    </linearGradient>
+    <filter id="crumpled-edge" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="19" result="crumpled-noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="crumpled-noise" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="crumpled-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2.1"/>
+    </filter>
+    <filter id="crumpled-fibre" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72 .42" numOctaves="3" seed="12"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+    </filter>
+    <path id="crumpled-shape" d="M54 48L78 26 107 30 127 17 151 29 177 26 191 45 215 55 213 80 232 99 222 121 237 146 221 165 226 191 202 202 187 226 159 220 135 236 112 224 84 229 70 207 44 197 46 171 26 151 37 127 27 102 46 83Z"/>
+    <clipPath id="crumpled-clip"><use href="#crumpled-shape"/></clipPath>
+  </defs>
+  <g filter="url(#crumpled-edge)">
+    <use href="#crumpled-shape" fill="url(#crumpled-base)"/>
+    <g clip-path="url(#crumpled-clip)">
+      <path d="M40 88L54 48 78 26 91 63 76 91Z" fill="url(#crumpled-fold-c)"/>
+      <path d="M78 26L107 30 127 17 139 51 112 73 91 63Z" fill="url(#crumpled-crown)"/>
+      <path d="M127 17L151 29 177 26 170 58 139 51Z" fill="url(#crumpled-fold-b)"/>
+      <path d="M177 26L191 45 215 55 192 78 170 58Z" fill="url(#crumpled-fold-a)"/>
+      <path d="M215 55L213 80 232 99 204 109 192 78Z" fill="url(#crumpled-fold-b)"/>
+      <path d="M46 83L76 91 70 125 37 127 27 102Z" fill="url(#crumpled-fold-b)"/>
+      <path d="M76 91L91 63 112 73 123 107 96 124 70 125Z" fill="url(#crumpled-fold-a)"/>
+      <path d="M112 73L139 51 170 58 158 91 123 107Z" fill="url(#crumpled-fold-c)"/>
+      <path d="M170 58L192 78 204 109 176 119 158 91Z" fill="url(#crumpled-fold-a)"/>
+      <path d="M204 109L232 99 222 121 237 146 207 151 176 119Z" fill="url(#crumpled-fold-c)"/>
+      <path d="M37 127L70 125 79 153 53 174 26 151Z" fill="url(#crumpled-fold-a)"/>
+      <path d="M70 125L96 124 116 148 99 174 79 153Z" fill="url(#crumpled-fold-b)"/>
+      <path d="M96 124L123 107 143 132 116 148Z" fill="url(#crumpled-crown)"/>
+      <path d="M123 107L158 91 176 119 157 145 143 132Z" fill="url(#crumpled-fold-b)"/>
+      <path d="M176 119L207 151 184 169 157 145Z" fill="url(#crumpled-fold-a)"/>
+      <path d="M207 151L237 146 221 165 226 191 196 187 184 169Z" fill="url(#crumpled-fold-b)"/>
+      <path d="M53 174L79 153 99 174 84 202 46 171 44 197Z" fill="url(#crumpled-fold-c)"/>
+      <path d="M99 174L116 148 141 174 127 199 84 202Z" fill="url(#crumpled-fold-a)"/>
+      <path d="M116 148L143 132 157 145 141 174Z" fill="url(#crumpled-hollow)"/>
+      <path d="M141 174L157 145 184 169 170 196 127 199Z" fill="url(#crumpled-fold-c)"/>
+      <path d="M184 169L196 187 226 191 202 202 187 226 170 196Z" fill="url(#crumpled-fold-a)"/>
+      <path d="M84 202L127 199 135 236 112 224 84 229 70 207Z" fill="url(#crumpled-fold-b)"/>
+      <path d="M127 199L170 196 159 220 135 236Z" fill="url(#crumpled-fold-a)"/>
+
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 57L82 75 72 100M85 35L111 53 136 41M105 30L115 62M143 31L139 51 158 71M179 39L170 58 186 84M204 62L192 78 214 91" stroke="#fffdf2" stroke-width="2.2" opacity=".68"/>
+        <path d="M47 88L76 91 91 63M37 127L70 125 96 124 123 107 158 91 176 119 204 109M53 174L79 153 116 148 143 132 157 145 184 169 207 151M84 202L99 174 141 174 170 196 196 187M127 199L135 228" stroke="#655c4b" stroke-width="3.8" opacity=".24" filter="url(#crumpled-soft)"/>
+        <path d="M48 85L76 88 90 62M39 123L70 122 95 121 122 104 157 88 177 116 202 106M55 170L78 150 115 145 142 129 158 142 185 166 204 149M86 198L98 171 141 171 170 193 193 184M128 196L136 226" stroke="#fffdf0" stroke-width="1.25" opacity=".72"/>
+        <path d="M58 50L78 62 89 60M91 66L107 77 116 72M126 22L132 44M151 34L164 53M183 31L180 49M213 81L201 94M227 130L209 134M219 172L201 177M190 207L176 199M151 218L143 204M105 217L107 202M61 195L72 183M35 144L52 145" stroke="#756b57" stroke-width="1.4" opacity=".46"/>
+      </g>
+
+      <g fill="none" stroke="#6c9bae" stroke-width="1.25" opacity=".48" stroke-linecap="round">
+        <path d="M52 57L78 70M49 65L75 78M46 73L69 84"/>
+        <path d="M89 39L112 53 130 44M87 47L109 61 133 51M91 57L108 68 123 62"/>
+        <path d="M143 38L165 43M141 46L163 51M151 60L160 73"/>
+        <path d="M181 48L199 58M177 56L194 66M175 64L188 72"/>
+        <path d="M79 91L108 82M77 100L113 89M75 109L116 98M75 117L102 110"/>
+        <path d="M126 78L153 66M130 86L158 74M136 93L160 82"/>
+        <path d="M164 102L184 82M170 109L190 89M179 113L196 96"/>
+        <path d="M43 137L67 136M46 146L71 144M51 155L74 152"/>
+        <path d="M85 137L105 130M89 145L109 138M94 153L105 149"/>
+        <path d="M128 119L145 128M124 126L139 134M121 133L130 139"/>
+        <path d="M164 134L181 151M159 140L175 157M155 146L165 156"/>
+        <path d="M59 179L82 166M63 187L87 174M69 194L88 183"/>
+        <path d="M105 177L126 184M101 185L123 192M96 193L112 198"/>
+        <path d="M151 177L174 168M148 185L169 178M143 192L163 186"/>
+        <path d="M181 184L200 194M177 191L193 201M174 199L184 205"/>
+        <path d="M94 209L119 207M96 217L122 215M107 224L124 222"/>
+      </g>
+      <g fill="none" stroke="#b9746b" stroke-width="1.35" opacity=".42">
+        <path d="M63 48L82 61 75 83M100 32L109 50M80 88L73 117M53 132L60 160M107 174L95 196M155 176L143 191"/>
+      </g>
+
+      <path d="M119 145L140 132 153 145 139 157Z" fill="#4f4739" opacity=".22" filter="url(#crumpled-soft)"/>
+      <path d="M121 145L141 135 148 143 137 151Z" fill="url(#crumpled-lip)"/>
+      <path d="M122 144L140 137" fill="none" stroke="#fffef4" stroke-width="1.3" opacity=".85"/>
+      <path d="M32 108C42 104 48 105 54 111M200 59C204 67 204 73 201 79M216 157C211 160 207 166 207 173M70 207C80 207 85 211 88 219" fill="none" stroke="#554c3d" stroke-width="2" opacity=".35"/>
+      <path d="M55 91C62 96 63 102 59 108M184 117C190 120 193 127 191 132M116 77C119 82 119 88 116 92M141 177C146 181 147 187 144 191" fill="none" stroke="#8c7c61" stroke-width="5" opacity=".09" filter="url(#crumpled-soft)"/>
+      <g fill="#8c7a5c" opacity=".2">
+        <circle cx="58" cy="118" r="1.2"/><circle cx="87" cy="52" r=".8"/><circle cx="151" cy="75" r="1"/><circle cx="198" cy="137" r="1.3"/><circle cx="180" cy="201" r=".9"/><circle cx="113" cy="188" r="1.1"/><circle cx="72" cy="181" r=".7"/><circle cx="135" cy="44" r=".8"/>
+      </g>
+      <use href="#crumpled-shape" fill="#8f826a" filter="url(#crumpled-fibre)" opacity=".25" style="mix-blend-mode:multiply"/>
+    </g>
+    <use href="#crumpled-shape" fill="none" stroke="#736a57" stroke-width="1.2" opacity=".5"/>
+  </g>
+</svg>

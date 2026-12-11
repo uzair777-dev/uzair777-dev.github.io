@@ -6,27 +6,19 @@
 @font-face{ font-family: 'Atkinson Hyperlegible Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url(data/fonts/atkinson-hyperlegible-mono-normal-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 :root{--sans:'Atkinson Hyperlegible Next','Atkinson Hyperlegible',system-ui,sans-serif;--mono:'Atkinson Hyperlegible Mono',ui-monospace,monospace;--wood:#4a2f1d;--board:#9c6b3c;--sheet:#fdfcf8;--ink:#1c1a17;--line:#2a2622;--rule:#2a26222e;--muted:#5a544c;--hi:#ffe066a6;--r:3px;--sx:10px;--sy:14px;--sb:22px;--sc:rgba(24,12,4,.5);--tint:transparent;color-scheme:light}
 :root[data-theme=dark]{--sheet:#1e2026;--ink:#ecebe6;--line:#9aa0aa;--rule:#ffffff29;--muted:#b0b1b6;--hi:#d9b4004d;color-scheme:dark}
-html,body{background:var(--wood) url(res/svg/paper/wood.svg)}
+html,body{background:url(res/svg/paper/desk-pores.svg) 0 0/337px,url(res/svg/paper/desk-wear.svg) 0 0/1597px,url(res/svg/paper/desk-planks.svg) 0 0/1400px,var(--wood)}
 body{margin:0;min-height:100vh;overflow-x:hidden;font:400 1.05rem/1.6 var(--sans);color:#efe3d3}
 :focus-visible{outline:3px solid #ffcf5a;outline-offset:3px}
-.props{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.prop{position:absolute;filter:drop-shadow(var(--sx) var(--sy) calc(var(--sb) / 2) var(--sc)) brightness(.78) saturate(.8)}
-.prop.laptop{top:-200px;right:-170px;width:520px;transform:rotate(-16deg)}
-.prop.ring{bottom:150px;left:22px;width:150px;filter:none;opacity:.6}
-.prop.mug{bottom:-46px;left:-58px;width:200px}
-.prop.pencils{top:46%;left:-262px;width:400px;transform:rotate(14deg)}
-.prop.pen{bottom:9%;right:-190px;width:360px;transform:rotate(-24deg)}
-.prop.calculator{top:40%;right:-140px;width:220px;transform:rotate(12deg)}
 .brand{color:#f6ecdf;font-weight:800;font-size:1.2rem;text-decoration:none}
 .tool{padding:.28rem .7rem;font:inherit;font-size:.88rem;color:#efe3d3;background:rgba(0,0,0,.22);border:2px solid #efe3d34d;border-radius:4px;cursor:pointer}
 .tool[aria-pressed=true]{color:#fff;border-color:#ffcf5a;background:rgba(255,207,90,.16)}
 .file{position:relative;margin-right:7.5rem}
 /* The clipboard: hardboard with a steel clamp, sheets under it. */
-.board{position:relative;z-index:2;padding:48px clamp(.7rem,2.2vw,1.5rem) clamp(.9rem,2.4vw,1.6rem);background:var(--board) url(res/svg/paper/grain.svg);border-radius:16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.25),var(--sx) var(--sy) var(--sb) var(--sc)}
+.board{position:relative;z-index:2;padding:48px clamp(.7rem,2.2vw,1.5rem) clamp(.9rem,2.4vw,1.6rem);background:linear-gradient(160deg,rgba(255,240,215,.14),transparent 40%,rgba(0,0,0,.14)),url(res/svg/paper/hardboard.svg) 0 0/420px,var(--board);border-radius:16px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.25),var(--sx) var(--sy) var(--sb) var(--sc)}
 .clamp{position:absolute;z-index:5;top:-30px;left:50%;width:min(240px,52%);transform:translateX(-50%);pointer-events:none;filter:drop-shadow(calc(var(--sx) * .35) calc(var(--sy) * .35) 3px var(--sc))}
 .stack{position:relative}
 .stack::before{content:'';position:absolute;inset:5px -4px -6px 4px;z-index:-1;background:var(--sheet);border-radius:2px;transform:rotate(.7deg);box-shadow:0 1px 2px rgba(0,0,0,.35)}
-.sheet{position:relative;min-height:72vh;padding:clamp(2.2rem,4vw,3.4rem) clamp(1.1rem,5vw,4rem) 1.6rem;background:var(--sheet) url(res/svg/paper/grain.svg);color:var(--ink);border-radius:2px;box-shadow:0 1px 1px rgba(0,0,0,.3),calc(var(--sx) * .3) calc(var(--sy) * .3) calc(var(--sb) * .5) var(--sc);transform-origin:50% 0}
+.sheet{--pt:clamp(2.2rem,4vw,3.4rem);--px:clamp(1.1rem,5vw,4rem);position:relative;min-height:72vh;padding:var(--pt) var(--px) 1.6rem;background:url(res/svg/paper/paper-fibre.svg) 0 0/509px,var(--sheet);color:var(--ink);border-radius:2px;box-shadow:0 1px 1px rgba(0,0,0,.3),calc(var(--sx) * .3) calc(var(--sy) * .3) calc(var(--sb) * .5) var(--sc);transform-origin:50% 0}
 .turn::after{content:'';position:absolute;top:0;right:0;width:2.6rem;height:2.6rem;background:linear-gradient(225deg,var(--board) 50%,#e8e2d4 50%);border-radius:0 2px 0 0;box-shadow:-2px 2px 4px rgba(0,0,0,.18);transition:width .12s,height .12s}
 :root[data-theme=dark] .turn::after{background:linear-gradient(225deg,var(--board) 50%,#33363e 50%)}
 .turn:hover::after{width:3rem;height:3rem}
@@ -51,7 +43,7 @@ mark,.front a:not(.btn):hover{color:inherit;background:linear-gradient(transpare
 .balloon::after{content:'';position:absolute;right:30px;bottom:-10px;width:18px;height:18px;background:#f3e383;transform:rotate(45deg)}
 .balloon :focus-visible{outline-color:#1c1a17}
 .opt::before{content:'';position:absolute;left:.2rem;top:.7em;width:.45rem;height:.45rem;background:currentColor;border-radius:1px}
-.cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1rem;background:var(--wood) url(res/svg/paper/wood.svg);transition:opacity .35s,visibility .35s}
+.cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:1rem;background:url(res/svg/paper/desk-pores.svg) 0 0/337px,url(res/svg/paper/desk-wear.svg) 0 0/1597px,url(res/svg/paper/desk-planks.svg) 0 0/1400px,var(--wood);transition:opacity 1s ease,visibility 1s}
 .cover-file{position:relative;width:min(25rem,92vw);padding:2.3rem 1.6rem 1.4rem;color:#1c1a17;background:#fdfcf8 url(res/svg/paper/grain.svg);border-radius:2px;box-shadow:0 1px 2px rgba(0,0,0,.3),var(--sx) var(--sy) var(--sb) var(--sc)}
 /* Easter egg: type "cia" and the clipboard turns into a classified file. */
 .stamp{display:none}
@@ -68,7 +60,6 @@ mark,.front a:not(.btn):hover{color:inherit;background:linear-gradient(transpare
 .tab:hover{transform:translateY(-.2rem)}
 .tab[aria-current=page]{transform:translateY(-.5rem)}
 }
-@media (max-width:720px){.prop.pencils,.prop.pen,.prop.calculator{display:none}.prop.laptop{width:340px;top:-150px;right:-150px}}
 @media print{.light,.props,.clamp,.stamp,.stack::before{display:none!important}.board{padding:0;background:none;box-shadow:none}.sheet{box-shadow:none}.file{margin:0}}
 @media (forced-colors:active){.light,.props{display:none}}
 *,*::before,*::after{box-sizing:border-box}
@@ -204,7 +195,7 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
 .nomore{display:flex;align-items:center;gap:.5rem;padding-top:.55rem;border-top:1px solid var(--rule);font-size:.86rem;cursor:pointer}
 .nomore input{width:1.05rem;height:1.05rem;margin:0}
 .cover.open{visibility:hidden;opacity:0;pointer-events:none}
-.cover-clip{position:absolute;top:-34px;left:2.2rem;width:34px;transition:transform .45s cubic-bezier(.4,-.5,.6,1.4)}
+.cover-clip{position:absolute;top:-34px;left:2.2rem;width:34px;transition:transform .9s cubic-bezier(.4,-.5,.6,1.4)}
 .cover.unclip .cover-clip{transform:translate(60px,-140px) rotate(50deg)}
 .cover-label{margin:0 0 1rem;font-size:1.25rem;font-weight:800}
 .cover-log{margin:0;padding:0;list-style:none;font:.84rem/1.75 var(--mono)}
@@ -213,7 +204,7 @@ a{color:inherit;text-decoration-thickness:2px;text-underline-offset:3px}
 .cover-log .b,.cover-log .t{text-align:right;opacity:.75}
 @media (max-width:720px){
 .desk{padding:.8rem .7rem 8rem}
-.sheet{padding-top:3.4rem}
+.sheet{--pt:3.4rem;padding-top:3.4rem}
 .hero,.repo-list li,.bring-list>div,.ledger-list>li,.logs li,.memo .row{grid-template-columns:1fr}
 .photo{justify-self:start;width:min(72%,250px)}
 .og{max-width:24rem}
@@ -264,18 +255,13 @@ html,body{background:#fff!important}
 .light{inset:0;z-index:30;background:var(--tint,transparent);mix-blend-mode:multiply}
 .sun{z-index:31;top:-30vh;left:var(--sun-l,0);width:64vw;height:150vh;background:var(--sun-c,transparent);transform:var(--sun-t,none);transform-origin:50% 0;mix-blend-mode:overlay;filter:blur(4px);-webkit-mask-image:linear-gradient(90deg,#000 0 46%,transparent 46% 54%,#000 54%),linear-gradient(#000 0 30%,transparent 30% 34%,#000 34% 64%,transparent 64% 68%,#000 68%),linear-gradient(transparent,#000 14% 72%,transparent);-webkit-mask-composite:source-in,source-in;mask-image:linear-gradient(90deg,#000 0 46%,transparent 46% 54%,#000 54%),linear-gradient(#000 0 30%,transparent 30% 34%,#000 34% 64%,transparent 64% 68%,#000 68%),linear-gradient(transparent,#000 14% 72%,transparent);mask-composite:intersect}
 .glow{inset:0;z-index:31;opacity:var(--glow,0);background:radial-gradient(circle at 130px 90px,rgba(255,206,128,.6),rgba(255,170,90,.2) 260px,transparent 620px);mix-blend-mode:screen}
-.prop.lamp{top:-165px;left:-165px;width:260px;opacity:var(--lamp,.55);filter:drop-shadow(var(--sx) var(--sy) 12px var(--sc))}
 /* Light to dark (C.camera): only the two page snapshots move. Transitions freeze so both frames are crisp. */
-:root[data-cam],:root[data-cam] *,:root[data-cam] *::before,:root[data-cam] *::after{transition:none!important}
-:root[data-cam]::view-transition{background:#0d0b09}
-:root[data-cam]::view-transition-group(root),:root[data-cam]::view-transition-image-pair(root){animation:none}
-:root[data-cam]::view-transition-old(root),:root[data-cam]::view-transition-new(root){animation:none;mix-blend-mode:normal;height:100%;opacity:1;transform-origin:50% 50%;backface-visibility:hidden}
 /* Dark mode is a blackboard on the wall: slate in a wooden frame, chalk writing, photos and notes pinned on. */
 :root[data-theme=dark]{--board:#26302b;--sheet:transparent;--ink:#f1eee4;--line:#e8e4d6;--rule:#f1eee440;--muted:#cbc8bc;--hi:#f4d35e55}
 :root[data-theme=dark],:root[data-theme=dark] body{background:#22201c url(res/svg/paper/grain.svg)}
 :root[data-theme=dark] .props,:root[data-theme=dark] .clamp,:root[data-theme=dark] .stack::before,:root[data-theme=dark] .turn::after,:root[data-theme=dark] .photo .clip{display:none}
-:root[data-theme=dark] .board{padding:clamp(1rem,3vw,2rem);background:url(res/svg/paper/chalk.svg),#26302b;border:16px solid #6b4426;border-radius:6px;box-shadow:inset 0 0 0 2px #3c2614,inset 0 6px 18px rgba(0,0,0,.5),var(--sx) var(--sy) var(--sb) var(--sc)}
-:root[data-theme=dark] .board::after{content:'';position:absolute;left:-16px;right:-16px;bottom:-34px;height:18px;background:#5a381f;border-radius:0 0 4px 4px;box-shadow:inset 0 2px 0 #7a5030,0 5px 7px rgba(0,0,0,.45)}
+:root[data-theme=dark] .board{padding:clamp(1rem,3vw,2rem);background:url(res/svg/paper/chalk-grain.svg) 0 0/311px,url(res/svg/paper/chalk-smudge.svg) 0 0/977px,url(res/svg/paper/chalk-swirl.svg) 0 0/1499px,#26302b;border:16px solid #6b4426;border-image:url(res/svg/board/frame.svg) 28/16px stretch;border-radius:6px;box-shadow:inset 0 0 0 2px #3c2614,inset 0 6px 18px rgba(0,0,0,.5),var(--sx) var(--sy) var(--sb) var(--sc)}
+:root[data-theme=dark] .board::after{content:'';position:absolute;left:-16px;right:-16px;bottom:-34px;height:18px;background:url(res/svg/board/ledge.svg) 0 0/100% 100% no-repeat;border-radius:0 0 4px 4px;box-shadow:0 5px 7px rgba(0,0,0,.45)}
 :root[data-theme=dark] .sheet{background:none;box-shadow:none;text-shadow:0 0 1px rgba(241,238,228,.6)}
 :root[data-theme=dark] .btn{color:var(--ink);background:none;border:2px dashed var(--ink);box-shadow:none}
 :root[data-theme=dark] .photo{transform:rotate(-3deg)}
@@ -320,3 +306,112 @@ html,body{background:#fff!important}
 /* The sheet underneath sits offset, not rotated: a rotation grows with the page height and pushed tall pages past a phone's edge. */
 .stack::before{inset:4px -3px -5px 3px;transform:none}
 :root[data-board=cia] .stack::before{inset:6px -4px -6px 2px;transform:none}
+
+/* The pinhole iris: only the root snapshot moves, by clip-path from C.iris. Transitions freeze so both frames stay crisp. */
+:root[data-iris],:root[data-iris] *,:root[data-iris] *::before,:root[data-iris] *::after{transition:none!important}
+:root[data-iris]::view-transition-group(root){z-index:1;animation:none}
+:root[data-iris]::view-transition-image-pair(root),:root[data-iris]::view-transition-old(root),:root[data-iris]::view-transition-new(root){animation:none;mix-blend-mode:normal}
+:root[data-iris]::view-transition-old(root),:root[data-iris]::view-transition-new(root){height:100%;opacity:1}
+:root[data-iris=to-dark]::view-transition-new(root),:root[data-iris=to-light]::view-transition-old(root){z-index:2}
+/* The room: desk (light) or wall (dark) as one layer that scrolls slower than the file; props spread along it. */
+html,body{background:var(--wood)}
+.props{position:fixed;top:0;left:0;right:0;height:calc(100vh + var(--travel,0px));z-index:0;overflow:hidden;pointer-events:none;background:url(res/svg/paper/desk-pores.svg) 0 0/337px,url(res/svg/paper/desk-wear.svg) 0 0/1597px,url(res/svg/paper/desk-planks.svg) 0 0/1400px,var(--wood);will-change:transform}
+@supports (animation-timeline:scroll()){.props{animation:room-travel linear both;animation-timeline:scroll(root block)}}
+@keyframes room-travel{to{transform:translate3d(0,calc(-1 * var(--travel,0px)),0)}}
+@media (prefers-reduced-motion:reduce){body{position:relative}.props{position:absolute;height:auto;inset:0;animation:none;transform:none!important}}
+.prop{position:absolute;display:block;height:auto;filter:drop-shadow(var(--sx) var(--sy) calc(var(--sb) / 2) var(--sc))}
+.prop[data-room=dark]{display:none}
+:root[data-theme=dark] .props{display:block;background:#1f1d1a url(res/svg/paper/grain.svg)}
+:root[data-theme=dark] .prop[data-room=light]{display:none}
+:root[data-theme=dark] .prop[data-room=dark]{display:block}
+/* desk, top to bottom of the travel: left edge and right edge alternate so each scroll brings something new */
+.prop.lamp{top:-70px;left:-150px;width:470px;transform:rotate(8deg);opacity:var(--lamp,.85)}
+.prop.laptop{top:-190px;right:-230px;width:640px;transform:rotate(-16deg)}
+.prop.paperclips{top:15%;left:14px;width:190px;transform:rotate(-12deg)}
+.prop.calculator{top:19%;right:-80px;width:230px;transform:rotate(12deg)}
+.prop.sticky{top:28%;left:-40px;width:220px;transform:rotate(-7deg)}
+.prop.pen{top:36%;right:-170px;width:380px;transform:rotate(-24deg)}
+.prop.pencils{top:44%;left:-230px;width:430px;transform:rotate(14deg)}
+.prop.duck{top:50%;right:-20px;width:150px;transform:rotate(22deg)}
+.prop.eraser{top:56%;left:20px;width:130px;transform:rotate(18deg)}
+.prop.pi{top:61%;right:-90px;width:270px;transform:rotate(-9deg)}
+.prop.glasses{top:68%;left:-110px;width:310px;transform:rotate(-28deg)}
+.prop.sharpener{top:73%;right:10px;width:210px;transform:rotate(10deg)}
+.prop.phone{top:79%;right:-80px;width:210px;transform:rotate(18deg)}
+.prop.headphones{top:80%;left:-170px;width:390px;transform:rotate(24deg)}
+.prop.crumpled{top:90%;right:40px;width:160px}
+.prop.plant{bottom:-70px;right:-80px;width:290px}
+.prop.ring{bottom:190px;left:36px;width:150px;filter:none;opacity:.55}
+.prop.mug{bottom:-40px;left:-50px;width:220px}
+/* wall around the blackboard */
+.prop.clock{top:2.5%;left:1.5%;width:210px;aspect-ratio:1}
+.prop.clock .part{position:absolute;inset:0;width:100%;height:100%}
+.prop.clock .p1{transform:rotate(var(--hr,0deg))}
+.prop.clock .p2{transform:rotate(var(--mn,0deg))}
+.prop.magnets{top:9%;right:1.5%;width:150px}
+.prop.setsquare{top:30%;right:-70px;width:320px;transform:rotate(9deg)}
+.prop.protractor{top:50%;left:-90px;width:320px;transform:rotate(-12deg)}
+.prop.compass{top:68%;right:-40px;width:230px;transform:rotate(14deg)}
+.prop.dne{top:84%;left:1.5%;width:200px;transform:rotate(-6deg)}
+@media (max-width:860px){.prop{scale:.62}.prop.sticky,.prop.eraser,.prop.sharpener,.prop.paperclips,.prop.magnets,.prop.dne{display:none!important}}
+/* the blackboard's chalk ledge carries the duster and chalk */
+.ledge{display:none}
+:root[data-theme=dark] .ledge{display:block;position:absolute;z-index:3;left:0;right:0;bottom:-16px;height:0;pointer-events:none}
+.ledge .lp{position:absolute;bottom:0;height:auto;filter:drop-shadow(0 3px 2px rgba(0,0,0,.5))}
+.lp.duster{left:7%;width:118px}.lp.chalk{left:22%;width:76px;transform:rotate(-4deg)}.lp.pieces{left:30%;width:72px}.lp.box{right:8%;width:120px}
+/* the slate: three seamless tiles at sizes that never line up, so nothing repeats */
+:root[data-theme=dark] .board{background:url(res/svg/paper/chalk-swirl.svg) 0 0/1499px 1499px,url(res/svg/paper/chalk-smudge.svg) 37px 113px/977px 977px,url(res/svg/paper/chalk-grain.svg) 0 0/311px 311px,#27332f}
+/* Flags stuck to the pages: each sits under the top sheet with its sticky end; the current page's flag is on top. */
+.stack>.sheet{z-index:1}
+.stack>.tabs{position:absolute;z-index:auto;top:4.5rem;left:calc(100% - 1.4rem);right:auto;width:9.6rem;margin:0;padding:0;display:flex;flex-direction:column;align-items:stretch;gap:.5rem;filter:none;overflow:visible}
+.stack>.tabs .tab{position:relative;z-index:0;padding:.55rem .8rem .55rem 2.1rem;clip-path:none;border-radius:0 5px 5px 0;background:linear-gradient(90deg,color-mix(in srgb,var(--c,#7a1f22) 48%,transparent) 0 1.4rem,transparent 1.4rem),linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0) 42%,rgba(0,0,0,.12)),linear-gradient(90deg,transparent 1.4rem,var(--c,#7a1f22) 1.4rem);box-shadow:calc(var(--sx) * .25) calc(var(--sy) * .25) 4px var(--sc);transform:translateX(var(--o,0px)) rotate(var(--r,0deg));transition:transform .28s cubic-bezier(.3,.7,.3,1)}
+.stack>.tabs .tab:nth-child(3n+1){--r:-.5deg;--o:2px}.stack>.tabs .tab:nth-child(3n+2){--r:.4deg;--o:-1px}.stack>.tabs .tab:nth-child(3n){--r:-.2deg;--o:3px}
+.stack>.tabs .tab:hover{transform:translateX(calc(var(--o,0px) + .35rem)) rotate(var(--r,0deg))}
+.stack>.tabs .tab[aria-current=page]{z-index:2;transform:translateX(.45rem) rotate(0deg)}
+:root[data-theme=dark] .stack>.tabs .tab{z-index:2;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(0,0,0,.06)),#f1ecdd;border-radius:2px;color:#1c1a17;box-shadow:0 1px 1px rgba(0,0,0,.4),3px 4px 6px rgba(0,0,0,.45)}
+:root[data-theme=dark] .stack>.tabs .tab[aria-current=page]{background:#fffdf6;transform:translateX(-.45rem)}
+.index{display:none}
+.tool{white-space:normal;max-width:16rem;text-align:center;line-height:1.25}
+@media (max-width:860px){
+.stack>.index{display:flex;flex-direction:column;align-items:flex-start;position:absolute;z-index:7;top:-1rem;left:1rem;margin:0;padding:.5rem .95rem 1.15rem;font:700 1rem/1.15 var(--sans);color:#fbf6ee;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 40%,rgba(0,0,0,.16)),#7a1f22;border:0;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - .6rem),0 100%);cursor:pointer;transition:transform .2s}
+.stack>.index .ix-k{font-weight:400;font-size:.72rem;opacity:.85}
+.stack>.index[aria-expanded=true]{transform:translateY(.25rem)}
+.stack>.tabs{z-index:7;top:3.6rem;left:.4rem;width:auto;gap:.45rem;align-items:flex-start;pointer-events:none}
+.stack>.tabs .tab{z-index:7;padding:.7rem 1.2rem .7rem 2rem;font-size:1rem;opacity:0;visibility:hidden;transform:translateX(-1.4rem) rotate(var(--r,0deg));transition:opacity .2s calc(var(--i,0) * 35ms),transform .34s cubic-bezier(.2,.8,.25,1) calc(var(--i,0) * 35ms),visibility 0s .45s}
+.stack>.tabs .tab:nth-child(2){--i:1}.stack>.tabs .tab:nth-child(3){--i:2}.stack>.tabs .tab:nth-child(4){--i:3}.stack>.tabs .tab:nth-child(5){--i:4}.stack>.tabs .tab:nth-child(6){--i:5}.stack>.tabs .tab:nth-child(7){--i:6}.stack>.tabs .tab:nth-child(8){--i:7}
+.stack>.index[aria-expanded=true]+.tabs{pointer-events:auto}
+.stack>.index[aria-expanded=true]+.tabs .tab{opacity:1;visibility:visible;transform:translateX(0) rotate(var(--r,0deg));transition-delay:calc(var(--i,0) * 35ms),calc(var(--i,0) * 35ms),0s}
+.stack>.index[aria-expanded=true]+.tabs .tab[aria-current=page]{transform:translateX(.6rem)}
+:root[data-theme=dark] .stack>.index{color:#1c1a17;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(0,0,0,.06)),#f1ecdd;clip-path:none;border-top:5px solid #7a1f22;border-radius:2px;padding:.6rem .95rem .6rem 1.9rem;transform:rotate(-2deg);box-shadow:0 1px 1px rgba(0,0,0,.4),3px 4px 6px rgba(0,0,0,.45)}
+:root[data-theme=dark] .stack>.index::before{content:'';position:absolute;top:-12px;left:.4rem;width:24px;height:30px;background:url(res/svg/desk/pin.svg) center/contain no-repeat}
+:root[data-theme=dark] .stack>.index[aria-expanded=true]{transform:rotate(0deg) translateY(.2rem)}
+}
+@media (prefers-reduced-motion:reduce){.stack>.tabs .tab,.stack>.index{transition:none!important}}
+@media print{.props,.ledge,.index{display:none!important}}
+/* phones: the open index lies over the sheet, so the sheet steps back; the theme button wraps instead of clipping */
+@media (max-width:860px){
+.stack>.sheet{transition:opacity .25s,filter .25s}
+.stack>.index[aria-expanded=true]~.sheet{opacity:.28;filter:saturate(.4)}
+.desk-top{flex-wrap:nowrap;align-items:flex-start}
+.tools{flex:0 1 auto;min-width:0;justify-content:flex-end}
+.tool{max-width:11.5rem;font-size:.8rem;padding:.4rem .6rem;overflow-wrap:anywhere}
+}
+@font-face{font-family:'Caveat';src:url(data/fonts/caveat.woff2) format('woff2');font-weight:400 700;font-display:swap}
+/* His notes in the top margin: pencil on paper, chalk on the board. The grain mask keeps the stroke from looking printed. */
+.front{position:relative}
+.scribble{position:absolute;z-index:1;top:calc(.5rem - var(--pt));left:0;right:calc(10rem - var(--px));margin:0;font:600 1.5rem/1.15 Caveat,'Segoe Print','Bradley Hand',cursive;color:#4f4a44;transform:rotate(-1.4deg);transform-origin:0 50%;mix-blend-mode:multiply;opacity:.9;pointer-events:none;-webkit-mask:url(res/svg/paper/chalk-mask.svg) 0 0/96px 96px;mask:url(res/svg/paper/chalk-mask.svg) 0 0/96px 96px}
+:root[data-theme=dark] .scribble{color:#f3efe2;mix-blend-mode:normal;opacity:.82;-webkit-mask-size:150px 150px;mask-size:150px 150px}
+:root[data-board=cia] .scribble{color:#2a2a8a}
+@media (max-width:860px){.scribble{position:relative;top:auto;left:auto;right:auto;display:block;margin:-.1rem 0 .9rem;font-size:1.32rem}}
+/* Chalk is never solid: the big lettering on the board lets the slate through. */
+:root[data-theme=dark] .front :is(h1,h2){-webkit-mask:url(res/svg/paper/chalk-mask.svg) 0 0/190px 190px;mask:url(res/svg/paper/chalk-mask.svg) 0 0/190px 190px}
+/* Tools in hand: a pencil over the paper, a stick of chalk over the board. */
+.sheet{cursor:url(res/svg/desk/pencil-cursor.svg) 2 2,auto}
+:root[data-theme=dark] .sheet{cursor:url(res/svg/board/chalk-cursor.svg) 2 2,auto}
+.sheet :is(input,textarea,select){cursor:auto}
+/* Drive's folder list, printed onto the sheet: its white takes the paper's grain; on the board it turns to chalk. */
+.drive{border:0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);border-radius:0;background:#fff;mix-blend-mode:multiply;filter:sepia(.14) contrast(.95)}
+:root[data-theme=dark] .drive{filter:invert(1) hue-rotate(180deg) contrast(.92) brightness(1.06);mix-blend-mode:screen}
+
+/* no mug on the blackboard: the cup is seen from above, the board face-on */
+:root[data-theme=dark][data-board=cia] .board::before{display:none}

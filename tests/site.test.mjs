@@ -61,7 +61,7 @@ test('motion stays photosensitive-safe and stops for reduced motion', () => {
   assert.match(read('tags.js'), /Math\.max\(0\.85, 1\.45 - n \* 0\.055\)/);
   const js = read('clipped.js');
   assert.match(js, /if \(C\.still\(\) \|\| typeof document\.startViewTransition !== 'function'\) \{ apply\(\); return; \}/, 'the light/dark camera move is instant for reduced motion');
-  assert.match(js, /if \(camBusy\) return;/, 'one full-screen camera move at a time');
+  assert.match(js, /if \(irisBusy\) return;/, 'one full-screen iris at a time');
   assert.match(read('clipped.css'), /prefers-reduced-motion: ?reduce\)\s*\{\s*\*,\s*\*::before,\s*\*::after\s*\{\s*animation:\s*none\s*!important/);
 });
 

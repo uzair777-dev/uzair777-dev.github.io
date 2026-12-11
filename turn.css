@@ -1,0 +1,28 @@
+/* Temporary, viewport-sized layers used by turn.js. Nothing here changes the resting sheet. */
+.turn-overlay{position:fixed;inset:0;z-index:100;overflow:hidden;pointer-events:none}
+.turn-page-space{position:fixed;perspective:1500px;perspective-origin:50% 0;transform-style:preserve-3d}
+.turn-snapshot{position:absolute;inset:0;overflow:hidden}
+.turn-clone{display:block}
+.turn-page-under{z-index:0}
+.turn-page-flap{position:absolute;inset:0;z-index:3;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform,clip-path}
+.turn-page-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background-color:var(--sheet,#fdfcf8);background-image:linear-gradient(105deg,rgba(255,255,255,.32),transparent 28%,rgba(70,48,25,.035) 76%,rgba(70,48,25,.1)),url(res/svg/paper/grain.svg);box-shadow:0 8px 18px rgba(30,18,8,.2)}
+.turn-page-recto{transform:rotateX(0deg)}
+.turn-page-verso{transform:rotateX(180deg);background-color:#e8e2d5;background-image:linear-gradient(100deg,rgba(255,255,255,.28),transparent 38%,rgba(72,52,32,.12)),url(res/svg/paper/grain.svg)}
+.turn-page-verso .turn-clone{opacity:.075;mix-blend-mode:multiply;transform:scaleY(-1);transform-origin:50% 50%;filter:grayscale(1)}
+.turn-page-curl{position:absolute;z-index:4;left:-3%;right:-3%;bottom:-13px;height:38px;opacity:0;background:linear-gradient(180deg,transparent,rgba(61,42,22,.16) 25%,rgba(255,255,255,.82) 48%,rgba(119,93,62,.22) 64%,transparent);border-radius:50%;box-shadow:0 8px 12px rgba(31,20,10,.16);will-change:transform,opacity}
+.turn-page-shade{position:absolute;z-index:2;left:-3%;right:-3%;top:58%;height:24%;opacity:0;background:linear-gradient(180deg,transparent,rgba(28,18,9,.34) 52%,transparent);will-change:transform,opacity}
+.turn-board-space{position:fixed}
+.turn-board-row{position:absolute;left:0;right:0;overflow:hidden}
+.turn-board-layer{z-index:1;will-change:mask-image,-webkit-mask-image}
+.turn-board-new{z-index:3}
+.turn-board-smear{position:absolute;z-index:2;inset:5% 12%;opacity:0;background:radial-gradient(ellipse at 35% 50%,rgba(239,235,220,.32),transparent 62%),radial-gradient(ellipse at 72% 45%,rgba(239,235,220,.2),transparent 66%);mix-blend-mode:screen;will-change:transform,opacity}
+.turn-board-prop{position:fixed;left:0;top:0;z-index:5;max-width:none;height:auto;transform-origin:50% 50%;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.48));will-change:transform}
+.turn-board-chalk{z-index:6;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.5))}
+/* the corner peel: the rest of the sheet, and the lifted flap (paper back, faint mirrored show-through) */
+.turn-peel-rest{background:url(/res/svg/paper/paper-fibre.svg) 0 0/509px,var(--sheet,#fdfcf8);will-change:clip-path}
+.turn-peel-lift{position:absolute;inset:0;filter:drop-shadow(-7px 9px 9px rgba(30,18,8,.34))}
+.turn-peel-flap{transform-origin:0 0;background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 45%,rgba(80,56,30,.12)),url(/res/svg/paper/paper-fibre.svg) 0 0/509px,#ebe4d6;will-change:transform,clip-path}
+.turn-peel-flap .turn-clone{opacity:.08;filter:grayscale(1)}
+:root[data-board=cia] .turn-peel-flap{background-color:#dccb9e}
+@media (prefers-reduced-motion:reduce){.turn-overlay{display:none!important}}
+@media print{.turn-overlay{display:none!important}}

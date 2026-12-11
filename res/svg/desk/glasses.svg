@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="240" viewBox="0 0 440 240">
+  <defs>
+    <linearGradient id="glasses-frame" x1=".1" y1="0" x2=".85" y2="1">
+      <stop stop-color="#a36c3c"/><stop offset=".12" stop-color="#684025"/><stop offset=".29" stop-color="#2c211c"/><stop offset=".48" stop-color="#754324"/><stop offset=".7" stop-color="#291d19"/><stop offset=".88" stop-color="#59351f"/><stop offset="1" stop-color="#171311"/>
+    </linearGradient>
+    <linearGradient id="glasses-rim-light" x1="0" y1="0" x2=".4" y2="1">
+      <stop stop-color="#e0ae71"/><stop offset=".25" stop-color="#8d6039"/><stop offset=".6" stop-color="#34231b"/><stop offset="1" stop-color="#0d0c0b"/>
+    </linearGradient>
+    <linearGradient id="glasses-temple" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#b17a49"/><stop offset=".16" stop-color="#624027"/><stop offset=".45" stop-color="#32231b"/><stop offset=".76" stop-color="#1b1613"/><stop offset="1" stop-color="#080908"/>
+    </linearGradient>
+    <linearGradient id="glasses-lens" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d9eef0" stop-opacity=".48"/><stop offset=".3" stop-color="#9eb8bd" stop-opacity=".21"/><stop offset=".64" stop-color="#577277" stop-opacity=".28"/><stop offset="1" stop-color="#d4e5df" stop-opacity=".4"/>
+    </linearGradient>
+    <radialGradient id="glasses-lens-shade" cx=".35" cy=".24" r=".9">
+      <stop stop-color="#efffff" stop-opacity=".16"/><stop offset=".53" stop-color="#729092" stop-opacity=".03"/><stop offset=".85" stop-color="#152b2c" stop-opacity=".16"/><stop offset="1" stop-color="#061111" stop-opacity=".3"/>
+    </radialGradient>
+    <linearGradient id="glasses-reflection" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fff" stop-opacity=".78"/><stop offset=".38" stop-color="#e8ffff" stop-opacity=".38"/><stop offset="1" stop-color="#d8f2f0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="glasses-metal" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f5df9d"/><stop offset=".25" stop-color="#aa8545"/><stop offset=".5" stop-color="#f0d68c"/><stop offset=".72" stop-color="#67502b"/><stop offset="1" stop-color="#c5a65e"/>
+    </linearGradient>
+    <filter id="glasses-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+    <filter id="glasses-tiny" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation=".7"/></filter>
+    <filter id="glasses-grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".32" numOctaves="3" seed="12"/><feColorMatrix type="saturate" values="0"/></filter>
+    <clipPath id="glasses-left-clip"><path d="M59 76Q64 63 83 62L157 66Q174 67 174 84L167 146Q164 169 139 173L91 169Q68 166 63 145Z"/></clipPath>
+    <clipPath id="glasses-right-clip"><path d="M211 82Q211 65 229 63L306 58Q325 57 331 72L341 132Q344 153 324 163L278 174Q254 179 244 158Z"/></clipPath>
+    <clipPath id="glasses-front-clip"><path d="M49 68Q55 51 82 51L162 55Q187 56 187 80L179 150Q175 182 140 185L88 181Q55 177 50 148ZM201 79Q201 54 226 52L308 46Q337 44 344 66L354 134Q358 164 328 177L277 189Q242 195 231 162Z"/></clipPath>
+  </defs>
+  <g transform="rotate(-4 215 122)">
+    <g>
+      <path d="M342 70C360 63 379 48 385 33 390 21 383 13 370 16L202 29Q185 31 180 22L175 14Q170 5 158 10L145 16Q137 21 145 30L158 42Q170 54 198 50L366 38Q370 38 368 43L337 87Z" fill="#0b0d0c"/>
+      <path d="M340 64C358 57 374 44 380 31 384 22 379 18 369 20L201 34Q181 36 175 24L170 16Q167 11 160 14L149 19Q145 21 150 27L163 39Q174 48 198 44L365 31Q376 30 372 39L339 79Z" fill="url(#glasses-temple)" stroke="#251b15" stroke-width="1.5"/>
+      <path d="M159 17Q164 14 168 20L175 31Q182 41 201 39L362 26Q373 25 376 29" fill="none" stroke="#d2a36d" stroke-width="2" opacity=".48"/>
+      <path d="M207 43L351 33" stroke="#070a09" stroke-width="3" opacity=".5"/>
+      <path d="M218 36l18-1m13-1 7-.5m31-2 24-1.5" stroke="#c3945b" stroke-width="1" opacity=".45"/>
+      <path d="M345 151C367 158 387 173 396 188 403 200 398 211 384 214L226 220Q207 221 199 229L191 235Q181 242 172 233L165 226Q158 218 169 211L184 203Q195 197 222 198L376 192Q381 192 376 187L336 169Z" fill="#0a0c0b"/>
+      <path d="M344 146C365 153 384 166 391 180 399 194 394 204 382 207L225 213Q203 214 194 223L187 230Q181 235 175 229L170 224Q166 220 173 216L188 207Q198 202 224 203L377 197Q389 196 382 185L339 162Z" fill="url(#glasses-temple)" stroke="#251b15" stroke-width="1.5"/>
+      <path d="M180 219Q185 215 191 217M199 208Q207 206 226 207L374 201Q386 200 389 193" fill="none" stroke="#c99761" stroke-width="2" opacity=".44"/>
+      <path d="M227 211L369 205" stroke="#080a09" stroke-width="3" opacity=".55"/>
+      <path d="M242 205l23-.5m17-.5 10-.5m29-1 20-.5" stroke="#d1a16a" stroke-width="1" opacity=".4"/>
+    </g>
+    <path d="M50 72Q55 53 82 53L162 57Q185 58 185 81L177 150Q173 180 140 183L89 179Q57 175 52 147ZM203 81Q203 56 227 54L309 48Q336 46 342 68L352 135Q356 163 327 175L277 187Q244 192 233 161Z" fill="#111210"/>
+    <path d="M59 76Q64 63 83 62L157 66Q174 67 174 84L167 146Q164 169 139 173L91 169Q68 166 63 145Z" fill="url(#glasses-lens)" stroke="#0b1717" stroke-width="2"/>
+    <path d="M211 82Q211 65 229 63L306 58Q325 57 331 72L341 132Q344 153 324 163L278 174Q254 179 244 158Z" fill="url(#glasses-lens)" stroke="#0b1717" stroke-width="2"/>
+    <g clip-path="url(#glasses-left-clip)">
+      <rect x="50" y="55" width="135" height="130" fill="url(#glasses-lens-shade)"/>
+      <path d="M44 66L81 55 166 166 139 180Z" fill="url(#glasses-reflection)" opacity=".64"/>
+      <path d="M91 56L106 57 176 146 170 161Z" fill="url(#glasses-reflection)" opacity=".36"/>
+      <path d="M56 88Q107 63 169 78" fill="none" stroke="#f2ffff" stroke-width="3" opacity=".18" filter="url(#glasses-soft)"/>
+      <ellipse cx="131" cy="148" rx="24" ry="13" fill="#263d3c" opacity=".07" transform="rotate(-20 131 148)"/>
+      <path d="M113 139q17-8 31-2m-28 5q12-5 24-2M82 104l19-8" fill="none" stroke="#e4f4ed" stroke-width=".7" opacity=".2"/>
+      <rect x="52" y="57" width="130" height="125" filter="url(#glasses-grain)" opacity=".035"/>
+    </g>
+    <g clip-path="url(#glasses-right-clip)">
+      <rect x="202" y="50" width="150" height="140" fill="url(#glasses-lens-shade)"/>
+      <path d="M212 48L243 44 341 148 319 169Z" fill="url(#glasses-reflection)" opacity=".68"/>
+      <path d="M260 47L274 46 348 128 345 144Z" fill="url(#glasses-reflection)" opacity=".3"/>
+      <path d="M215 82Q267 55 329 69" fill="none" stroke="#f2ffff" stroke-width="3" opacity=".18" filter="url(#glasses-soft)"/>
+      <ellipse cx="292" cy="143" rx="25" ry="12" fill="#263d3c" opacity=".075" transform="rotate(12 292 143)"/>
+      <path d="M269 140q18-5 33 3m-31 1q12-3 24 2M305 91l17 6" fill="none" stroke="#e4f4ed" stroke-width=".7" opacity=".2"/>
+      <rect x="202" y="50" width="150" height="140" filter="url(#glasses-grain)" opacity=".035"/>
+    </g>
+    <path d="M49 68Q55 51 82 51L162 55Q187 56 187 80L179 150Q175 182 140 185L88 181Q55 177 50 148ZM59 76Q64 63 83 62L157 66Q174 67 174 84L167 146Q164 169 139 173L91 169Q68 166 63 145Z" fill="url(#glasses-frame)" fill-rule="evenodd" stroke="#1b1612" stroke-width="2"/>
+    <path d="M201 79Q201 54 226 52L308 46Q337 44 344 66L354 134Q358 164 328 177L277 189Q242 195 231 162ZM211 82Q211 65 229 63L306 58Q325 57 331 72L341 132Q344 153 324 163L278 174Q254 179 244 158Z" fill="url(#glasses-frame)" fill-rule="evenodd" stroke="#1b1612" stroke-width="2"/>
+    <path d="M54 68Q62 55 83 55L159 59Q179 60 181 74M205 75Q209 58 228 57L307 51Q329 49 337 65" fill="none" stroke="#e0b47d" stroke-width="3" stroke-linecap="round" opacity=".56"/>
+    <path d="M54 143Q59 172 89 176L139 180Q168 177 173 153M237 158Q247 187 277 183L325 172Q350 162 348 139" fill="none" stroke="#090c0b" stroke-width="4" opacity=".65"/>
+    <path d="M63 82Q67 68 85 67L154 71M216 83Q216 70 231 68L303 63" fill="none" stroke="#e6c18b" stroke-width="1.2" opacity=".48"/>
+    <path d="M181 86C190 77 199 76 208 82L213 96C201 88 192 89 183 99Z" fill="url(#glasses-rim-light)" stroke="#201813" stroke-width="1.5"/>
+    <path d="M185 85Q196 76 207 83" fill="none" stroke="#d9a873" stroke-width="2" opacity=".6"/>
+    <path d="M185 100Q196 91 210 99" fill="none" stroke="#0c0e0d" stroke-width="2" opacity=".65"/>
+    <g clip-path="url(#glasses-front-clip)" opacity=".65">
+      <path d="M67 51l13 15 18-12 11 13 23-10 15 14M251 49l11 15 16-17 20 12 13-13M53 126l14-8 8 17M332 111l17 9-12 15" fill="none" stroke="#bf8147" stroke-width="5" opacity=".4"/>
+      <path d="M73 54l8 8m47-5 9 7m-72 99 15 8m55 7 12-8M227 60l12 5m82-12 10 10m-73 113 12 6m49-9 12-7" stroke="#efbd7c" stroke-width="1.2" opacity=".5"/>
+      <rect x="42" y="42" width="320" height="154" filter="url(#glasses-grain)" opacity=".09" style="mix-blend-mode:soft-light"/>
+    </g>
+    <g>
+      <path d="M43 72L57 68 60 88 46 93Z" fill="url(#glasses-frame)" stroke="#171512"/>
+      <path d="M339 61L354 65 359 85 345 86Z" fill="url(#glasses-frame)" stroke="#171512"/>
+      <rect x="46" y="73" width="10" height="13" rx="2" fill="url(#glasses-metal)" transform="rotate(-8 51 79)"/>
+      <rect x="344" y="65" width="10" height="14" rx="2" fill="url(#glasses-metal)" transform="rotate(-8 349 72)"/>
+      <circle cx="51" cy="78" r="2" fill="#594828"/><path d="M49.5 78h3" stroke="#e5cf91" stroke-width=".8"/>
+      <circle cx="349" cy="71" r="2" fill="#594828"/><path d="M347.5 71h3" stroke="#e5cf91" stroke-width=".8"/>
+      <path d="M43 75l3-1M342 65l4-1" stroke="#e2b477" stroke-width="1.4" opacity=".6"/>
+    </g>
+    <g fill="none" stroke-linecap="round">
+      <path d="M85 183l17 1M285 190l19-4M152 57l12 2" stroke="#d4a16c" stroke-width="1" opacity=".38"/>
+      <path d="M57 117l-2 12M348 108l2 12M115 180l8 1" stroke="#090b0a" stroke-width="1.2" opacity=".7"/>
+      <path d="M159 176l5-8M332 165l6-8" stroke="#d5ab7d" stroke-width=".8" opacity=".42"/>
+    </g>
+  </g>
+</svg>

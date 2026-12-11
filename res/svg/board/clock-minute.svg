@@ -1,0 +1,23 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='210' height='210' viewBox='0 0 210 210'>
+<defs>
+<linearGradient id='clock-minute-metal' x1='0' y1='0' x2='1' y2='.15'>
+<stop offset='0' stop-color='#080d0b'/><stop offset='.24' stop-color='#2d3731'/><stop offset='.43' stop-color='#747c73'/><stop offset='.54' stop-color='#414b43'/><stop offset='.8' stop-color='#151c17'/><stop offset='1' stop-color='#060a08'/>
+</linearGradient>
+<linearGradient id='clock-minute-inset' x1='0' y1='0' x2='1' y2='1'>
+<stop offset='0' stop-color='#e0dcc0'/><stop offset='.42' stop-color='#adb09a'/><stop offset='1' stop-color='#4c584d'/>
+</linearGradient>
+<radialGradient id='clock-minute-pin' cx='.3' cy='.24' r='.82'>
+<stop offset='0' stop-color='#f1e3b5'/><stop offset='.22' stop-color='#c1ae7c'/><stop offset='.5' stop-color='#8b7b55'/><stop offset='.77' stop-color='#4e4d39'/><stop offset='1' stop-color='#20271f'/>
+</radialGradient>
+</defs>
+<path d='M105 20 L109 32 L108.5 48 L110 61 L108.5 99 L112 106 L109 114 L107 127 L105 132 L103 127 L101 114 L98 106 L101.5 99 L100 61 L101.5 48 L101 32 Z' fill='#070c09' stroke='#070c09' stroke-width='1.5' stroke-linejoin='round'/>
+<path d='M105 20 L109 32 L108.5 48 L110 61 L108.5 99 L112 106 L109 114 L107 127 L105 132 L103 127 L101 114 L98 106 L101.5 99 L100 61 L101.5 48 L101 32 Z' fill='url(#clock-minute-metal)' stroke='#252e27' stroke-width='.65' stroke-linejoin='round'/>
+<path d='M105 28 L106.3 46 L105.5 61 L105.8 98 L108 106 L106.3 115 L105 124 L103.7 115 L102 106 L104.2 98 L104.5 61 L103.7 46 Z' fill='url(#clock-minute-inset)' opacity='.7'/>
+<path d='M103.3 32 L103.5 47 L102.5 61 L103.5 96' fill='none' stroke='#c1c7b6' stroke-width='.55' opacity='.65' stroke-linecap='round'/>
+<path d='M107.5 64 L106.5 98 L109.5 106 L107 116' fill='none' stroke='#020604' stroke-width='.65' opacity='.72'/>
+<path d='M104 40l1 -6 M104 73v12 M104 119l1 5' fill='none' stroke='#e1dec3' stroke-width='.4' opacity='.4' stroke-linecap='round'/>
+<circle cx='105' cy='105' r='6.1' fill='#111711' stroke='#050906' stroke-width='.9'/>
+<circle cx='105' cy='105' r='5.1' fill='url(#clock-minute-pin)' stroke='#b2a173' stroke-width='.5'/>
+<circle cx='105' cy='105' r='2.25' fill='#3b4234' stroke='#d1bd87' stroke-width='.45'/>
+<ellipse cx='103.5' cy='102.9' rx='1.25' ry='.7' fill='#f7e9ba' opacity='.65' transform='rotate(-35 103.5 102.9)'/>
+</svg>

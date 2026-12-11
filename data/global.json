@@ -66,26 +66,27 @@
   },
   "preloader": {
     "enabled": true,
-    "showAfter": 150
+    "showAfter": 0,
+    "minShow": 2200
   },
   "desk": {
     "clamp": "res/svg/desk/clamp.svg",
     "props": [
       {
-        "name": "lamp",
-        "src": "res/svg/desk/lamp.svg"
-      },
-      {
-        "name": "laptop",
-        "src": "res/svg/desk/laptop.svg"
-      },
-      {
         "name": "ring",
         "src": "res/svg/desk/coffee-ring.svg"
       },
       {
-        "name": "mug",
-        "src": "res/svg/desk/mug.svg"
+        "name": "paperclips",
+        "src": "res/svg/desk/paperclips.svg"
+      },
+      {
+        "name": "sticky",
+        "src": "res/svg/desk/sticky-notes.svg"
+      },
+      {
+        "name": "calculator",
+        "src": "res/svg/desk/calculator.svg"
       },
       {
         "name": "pencils",
@@ -96,8 +97,52 @@
         "src": "res/svg/desk/pen.svg"
       },
       {
-        "name": "calculator",
-        "src": "res/svg/desk/calculator.svg"
+        "name": "duck",
+        "src": "res/svg/desk/rubber-duck.svg"
+      },
+      {
+        "name": "eraser",
+        "src": "res/svg/desk/eraser.svg"
+      },
+      {
+        "name": "pi",
+        "src": "res/svg/desk/raspberry-pi.svg"
+      },
+      {
+        "name": "glasses",
+        "src": "res/svg/desk/glasses.svg"
+      },
+      {
+        "name": "sharpener",
+        "src": "res/svg/desk/sharpener.svg"
+      },
+      {
+        "name": "phone",
+        "src": "res/svg/desk/phone.svg"
+      },
+      {
+        "name": "headphones",
+        "src": "res/svg/desk/headphones.svg"
+      },
+      {
+        "name": "crumpled",
+        "src": "res/svg/desk/crumpled.svg"
+      },
+      {
+        "name": "plant",
+        "src": "res/svg/desk/plant.svg"
+      },
+      {
+        "name": "mug",
+        "src": "res/svg/desk/mug.svg"
+      },
+      {
+        "name": "laptop",
+        "src": "res/svg/desk/laptop.svg"
+      },
+      {
+        "name": "lamp",
+        "src": "res/svg/desk/lamp.svg"
       }
     ]
   },
@@ -121,10 +166,12 @@
     "skip": "Skip to the sheet",
     "tabs": "Sheets in this file",
     "docTitle": "{page} – {site}",
-    "dark": "Carbon copy",
-    "darkName": "Carbon copy (dark mode)",
-    "turn": "Turn over",
-    "turnBack": "Turn back",
+    "dark": "Help, my eyes hurt",
+    "darkName": "Help, my eyes hurt (switches to dark mode)",
+    "light": "Help, I am a psycho, my eyes don't hurt enough",
+    "lightName": "Help, I am a psycho, my eyes don't hurt enough (switches to light mode)",
+    "turn": "See the guts",
+    "turnBack": "Put the guts back",
     "backTitle": "How this sheet was built",
     "backIntro": "Nothing on the front is typed into the code. Your browser fetched these files a moment ago and drew the sheet from them.",
     "backFile": "{file}, {size}, {ms}",
@@ -138,7 +185,7 @@
       "snapshot": "GitHub: a snapshot taken {date}. This preview never calls GitHub."
     },
     "cover": "Uzair Shaikh",
-    "coverNote": "Clipping the sheets together",
+    "coverNote": "Clipping the sheets together. Hold your horses.",
     "assistant": "Clippy",
     "kinds": {
       "json": "JSON",
@@ -179,6 +226,57 @@
         ]
       },
       "label": "CASE 0x7734. SUBJECT: SHAIKH, UZAIR A. STATUS: STILL WATCHING"
-    }
+    },
+    "index": "Lost?"
+  },
+  "wall": {
+    "props": [
+      {
+        "name": "clock",
+        "src": [
+          "res/svg/board/clock-face.svg",
+          "res/svg/board/clock-hour.svg",
+          "res/svg/board/clock-minute.svg"
+        ]
+      },
+      {
+        "name": "magnets",
+        "src": "res/svg/board/magnets.svg"
+      },
+      {
+        "name": "setsquare",
+        "src": "res/svg/board/set-square.svg"
+      },
+      {
+        "name": "protractor",
+        "src": "res/svg/board/protractor.svg"
+      },
+      {
+        "name": "compass",
+        "src": "res/svg/board/compass.svg"
+      },
+      {
+        "name": "dne",
+        "src": "res/svg/board/sticky-dne.svg"
+      }
+    ],
+    "ledge": [
+      {
+        "name": "duster",
+        "src": "res/svg/board/duster.svg"
+      },
+      {
+        "name": "chalk",
+        "src": "res/svg/board/chalk-white.svg"
+      },
+      {
+        "name": "pieces",
+        "src": "res/svg/board/chalk-pieces.svg"
+      },
+      {
+        "name": "box",
+        "src": "res/svg/board/chalk-box.svg"
+      }
+    ]
   }
 }
