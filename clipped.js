@@ -586,6 +586,11 @@
     // Old sheet snapshot (1 clone). Turn adds at most one more copy for the lifted corner; new sheet stays visible under it.
     var from = parts.back.hidden ? parts.front : parts.back, order = tabOrder();
     var dir = order.indexOf(ctx.route.page) < order.indexOf(current.route.page) ? 'back' : 'forward';
+    // The turn box is clipped to the viewport: starting it while scrolled deep into the old sheet only
+    // animates whatever sliver is on screen and leaves the rest of the viewport already flat on the new
+    // page. Snap back to the sheet's top first, same offset the post-turn correction below already uses.
+    var preTop = from.getBoundingClientRect().top;
+    if (preTop < 0) W.scrollTo(0, W.scrollY + preTop - 12);
     var oldBox = from.getBoundingClientRect();
     var oldSnapshot = cloneSheet(from);
     hold = true;
@@ -617,6 +622,8 @@
     if (!current || turning || want === !parts.back.hidden) return;
     if (!W.Turn || C.still()) { flip(want); return; }
     var from = want ? parts.front : parts.back, to = want ? parts.back : parts.front;
+    var preTop = from.getBoundingClientRect().top;
+    if (preTop < 0) W.scrollTo(0, W.scrollY + preTop - 12);
     var oldBox = from.getBoundingClientRect();
     var oldSnapshot = cloneSheet(from);
     if (want) back(current);
@@ -807,18 +814,46 @@
     });
   }
 
+  // Once a page's JSON is prefetched, also top up the shared media cache with whatever of its images
+  // isn't already cached - same regex C.preloadDataImages uses, just reading JSON instead of the DOM,
+  // so assets can be warmed before a page is ever opened. Glitch/devlog-entry fonts aren't matched by
+  // this (.woff2 isn't in the list), so they stay lazy as intended.
+  C.mediaUrlsFromData = function (data) {
+    var out = [], seen = {};
+    (function walk(v) {
+      if (typeof v === 'string') {
+        var m = /^(?:\/)?(?:res\/[^\s"'<>]+\.(?:svg|png|jpe?g|webp|gif))$/i.exec(v);
+        if (m) { var u = C.url(m[0]); if (!seen[u]) { seen[u] = 1; out.push(u); } }
+        return;
+      }
+      if (v && typeof v === 'object') Object.keys(v).forEach(function (k) { walk(v[k]); });
+    })(data);
+    return out;
+  };
+
   function schedulePrefetch() {
     if (C.mock) return;
     try {
       var conn = W.navigator.connection;
       if (conn && (conn.saveData || /^(2g|slow-2g)$/.test(conn.effectiveType || ''))) return;
     } catch (e) {}
-    var pages = (C.pages || []).filter(function (p) { return p !== '404'; });
-    var run = function () {
-      pages.forEach(function (p) { C.prefetch('/data/pages/' + p + '.json', 'json'); });
-    };
-    if (W.requestIdleCallback) W.requestIdleCallback(run, { timeout: 2500 });
-    else setTimeout(run, 1200);
+    var pages = (C.pages || []).filter(function (p) { return p !== '404'; }), i = 0;
+    // One page at a time, each on its own idle slice: fetch its JSON (memoized if we already have it),
+    // then warm only the images missing from the shared cache. Spreads the whole site's requests out
+    // instead of firing them all at once, and cache.match already skips anything already cached, so a
+    // warm repeat visitor costs nothing extra.
+    function step() {
+      if (i >= pages.length) return;
+      var p = pages[i++];
+      C.prefetch('/data/pages/' + p + '.json', 'json').then(function (r) {
+        return C.warmMedia(C.mediaUrlsFromData(r && r.data));
+      }).then(next, next);
+    }
+    function next() {
+      if (W.requestIdleCallback) W.requestIdleCallback(step, { timeout: 2500 });
+      else setTimeout(step, 400);
+    }
+    next();
   }
 
   C.boot = function () {
