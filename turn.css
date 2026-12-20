@@ -4,14 +4,18 @@
 .turn-snapshot{position:absolute;inset:0;overflow:hidden}
 .turn-clone{display:block}
 .turn-board-space{position:fixed}
-.turn-board-layer{z-index:1;will-change:clip-path}.turn-board-prop{position:fixed;left:0;top:0;z-index:5;max-width:none;height:auto;transform-origin:50% 50%;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.48));will-change:transform}
+.turn-board-layer{z-index:1;will-change:clip-path;background:url(/res/svg/paper/chalk-grain.svg) 0 0/311px,url(/res/svg/paper/chalk-smudge.svg) 0 0/977px,url(/res/svg/paper/chalk-swirl.svg) 0 0/1499px,#26302b}.turn-board-blank{z-index:0;will-change:clip-path;background:url(/res/svg/paper/chalk-grain.svg) 0 0/311px,url(/res/svg/paper/chalk-smudge.svg) 0 0/977px,url(/res/svg/paper/chalk-swirl.svg) 0 0/1499px,#26302b}.turn-board-prop{position:fixed;left:0;top:0;z-index:5;max-width:none;height:auto;transform-origin:50% 50%;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.48));will-change:transform}
 .turn-board-chalk{z-index:6;filter:drop-shadow(1px 2px 1px rgba(0,0,0,.5))}
 /* the corner peel: the rest of the sheet, and the lifted flap (paper back, faint mirrored show-through) */
-.turn-peel-under{background:url(/res/svg/paper/paper-fibre.svg) 0 0/509px,var(--sheet,#fdfcf8)}
-.turn-peel-rest{background:url(/res/svg/paper/paper-fibre.svg) 0 0/509px,var(--sheet,#fdfcf8);will-change:clip-path}
-.turn-peel-lift{position:absolute;inset:0;filter:drop-shadow(-7px 9px 9px rgba(30,18,8,.34))}
+.turn-peel-under{z-index:0;background:url(/res/svg/paper/paper-fibre.svg) 0 0/509px,var(--sheet,#fdfcf8)}
+.turn-peel-rest{z-index:1;background:url(/res/svg/paper/paper-fibre.svg) 0 0/509px,var(--sheet,#fdfcf8);will-change:clip-path}
+.turn-peel-lift{z-index:2;position:absolute;inset:0;filter:drop-shadow(-7px 9px 9px rgba(30,18,8,.34))}
 .turn-peel-flap{transform-origin:0 0;background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 45%,rgba(80,56,30,.12)),url(/res/svg/paper/paper-fibre.svg) 0 0/509px,#ebe4d6;will-change:transform,clip-path}
 .turn-peel-flap .turn-clone{opacity:.08;filter:grayscale(1)}
 :root[data-board=cia] .turn-peel-flap{background-color:#dccb9e}
+/* Backward nav: the flap carries the NEW page, not the old page's blank back - it must look like the
+   live sheet (full opacity, its own paper background), not the faint ghost used when peeling old paper. */
+.turn-peel-flap.turn-peel-flap-fresh{background:url(/res/svg/paper/paper-fibre.svg) 0 0/509px,var(--sheet,#fdfcf8)}
+.turn-peel-flap.turn-peel-flap-fresh .turn-clone{opacity:1;filter:none}
 @media (prefers-reduced-motion:reduce){.turn-overlay{display:none!important}}
 @media print{.turn-overlay{display:none!important}}

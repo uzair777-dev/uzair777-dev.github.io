@@ -577,7 +577,9 @@
       hold = true;
       fill();
       var firstLand = function () { hold = false; land(); };
-      C.mediaReady().then(function () { return C.warmMedia(C.mediaUrls()); }).then(firstLand, firstLand);
+      var ready = C.mediaReady();
+      ready.then(firstLand, firstLand); // first paint waits only for the page's own media, not the cache warm-up
+      ready.then(function () { return C.warmMedia(C.mediaUrls()); });
       return;
     }
     if (turning || !W.Turn || C.still()) { fill(); return; }

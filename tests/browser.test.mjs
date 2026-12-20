@@ -305,6 +305,50 @@ test('preloader stays up for a slow sheet and dismisses only when ready', { skip
   }
 });
 
+test('dark-room board turn: old sheet is opaque and wipes top-down, not bottom-up', { skip: !CHROME && 'Chrome/Chromium not installed', timeout: 45000 }, async () => {
+  const server = await startServer();
+  const chrome = await launchChrome(CHROME);
+  try {
+    await chrome.navigate(server.url + '/#experience');
+    assert.ok(await chrome.waitFor('document.querySelector(".page.experience") && !document.getElementById("cover")', 12000), 'experience rendered');
+    await chrome.evaluate('document.getElementById("t-theme").click()');
+    assert.ok(await chrome.waitFor('document.documentElement.getAttribute("data-theme") === "dark" && !document.documentElement.hasAttribute("data-iris")', 5000), 'theme settled dark');
+    // Capture and pause the board() animations so we can sample them mid-flight instead of racing a timer.
+    await chrome.evaluate(`
+      window.__anims = [];
+      var orig = Element.prototype.animate;
+      Element.prototype.animate = function (kf, opts) { var a = orig.call(this, kf, opts); window.__anims.push(a); a.pause(); return a; };
+    `);
+    await chrome.evaluate('document.querySelector(".tab[data-page=home]").click()');
+    assert.ok(await chrome.waitFor('window.__anims.length > 0 && !!document.querySelector(".turn-board-layer")', 3000), 'dark board turn started');
+    // The new sheet (Home) is already live underneath; the old sheet (Experience) clone must have its
+    // own opaque chalkboard background, or its text shows through on top of Home's instead of covering it.
+    const layerStyle = await chrome.evaluate(`(function () {
+      var s = getComputedStyle(document.querySelector('.turn-board-layer'));
+      return JSON.stringify({ bg: s.backgroundColor, img: s.backgroundImage });
+    })()`).then(JSON.parse);
+    assert.notEqual(layerStyle.bg, 'rgba(0, 0, 0, 0)', 'old-sheet layer has an opaque background, not see-through');
+    assert.ok(layerStyle.img && layerStyle.img !== 'none', 'old-sheet layer carries the chalkboard texture');
+    // Advance partway through the wipe: it must clip away the TOP first (title disappears early, in step
+    // with the duster sweeping row 0 first), not the bottom (which would leave the old title covering
+    // Home's title for almost the whole turn).
+    await chrome.evaluate(`window.__anims.forEach(function (a) {
+      var d = (a.effect && a.effect.getTiming && a.effect.getTiming().duration) || 1120;
+      a.currentTime = 0.3 * d;
+    })`);
+    const clip = await chrome.evaluate('getComputedStyle(document.querySelector(".turn-board-layer")).clipPath');
+    const top = parseFloat((/inset\(([\d.]+)%/.exec(clip) || [])[1] || '0');
+    assert.ok(top > 15 && top < 60, 'clip wipes from the top down at ~30% progress, got ' + clip);
+    assert.ok(/inset\([\d.]+% 0(px)? 0(px)?/.test(clip), 'right/bottom stay unclipped while the top eats in: ' + clip);
+    await chrome.evaluate('window.__anims.forEach(function (a) { a.finish(); })');
+    assert.ok(await chrome.waitFor('!document.querySelector(".turn-overlay") && !!document.querySelector(".page.home")', 5000), 'board turn settles on a clean Home');
+    assert.deepEqual(chrome.errors, [], 'no page/console errors: ' + JSON.stringify(chrome.errors));
+  } finally {
+    await chrome.close();
+    await server.close();
+  }
+});
+
 test('direct hash route preloads that page and its assets before home JSON', { skip: !CHROME && 'Chrome/Chromium not installed', timeout: 45000 }, async () => {
   const server = await startServer();
   const chrome = await launchChrome(CHROME);

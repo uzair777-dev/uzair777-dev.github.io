@@ -96,7 +96,9 @@
       var newRest = opts.newSource.cloneNode(true);
       var newFlap = opts.newSource.cloneNode(true);
       rest = snapshotFromClone(newRest, box, 'turn-peel-rest', 0);
-      flap = snapshotFromClone(newFlap, box, 'turn-peel-flap', 0);
+      // turn-peel-flap-fresh: this flap carries the new page, not the old page's blank back, so it
+      // must not get the faint grayscale ghost treatment meant for a peeled-away sheet.
+      flap = snapshotFromClone(newFlap, box, 'turn-peel-flap turn-peel-flap-fresh', 0);
       stage.appendChild(under);
     } else {
       var flapClone = source.cloneNode(true);
@@ -121,7 +123,9 @@
       flapK.push({ offset: t, clipPath: half(rect, M, d, -1), transform: 'translate(' + M[0].toFixed(1) + 'px,' + M[1].toFixed(1) +
         'px) rotate(' + phi.toFixed(2) + 'deg) scaleY(-1) rotate(' + (-phi).toFixed(2) + 'deg) translate(' + (-M[0]).toFixed(1) + 'px,' + (-M[1]).toFixed(1) + 'px)' });
     }
-    var timing = { duration: 1250, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both' };
+    // Forward: old page lifts slowly then peels fast. Backward: new page should visibly start landing
+    // right away, not stay hidden behind the old page for most of the turn.
+    var timing = { duration: 1550, easing: reverse ? 'cubic-bezier(.15,.9,.3,1)' : 'cubic-bezier(.45,.05,.3,1)', fill: 'both' };
     var animations = [rest.animate(restK, timing), flap.animate(flapK, timing)];
     return allFinished(animations).then(function () { over.remove(); }, function () { over.remove(); });
   }
@@ -165,7 +169,8 @@
   }
 
   // Dark room: one old-sheet clone is wiped off the board while duster + chalk trace the rows.
-  // The new sheet is already visible underneath; no per-row full-page clones.
+  // The new sheet is already live underneath, but a blank board layer hides it until chalk's pass:
+  // duster wipes the old sheet away to bare board first, then chalk's own wipe reveals the new sheet.
   function board(source, opts) {
     if (!source || still() || !W.Element.prototype.animate) return Promise.resolve();
     var box = (opts && opts.rect) ? rectBox(opts.rect) : visibleBox(document.getElementById('sheet'));
@@ -177,20 +182,31 @@
     var rowH = box.height / count, rows = [];
     for (var i = 0; i < count; i++) rows.push(i * rowH);
     var oldLayer = snapshotFromClone(source, box, 'turn-board-layer turn-board-old', 0);
+    var blankLayer = document.createElement('div');
+    blankLayer.className = 'turn-snapshot turn-board-blank';
     stage.appendChild(oldLayer);
+    stage.appendChild(blankLayer);
     over.appendChild(stage);
 
+    // Wipe from the top down, in step with the duster/chalk sweep (row 0 first): the already-erased
+    // rows reveal the new sheet immediately instead of leaving the old title covering it till the end.
     var oldAnim = oldLayer.animate([
       { clipPath: 'inset(0 0 0 0)' },
-      { clipPath: 'inset(0 0 100% 0)' }
+      { clipPath: 'inset(100% 0 0 0)' }
     ], { duration: 1120, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both' });
+    // The blank board stays opaque through the duster pass, then chalk's own top-down wipe uncovers
+    // the real new sheet row by row, in step with the chalk prop instead of all at once.
+    var blankAnim = blankLayer.animate([
+      { clipPath: 'inset(0 0 0 0)' },
+      { clipPath: 'inset(100% 0 0 0)' }
+    ], { duration: 1120, delay: 1120, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'both' });
 
     var home = homeBox(opts && opts.home);
     var duster = prop('duster', home), chalk = prop('chalk', home);
     over.appendChild(duster.node);
     over.appendChild(chalk.node);
     document.body.appendChild(over);
-    var animations = [oldAnim];
+    var animations = [oldAnim, blankAnim];
     animations.push(duster.node.animate(propFrames(duster, home, rows, rowH, box, false),
       { duration: 1120, easing: 'linear', fill: 'both' }));
     animations.push(chalk.node.animate(propFrames(chalk, home, rows, rowH, box, true),

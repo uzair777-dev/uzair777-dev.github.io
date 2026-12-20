@@ -19,6 +19,11 @@
 <link rel="dns-prefetch" href="https://api.github.com">
 <link rel="dns-prefetch" href="https://opengraph.githubassets.com">
 <link rel="preload" href="/data/global.json" as="fetch" crossorigin fetchpriority="high">
+<link rel="preload" href="/res/svg/paper/desk-pores.svg" as="image" fetchpriority="high">
+<link rel="preload" href="/res/svg/paper/desk-wear.svg" as="image" fetchpriority="high">
+<link rel="preload" href="/res/svg/paper/desk-planks.svg" as="image" fetchpriority="high">
+<link rel="preload" href="/res/svg/paper/hardboard.svg" as="image" fetchpriority="high">
+<link rel="preload" href="/res/svg/paper/paper-fibre.svg" as="image" fetchpriority="high">
 <script>
 (function () {
   try {
@@ -42,7 +47,7 @@
     if (['home', 'about', 'experience', 'contact', 'resources', 'devlogs', '404'].indexOf(page) < 0) return;
     var pl = function (href) {
       var l = document.createElement('link');
-      l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = href;
+      l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = href; l.fetchPriority = 'high';
       document.head.appendChild(l);
     };
     pl('/data/pages/' + page + '.json');
