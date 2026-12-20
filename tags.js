@@ -6,7 +6,7 @@
 
   var FONT_FILES = ['font-0.ttf', 'font-1.ttf', 'font-2.otf', 'font-3.otf', 'font-4.ttf', 'font-5.ttf', 'font-6.otf'];
   var FONT_NAMES = FONT_FILES.map(function (_f, i) { return 'glitch-font-' + i; });
-  var FONT_CACHE = 'devlogs-glitch-fonts-v1';
+  var FONT_CACHE = 'clipped-media-v1';
   var POOL = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()-_=+';
   var KEEP = /^(A|B|I|EM|STRONG|U|S|P|BR|HR|UL|OL|LI|BLOCKQUOTE|CODE|PRE|IMG|SPAN|SUB|SUP|SMALL|MARK|H3|H4)$/;
   var DROP = /^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|NOSCRIPT|LINK|META|FORM|INPUT|BUTTON|TEXTAREA|SELECT)$/;

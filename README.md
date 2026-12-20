@@ -6,7 +6,7 @@
 
 This is my portfolio website source code.
 
-You can use it for your own website under the licence GPLv3 (if you what that means)
+You can use it for your own website under the licence GPLv3 (if you know what that means)
 
 I'll explain everything below if I don't get distracte- *Ooo a butterfly* 🦋 ✨
 
@@ -14,9 +14,9 @@ I'll explain everything below if I don't get distracte- *Ooo a butterfly* 🦋 �
 
 ## Running Locally (Zero Build Step, Zero npm, Zero API Keys)
 
-This site keeps its flat static structure (`index.html`, `app.js`, `styles.css`, `theme-engine.js`, `data/`, `res/`, and `devlogs/` directly in the project root) — no `npm`, no bundler, no `.env` file, and no API keys are required.
+Everything lives flat in the repo root (`index.html`, `clipped.css`, `clipped.js`, `pages.js`, `tags.js`, `turn.css`, `turn.js`, `sw.js`, `data/`, `res/`, `devlogs/`). No bundler, no `.env`, no API keys.
 
-Unzip and serve the root folder with **any static file server** (needed only so browser `fetch()` can read `data/*.json` and `devlogs/logs.xml`):
+Serve the root folder with any static file server (needed so the browser can `fetch()` the JSON/XML files and register the Service Worker on localhost):
 
 ```bash
 # Python 3 (built into macOS/Linux/Windows)
@@ -24,85 +24,57 @@ python3 -m http.server 8000
 # Then open http://localhost:8000
 ```
 
-Or open the folder in VS Code and click **Go Live** (Live Server), or push directly to **GitHub Pages** / **Cloudflare Pages** with no build command and output directory `/`.
+Or use VS Code Live Server, or push directly to GitHub Pages / Cloudflare Pages with no build command and output directory `/`.
 
----------------------
+### Tests
 
-## Disclaimer
-
-I am not particularly a good web-dev. So the styling is very 💩.
-
-If you are gonna fork it. Please add some of your own styling.
-
----------------------
+```bash
+node --test tests/site.test.mjs
+node --test tests/browser.test.mjs   # uses system Chrome/Chromium; skips if unavailable
+```
 
 ## How stuff works
 
-These are the following roles for the files
-
-1. `./index.html` : It has the structure that has to be loaded before the stuff loads
-
-2. `./app.js` : This is the brains of the website (I'll explain it later).
-
-3. `./styles.css` : This is the styling. The ✨ Make it Look Good ✨ sauce
-
-4. `./data/global.json` : This contains the global setting that is default for the whole website.
-
-5. `./data/pages/page_name.json`: This contains page specific data to be loaded on the runtime
-
-6. `./res/` : This contains the resources stuff etc idk idc 🫠
-
-How shi works:
-
-Basically when the page loads it runs the `app.js` and it dynamically places content from the various jsons and dynamically adjust the content. It basically does the heavy lifting of procedurally adding code and removing in response to user interaction and resouces (.jons) updateing in source
-
-Truthfully, I am too lazy to update stuff everytime it is done, so i made it this way so it won't be a pain in the a*@h°le everytime
-
----------------------
-
-## Performance
-
-Built to stay fast even in worst-case network conditions (**Slow 3G · ~50 KB/s · 2,000 ms RTT · empty cache · cold load**) while keeping a zero-build static architecture.
-
-### Slow 3G Cold-Load Benchmarks
-
-| Metric | Before | After |
-| --- | --- | --- |
-| **Preloader / First Contentful Paint** | ~12,000 ms | **~2,212 ms** |
-| **Homepage Ready** | ~35,000 ms | **~5,863 ms** |
-| **Critical Initial Payload (gzipped)** | — | **~54 KB** |
-
-### Key Optimizations
-
-- **Packet-1 Preloader Paint**: Critical theme variables (all 4 solar phases in both Light and AMOLED `#000000` Dark) and the solar preloader layout/SVG are inlined directly in `<head>`, so the preloader paints immediately on the first HTML packet without waiting on external CSS or JS.
-- **Zero Render-Blocking Styles & Fonts**: `styles.css` and Google Fonts load asynchronously via `media="print" onload="this.media='all'"` (with `<noscript>` fallbacks), and font families are trimmed strictly to the weights actually used.
-- **Parallel Data Preloading**: `data/global.json` and `data/pages/home.json` are fetched with `<link rel="preload" as="fetch" fetchpriority="high">` in parallel with scripts, while third-party origins (`api.github.com`, `opengraph.githubassets.com`) use `dns-prefetch` so they don't compete for Slow-3G sockets at `t=0`.
-- **Deferred Heavy Assets & Compression**:
-  - `res/img/guy.png` compressed from **37 KB → 1.7 KB** and `res/img/clippy.png` from **1.1 MB → 103 KB**.
-  - Custom glitch `@font-face` files in `devlogs` are loaded on demand rather than blocking initial page render.
-- **Off-Main-Thread Parsing & GPU-Only Motion**:
-  - `devlogs/parser.js` parses `logs.xml` inside a **Web Worker** when supported.
-  - Animations stick to GPU-composited `transform` and `opacity`, pause automatically when hidden (closed mobile drawer or dismissed preloader), and respect `prefers-reduced-motion`.
-
----------------------
-
-## devLOGS (Blog)
-
-The blog section lives in `./devlogs/` and follows the same "nothing is hard-coded" philosophy as the rest of the site, except it uses **XML** instead of JSON.
-
-### Files
+The site is drawn from data files at runtime; visual design is free to change, the data architecture is the point.
 
 | File | Role |
 |---|---|
-| `devlogs/index.html` | Page skeleton — loads styles and boots the module |
-| `devlogs/index.js` | Page renderer (like `app.js` for the main site) — theme toggle, nav, cards, pagination, content processing |
-| `devlogs/parser.js` | XML parser — runs in a Web Worker when possible, falls back to main thread |
-| `devlogs/styles.css` | Dedicated stylesheet for the blog page |
-| `devlogs/logs.xml` | **The data source** — all blog posts live here |
+| `index.html`, `404.html`, `devlogs/index.html` | Thin shells: metadata, inline theme bootstrap (before CSS paints), route/asset preloads, cover, shared script tags |
+| `clipped.js` | Shell: fetch/receipt, SPA hash routing (`#about`, `#devlogs/1`), tabs, sheet fronts/backs, lazy props, theme toggle, Clippy, cover/boot, silent prefetch |
+| `pages.js` | Page renderers from JSON: home, about, experience, contact, resources, 404, generic; GitHub metadata cache/snapshot |
+| `tags.js` | Shared content tags (`<censor>`, `<PCensor>`, `<glitch>`), HTML sanitizer, glitch font loader (shares the media cache) |
+| `turn.js` / `turn.css` | Page-peel and dark-board wipe transitions (old snapshot overlay over the already-rendered new sheet) |
+| `clipped.css` | All styling for the main site and standalone devLOGS page |
+| `sw.js` | Service Worker: domain-wide cache `clipped-media-v1` for `/res/**` and `/data/fonts/**` (stale-while-revalidate; range requests bypass) |
+| `devlogs/devlogs.js` | devLOGS list (all entries, search/type filter/date sort), entry reader, composer link; reads `devlogs/logs.xml` |
+| `devlogs/logs.xml` | All blog posts live here |
+| `devlogs/editor.html` | Internal Custom XML Composer (uses legacy `styles.css` + `theme-engine.js`; not part of the public shell) |
+| `data/global.json` | Site-wide settings/nav/footer/cover/UI strings/desk+wall props |
+| `data/pages/*.json` | Page content |
+| `res/` | Images, SVG props, resume PDF/ODT/XML |
 
-### XML Format
+### Caching model
 
-The feed uses a custom XML syntax (inspired by RSS but different):
+- `sw.js` owns cache `clipped-media-v1` (all same-origin `/res/**` and `/data/fonts/**`). It serves cache hits immediately and refreshes in the background; first-visit requests are cached once the worker controls the page.
+- On the first cold load, `clipped.js` mounts the active room's props, preloads the current route's images/fonts, warms the current page's media into `clipped-media-v1`, and only then lets the preloader dismiss; other page JSONs prefetch in the background after the first sheet.
+- `tags.js` writes glitch fonts into the same cache so even first-visit entry views are picked up by the worker.
+- When changing media cache behavior or layout, bump the shared cache name in `sw.js`, `clipped.js` (`C.ASSET_CACHE`), and `tags.js` (`FONT_CACHE`) together.
+- Data JSON/XML is intentionally not intercepted by the Service Worker; `clipped.js` memoizes data per page and uses normal fetch timing for the file receipt.
+
+### Routing
+
+- Main pages use hash routes: `/#home`, `/#about`, `/#experience`, `/#contact`, `/#resources`, `/#devlogs`, `/#devlogs/<id>`.
+- The nav devLOGS tab uses the SPA route (`#devlogs`) so switching is instant; direct `/devlogs/` and old `/devlogs/#<id>` links load the standalone shell.
+- From a standalone page, sheet links point back to `/#<page>`.
+
+### Theme & preloader
+
+- An inline `<head>` script on the three shells applies `data-theme` from `localStorage['clipped.theme']` / `prefers-color-scheme` and `data-light` from the visitor's clock before CSS paints.
+- The cover is a minimum-delay loader: dismissal starts at `max(sheetReadyAt, coverStart + preloader.minShow)`; slow loads keep the cover until the sheet is ready, then start the existing unclip/open/remove exit.
+
+## devLOGS (Blog)
+
+`devlogs/logs.xml` is a custom XML feed (inspired by RSS but different):
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -111,74 +83,69 @@ The feed uses a custom XML syntax (inspired by RSS but different):
     <item>
       <title>Post title</title>
       <id>1</id>                          <!-- unique identifier -->
-      <type></type>                       <!-- optional category for filtering -->
-      <heading>Card heading</heading>     <!-- displayed on the card -->
+      <type></type>                       <!-- optional category for filters -->
+      <heading>Card heading</heading>
       <description><![CDATA[Short preview text.]]></description>
       <content>
-        Full content shown on expand. Supports HTML tags.
+        Full content shown on entry page. Supports HTML + custom tags.
       </content>
       <pubDate>
-        <date>1770976574</date>           <!-- Unix timestamp,Why? cuz i like torturing myself -->
-        <timezone>IST</timezone>           <!-- Timezone-->
+        <date>1770976574</date>           <!-- Unix timestamp -->
+        <timezone>IST</timezone>
       </pubDate>
     </item>
   </channel>
 </feed>
 ```
 
-### Custom Tags (inside `<content>`)
+### Custom tags (inside `<content>`)
 
 | Tag | What it does |
 | --- | --- |
-| `<censor>text</censor>` | Replaces every character with `█` (U+2588) |
+| `<censor>text</censor>` | Replaces every character with `█` (U+2588); screen readers hear "redacted" |
 | `<PCensor>text</PCensor>` | Partial censor — first and second-to-last char visible, rest is `*` |
-| `<glitch intensity="N">text</glitch>` | Random font + random letter per character. Intensity (2-10) = animation speed. Empty tag → 3-7 random chars |
+| `<glitch intensity="N">text</glitch>` | Random font + random letter per character. Intensity (2-10) controls animation speed. Empty tag → 3-7 random chars. Fonts load only when an entry containing a glitch tag is opened. |
 
-### Supported HTML Tags
+HTML inside `<content>` is sanitized by `tags.js` with an allowlist. Use XML self-closing syntax for void elements (`<br/>`, `<hr/>`, `<img src="x"/>`).
 
-Standard HTML works inside `<content>`. Use XML self-closing syntax for void elements (`<br/>`, `<hr/>`, `<img src="x"/>`).
+### List controls
 
-Styled tags: `a`, `img`, `br`, `hr`, `h1`–`h6`, `p`, `ul`/`ol`/`li`, `blockquote`, `code`, `pre`, `table`, `kbd`, `mark`, `sub`, `sup`, `s`, `u`, `details`/`summary`.
+The list renders every entry; there is no pagination. Search (title/heading/description/content/type), type filter buttons (All + each distinct type), and a newest/oldest sort toggle are styled in the sheet's paper/ink look; labels live in `data/pages/devlogs.json` → `controls`.
 
-### Full-Screen Overlay & Deep-Linking
+### Adding a new post
 
-Clicking **Read More** opens a full-screen overlay. Direct link via hash: `/devlogs/#1` auto-opens the post with `<id>1</id>`. Closes with `×`, backdrop click, or `Esc`.
+1. Open `devlogs/logs.xml`.
+2. Add a new `<item>` inside `<channel>` with a unique numeric `id`, `title`, `heading`, `description`, `content`, and `pubDate`.
+3. Done — the list, entry page and composer link update automatically.
 
-### How to add a new post
+## GitHub repo cards
 
-1. Open `devlogs/logs.xml`
-2. Add a new `<item>` inside `<channel>`
-3. Fill in `title`, `id` (unique), `heading`, `description`, `content`, and `pubDate`
-4. Done — the page renders it automatically
+`home.json` lists repo URLs and an optional `github.snapshot` metadata map used as fallback. Repo metadata is cached in `localStorage` under `clipped.github.v2` for 24 hours; stale/missing cache triggers API fetch with a 10s timeout, and failures fall back to cache/snapshot/bare names. OG thumbnails are lazy-loaded when rows approach the viewport.
 
 ## TODO
 
 - [x] Make a repository
 - [x] Make shi look presentable (hopefully)
 - [x] Do styling
-- [x] Make styling better
-- [x] Unf\*ck styling
-- [x] Add resume
-- [x] Make it so that I can download resume
-- [x] Link my socials
-- [x] Add Notes for the subjects
-- [ ] Make stuff Look good
-- [ ] Optimise it
-- [ ] Optimise it again
-- [x] Document everything properly
-- [x] Add a Cloudflare proxy
-- [x] Add a blog
+- [x] Add resume / download PDF
+- [x] Link socials
+- [x] Add notes for subjects
+- [x] Add a blog + composer
+- [x] Document architecture
+- [x] Cache fonts/media domain-wide
+- [ ] Keep optimizing (measure before changing)
 
 ## Mirrors and backup
 
 [Main and original](https://uzairshaikh.pages.dev)
 [Github pages mirror](https://uzair777-dev.github.io)
-[Google AI studio ](https://uzair777-dev.github.io)
 
 ## Credits
 
 ### Fonts used
 
+- Atkinson Hyperlegible Next / Mono (SIL OFL; licence texts in `data/fonts/`)
+- Caveat (SIL OFL)
 - 4-Sided
 - Black clouds white sky
 - Nazox-nAr0Y
@@ -187,4 +154,4 @@ Clicking **Read More** opens a full-screen overlay. Direct link via hash: `/devl
 - XCRobot
 - zalgo
 
-Credits to their own author
+Credits to their own authors.

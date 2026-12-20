@@ -2,27 +2,53 @@
 (function (W) {
   'use strict';
   var C = W.Clipped, el = C.el;
-  var API = 'https://api.github.com/repos/', OG = 'https://opengraph.githubassets.com/1/', KEEP = 30 * 60 * 1000;
+  var API = 'https://api.github.com/repos/', OG = 'https://opengraph.githubassets.com/1/', KEEP = 24 * 60 * 60 * 1000;
 
   function ref(url) {
     var m = /github\.com\/([\w.-]+)\/([\w.-]+)/.exec(url) || ['', '?', '?'];
     return { owner: m[1], name: m[2], full: m[1] + '/' + m[2], url: url };
   }
 
-  // One API call per repo, kept for 30 minutes in this tab. The preview reads a dated snapshot instead.
-  function github(refs, ctx) {
-    var ui = C.ui.github || {}, key = refs.map(function (r) { return r.full; }).join(' '), hit = null;
+  function readCache() {
+    try {
+      var raw = C.store.get('clipped.github.v2');
+      if (!raw) return null;
+      var hit = JSON.parse(raw);
+      return hit && hit.key && Array.isArray(hit.repos) ? hit : null;
+    } catch (e) { return null; }
+  }
+  function byFull(repos) {
+    var map = {};
+    (repos || []).forEach(function (x) { if (x && x.full_name) map[String(x.full_name).toLowerCase()] = x; });
+    return map;
+  }
+
+  function getRepo(r, ctx) {
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : 0;
+    var t0 = performance.now();
+    return fetch(API + r.full, ctrl ? { signal: ctrl.signal } : undefined).then(function (res) {
+      clearTimeout(timer);
+      if (!res.ok) throw new Error(res.status + ' ' + API + r.full);
+      return res.text();
+    }, function (err) { clearTimeout(timer); throw err; }).then(function (text) {
+      var x = { file: (API + r.full).replace(/^(https?:\/\/|\/)/, ''), text: text, bytes: new Blob([text]).size, ms: performance.now() - t0, cached: false };
+      x.data = JSON.parse(text);
+      ctx.files.push(x);
+      return x.data;
+    });
+  }
+
+  // Fetch live repo info only when the localStorage cache is stale. Preview reads its dated snapshot instead.
+  function github(refs, ctx, key) {
+    var ui = C.ui.github || {};
     if (C.mock) return C.fetchLogged(C.mock.snapshot, 'json').then(function (r) {
       ctx.files.push(r);
       var when = new Date(r.data.fetched_at).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
       return { repos: r.data.repos, note: C.fmt(ui.snapshot, { date: when }) };
     });
-    try { hit = JSON.parse(C.session.get('clipped.github')); } catch (e) {}
-    if (hit && hit.key === key && Date.now() - hit.t < KEEP) return Promise.resolve({ repos: hit.repos, note: ui.cached });
-    return Promise.all(refs.map(function (r) {
-      return C.fetchLogged(API + r.full, 'json').then(function (x) { ctx.files.push(x); return x.data; });
-    })).then(function (repos) {
-      C.session.set('clipped.github', JSON.stringify({ key: key, t: Date.now(), repos: repos }));
+    return Promise.all(refs.map(function (r) { return getRepo(r, ctx); })).then(function (repos) {
+      try { C.store.set('clipped.github.v2', JSON.stringify({ key: key, t: Date.now(), repos: repos })); } catch (e) {}
       return { repos: repos, note: C.fmt(ui.live, { calls: refs.length }) };
     });
   }
@@ -30,35 +56,78 @@
   C.register('home', function renderHomePage(d, ctx) {
     var h = d.hero || {}, g = d.github || {}, refs = (g.repos || []).map(ref), me = String(g.user || '').toLowerCase();
     var clip = C.global.clippy && C.global.clippy.clip;
-    function row(r, x) { // until GitHub answers, a repo is just its name from home.json
-      x = x || {};
-      var meta = [];
-      if (r.owner.toLowerCase() !== me) meta.push(C.fmt(g.by, { owner: r.owner }));
-      if (x.language) meta.push(x.language);
-      if (x.fork && x.parent) meta.push(C.fmt(g.fork, { parent: x.parent.full_name }));
-      if (x.stargazers_count) meta.push(x.stargazers_count === 1 ? g.star : C.fmt(g.stars, { n: x.stargazers_count }));
-      return el('li', null, [
-        el('img', { class: 'og', src: C.mock ? 'snapshot/og/' + r.name + '.jpg' : OG + r.full, alt: '', loading: 'lazy', width: 176, height: 88,
-          onerror: function () { this.parentNode.classList.add('no-og'); this.remove(); } }), // GitHub's card service can say no (429): the repo stays, the picture goes
-        el('div', null, [
-          el('a', { class: 'name', href: r.url, target: '_blank', rel: 'noopener', text: x.name || r.name }),
-          meta.length ? el('p', { class: 'meta', text: meta.join(', ') }) : null,
-          x.description ? el('p', { class: 'desc', text: x.description }) : null])]);
+    var key = refs.map(function (r) { return r.full; }).join(' ');
+    var ui = C.ui.github || {};
+    var hit = readCache();
+    if (hit && hit.key !== key) hit = null;
+    var snap = g.snapshot && g.snapshot.repos ? g.snapshot.repos : null;
+    var initial = hit ? byFull(hit.repos) : (snap ? byFull(Object.keys(snap).map(function (k) { return snap[k]; })) : {});
+    var ogObserver = null;
+    if (W.IntersectionObserver) {
+      ogObserver = new W.IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var img = en.target.querySelector('img.og[data-src]');
+          if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
+          obs.unobserve(en.target);
+        });
+      }, { rootMargin: '150px 0px' });
     }
-    var list = el('ul', { class: 'repo-list' }, refs.map(function (r) { return row(r); }));
-    if (refs.length) ctx.wait(github(refs, ctx).then(function (res) {
-      var by = {};
-      res.repos.forEach(function (x) { by[String(x.full_name).toLowerCase()] = x; });
-      list.replaceChildren.apply(list, refs.map(function (r) { return row(r, by[r.full.toLowerCase()]); }));
-      ctx.extra = res.note;
-    }, function () { ctx.extra = (C.ui.github || {}).saved; }));
+    function row(r, x) {
+      x = x || {};
+      var meta = el('p', { class: 'meta' });
+      var desc = el('p', { class: 'desc' });
+      var name = el('a', { class: 'name', href: r.url, target: '_blank', rel: 'noopener' });
+      var img = el('img', { class: 'og', alt: '', width: 176, height: 88, loading: 'lazy', decoding: 'async', fetchpriority: 'low', referrerpolicy: 'no-referrer' });
+      img.setAttribute('data-src', C.mock ? 'snapshot/og/' + r.name + '.jpg' : OG + r.full);
+      img.addEventListener('error', function () { var li = this.parentNode; if (li) li.classList.add('no-og'); this.remove(); });
+      var li = el('li', null, [img, el('div', null, [name, meta, desc])]);
+      function update(y) {
+        y = y || {};
+        name.textContent = y.name || r.name;
+        var bits = [];
+        if (r.owner.toLowerCase() !== me) bits.push(C.fmt(g.by, { owner: r.owner }));
+        if (y.language) bits.push(y.language);
+        if (y.fork && y.parent) bits.push(C.fmt(g.fork, { parent: y.parent.full_name }));
+        if (y.stargazers_count) bits.push(y.stargazers_count === 1 ? g.star : C.fmt(g.stars, { n: y.stargazers_count }));
+        meta.textContent = bits.join(', ');
+        meta.hidden = !bits.length;
+        desc.textContent = y.description || '';
+        desc.hidden = !y.description;
+      }
+      update(x);
+      if (ogObserver) ogObserver.observe(li);
+      else { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
+      return { li: li, update: update };
+    }
+    var rows = refs.map(function (r) { return row(r, initial[r.full.toLowerCase()]); });
+    var list = el('ul', { class: 'repo-list' }, rows.map(function (x) { return x.li; }));
+    if (refs.length) {
+      var cacheFresh = hit && (Date.now() - hit.t < KEEP);
+      if (cacheFresh) {
+        ctx.extra = ui.cached;
+      } else {
+        if (hit) ctx.extra = ui.cached;
+        else if (snap) ctx.extra = C.fmt(ui.savedSnapshot || ui.snapshot, { date: g.snapshot.fetchedAt || '' });
+        ctx.wait(github(refs, ctx, key).then(function (res) {
+          var by = byFull(res.repos);
+          rows.forEach(function (rowObj, i) {
+            var real = by[refs[i].full.toLowerCase()];
+            if (real) rowObj.update(real);
+          });
+          ctx.extra = res.note;
+        }, function () {
+          if (!hit && !snap) ctx.extra = ui.saved;
+        }));
+      }
+    }
     return el('div', { class: 'page home' }, [
       el('div', { class: 'hero' }, [
         el('div', { class: 'hero-text' }, [
           el('h1', { html: h.name }), el('p', { class: 'title', html: h.title }), el('p', { class: 'desc', html: h.description }),
           el('p', { class: 'cta' }, [].concat(h.cta || []).map(function (c, i) { return C.link(c, i ? 'btn alt' : 'btn'); }))]),
         h.image ? el('figure', { class: 'photo' }, [
-          clip ? el('img', { class: 'clip', src: clip, alt: '' }) : null,
+          clip ? el('img', { class: 'clip', src: clip, alt: '', loading: 'lazy', decoding: 'async' }) : null,
           el('img', { class: 'pic', src: h.image, alt: h.imageAlt || '', width: 290, height: 290 }),
           h.imageCaption ? el('figcaption', { html: h.imageCaption }) : null]) : null]),
       refs.length ? el('section', { class: 'repos', id: 'repos', 'aria-labelledby': 'repos-h' }, [

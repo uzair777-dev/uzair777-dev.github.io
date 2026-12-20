@@ -17,7 +17,26 @@
 <meta name="twitter:description" id="twitter-description" content="devLOGS — Developer thoughts, builds, security research, and programming experiments.">
 <meta name="twitter:image" id="twitter-image" content="https://uzair777-dev.github.io/res/img/clippy.png">
 <link rel="preload" href="/data/global.json" as="fetch" crossorigin>
+<link rel="preload" href="/data/pages/devlogs.json" as="fetch" crossorigin>
 <link rel="preload" href="/devlogs/logs.xml" as="fetch" crossorigin>
+<script>
+(function () {
+  try {
+    var r = document.documentElement;
+    var saved = localStorage.getItem('clipped.theme');
+    var theme = (saved === 'light' || saved === 'dark') ? saved
+      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var m = /[?&]light=(morning|noon|afternoon|night)\b/.exec(location.search);
+    var h = new Date().getHours();
+    var light = m ? m[1] : (h >= 5 && h <= 10 ? 'morning' : h >= 11 && h <= 14 ? 'noon' : h >= 15 && h <= 18 ? 'afternoon' : 'night');
+    r.setAttribute('data-theme', theme);
+    r.setAttribute('data-light', light);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+  window.__coverStart = performance.now();
+})();
+</script>
 <link rel="icon" type="image/png" href="/res/img/clippy.png">
 <link rel="stylesheet" href="/clipped.css">
 <link rel="stylesheet" href="/turn.css">

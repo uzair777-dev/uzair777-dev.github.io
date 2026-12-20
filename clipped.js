@@ -19,6 +19,12 @@
   }
   C.store = box('localStorage'); // storage throws in a sandboxed page, so memory takes over
   C.session = box('sessionStorage');
+  C.ASSET_CACHE = 'clipped-media-v1';
+  function registerCache() {
+    if (MOCK || !('serviceWorker' in W.navigator) || !/^https?:$/.test(W.location.protocol)) return;
+    try { W.navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {}); } catch (e) {}
+  }
+  registerCache();
 
   var subs = {};
   C.on = function (name, fn) { (subs[name] = subs[name] || []).push(fn); };
@@ -99,7 +105,8 @@
     return MOCK && MOCK.slow ? new Promise(function (ok) { setTimeout(ok, 150 + Math.random() * 400); }) : Promise.resolve();
   }
   // Every data file comes through here, so the receipt and the sheet backs can say exactly what was used.
-  C.fetchLogged = function (path, as) {
+  C.fetchLogged = function (path, as, opts) {
+    var quiet = opts && opts.prefetch;
     if (memo[path]) return memo[path].then(function (r) { return Object.assign({}, r, { cached: true }); });
     var t0 = performance.now();
     var p = wait().then(function () { return fetch(C.url(path)); }).then(function (res) {
@@ -113,13 +120,88 @@
         var bad = r.data.querySelector('parsererror');
         if (bad) throw new Error(r.file + ': ' + bad.textContent);
       }
-      C.log.push(r);
-      C.emit('file', r);
+      if (!quiet) { C.log.push(r); C.emit('file', r); }
       return r;
     });
     memo[path] = p;
     p.catch(function () { delete memo[path]; });
     return p;
+  };
+  C.prefetch = function (path, as) {
+    if (MOCK) return Promise.resolve();
+    return C.fetchLogged(path, as, { prefetch: true }).catch(function () {});
+  };
+
+  // First cold load: wait for the page's own media/fonts, then make sure they are in the shared cache.
+  C.mediaReady = function (root) {
+    if (MOCK) return Promise.resolve();
+    var imgs = [].slice.call((root || document).querySelectorAll('img[src]')).filter(function (img) {
+      return img.getClientRects().length > 0;
+    });
+    var waits = imgs.map(function (img) {
+      if (img.loading === 'lazy') img.loading = 'eager';
+      return new Promise(function (resolve) {
+        if (img.complete) return resolve();
+        function done() { resolve(); }
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', done, { once: true });
+      });
+    });
+    var fonts = (W.document && document.fonts && document.fonts.ready) ? document.fonts.ready.catch(function () {}) : Promise.resolve();
+    return Promise.race([
+      Promise.all(waits.concat([fonts])),
+      new Promise(function (resolve) { setTimeout(resolve, 12000); })
+    ]);
+  };
+  C.mediaUrls = function (root) {
+    var out = [], seen = {};
+    function add(url) {
+      if (!url) return;
+      try {
+        var u = new URL(url, location.href);
+        if (u.origin !== location.origin) return;
+        if (!/^\/(?:res\/|data\/fonts\/)/.test(u.pathname)) return;
+        if (seen[u.pathname]) return;
+        seen[u.pathname] = 1;
+        out.push(u.pathname);
+      } catch (e) {}
+    }
+    [].forEach.call((root || document).querySelectorAll('img[src], img[data-src]'), function (img) {
+      if (img.getClientRects().length === 0) return;
+      add(img.getAttribute('src') || img.getAttribute('data-src'));
+    });
+    try { performance.getEntriesByType('resource').forEach(function (e) { add(e.name); }); } catch (e) {}
+    return out;
+  };
+  C.warmMedia = function (urls) {
+    if (MOCK || !urls || !urls.length || !('caches' in W)) return Promise.resolve();
+    return W.caches.open(C.ASSET_CACHE).then(function (cache) {
+      return Promise.all(urls.map(function (path) {
+        return cache.match(path).then(function (hit) {
+          if (hit) return;
+          return W.fetch(path, { credentials: 'same-origin' }).then(function (res) {
+            if (res && res.ok && res.type === 'basic') return cache.put(path, res.clone());
+          }).catch(function () {});
+        });
+      }));
+    }).catch(function () {});
+  };
+  C.preloadDataImages = function (data) {
+    if (MOCK || !data) return;
+    var seen = {};
+    (function walk(v) {
+      if (typeof v === 'string') {
+        var m = /^(?:\/)?(?:res\/[^\s"'<>]+\.(?:svg|png|jpe?g|webp|gif))$/i.exec(v);
+        if (m && !seen[m[0]]) {
+          seen[m[0]] = 1;
+          var l = document.createElement('link');
+          l.rel = 'preload'; l.as = 'image'; l.href = C.url(v);
+          document.head.appendChild(l);
+        }
+        return;
+      }
+      if (v && typeof v === 'object') Object.keys(v).forEach(function (k) { walk(v[k]); });
+    })(data);
   };
 
   // The room's light follows the visitor's clock: morning sun, bright noon, late afternoon, then the desk lamp.
@@ -146,23 +228,33 @@
     if (C.still() || typeof document.startViewTransition !== 'function') { apply(); return; }
     if (irisBusy) return;
     irisBusy = true;
-    var safety = setTimeout(function () { irisBusy = false; }, 3500);
+    var settled = false;
+    function done() {
+      if (settled) return;
+      settled = true;
+      root.removeAttribute('data-iris');
+      clearTimeout(safety);
+      irisBusy = false;
+    }
+    var safety = setTimeout(done, 3500);
     var r = from.getBoundingClientRect(), w = W.innerWidth, h = W.innerHeight;
     var x = r.width ? r.left + r.width / 2 : w / 2, y = r.height ? r.top + r.height / 2 : h / 2;
     var at = 'px at ' + x + 'px ' + y + 'px)';
     var shut = 'circle(0' + at, wide = 'circle(' + (Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) + 2) + at;
     root.setAttribute('data-iris', toDark ? 'to-dark' : 'to-light');
     var vt = document.startViewTransition(apply);
-    vt.ready.then(function () {
-      root.animate({ clipPath: toDark ? [shut, wide] : [wide, shut] }, { duration: 1700, easing: 'cubic-bezier(0.45, 0.05, 0.25, 1)',
-        fill: 'both', pseudoElement: toDark ? '::view-transition-new(root)' : '::view-transition-old(root)' });
+    var anim = null;
+    var ready = vt.ready.then(function () {
+      try {
+        anim = root.animate({ clipPath: toDark ? [shut, wide] : [wide, shut] }, { duration: 1700, easing: 'cubic-bezier(0.45, 0.05, 0.25, 1)',
+          fill: 'both', pseudoElement: toDark ? '::view-transition-new(root)' : '::view-transition-old(root)' });
+      } catch (e) { anim = null; }
     }, function () {});
-    function done() {
-      root.removeAttribute('data-iris');
-      clearTimeout(safety);
-      setTimeout(function () { irisBusy = false; }, 80);
-    }
-    vt.finished.then(done, done);
+    Promise.all([
+      ready,
+      vt.finished.catch(function () {}),
+      ready.then(function () { return anim ? anim.finished.catch(function () {}) : null; }, function () { return null; })
+    ]).then(done, done);
   };
 
   C.receipt = function (files, t0, extra) {
@@ -193,6 +285,13 @@
   };
 
   function dec(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
+  function guessRoute() {
+    var h = dec(location.hash.slice(1));
+    if (C.standalone) return { page: C.standalone, arg: C.standalone === '404' ? location.pathname : h };
+    var i = h.indexOf('/'), page = (i < 0 ? h : h.slice(0, i)) || 'home';
+    if (!/^[a-z0-9-]+$/i.test(page)) page = '404';
+    return { page: page, arg: i < 0 ? '' : h.slice(i + 1) };
+  }
   function route() {
     var h = dec(location.hash.slice(1));
     if (C.standalone) return { page: C.standalone, arg: C.standalone === '404' ? location.pathname : h };
@@ -223,10 +322,21 @@
     }
     C.on('look', darkText);
     darkText();
+    function warm(m) {
+      if (!m.page) return;
+      C.prefetch('/data/pages/' + m.page + '.json', 'json');
+      if (m.page === 'devlogs' && !C.standalone) C.prefetch('/devlogs/logs.xml', 'xml');
+    }
     parts.tabs = el('nav', { class: 'tabs', 'aria-label': ui.tabs }, menu.map(function (m) {
       var a = C.link(m, 'tab');
       a.setAttribute('data-page', m.page || '');
       if (m.note) a.appendChild(el('span', { class: 'note', text: m.note }));
+      if (m.page) {
+        var w = function () { warm(m); };
+        a.addEventListener('pointerenter', w, { once: true });
+        a.addEventListener('focus', w, { once: true });
+        a.addEventListener('touchstart', w, { once: true, passive: true });
+      }
       return a;
     }));
     parts.turn = el('button', { class: 'turn', type: 'button', text: ui.turn, onclick: function () { C.turn(); } });
@@ -237,10 +347,11 @@
     // The desk (light) and the wall (dark) are one layer behind the file that scrolls slower than it, so the things
     // on it drift past. Listed in global.json desk.props and wall.props; a prop with several src files is stacked (the clock).
     function gone() { var n = this.closest('.prop') || this; n.remove(); } // a missing drawing leaves no broken-image box
+    function imgAttrs() { return { decoding: 'async', alt: '', onerror: gone }; }
     function prop(p, room) {
       if (Array.isArray(p.src)) return el('div', { class: 'prop ' + p.name, 'data-room': room },
-        p.src.map(function (s, i) { return el('img', { class: 'part p' + i, src: s, alt: '', onerror: gone }); }));
-      return el('img', { class: 'prop ' + p.name, 'data-room': room, src: p.src, alt: '', decoding: 'async', onerror: gone });
+        p.src.map(function (s, i) { return el('img', Object.assign({ class: 'part p' + i, src: s }, imgAttrs())); }));
+      return el('img', Object.assign({ class: 'prop ' + p.name, 'data-room': room, src: p.src }, imgAttrs()));
     }
     var wall = g.wall || {};
     // A different handful of things lies about on every visit, so the desk never looks like a catalogue.
@@ -253,18 +364,65 @@
       while (out.length < n && rest.length) out.push(rest.splice(Math.floor(Math.random() * rest.length), 1)[0]);
       return list.filter(function (p) { return out.indexOf(p) >= 0; });
     }
-    var props = el('div', { class: 'props', 'aria-hidden': 'true' }, pick(desk0.props, desk0.show || 7, ['lamp']).map(function (p) { return prop(p, 'light'); })
-      .concat(pick(wall.props, wall.show || 3, []).map(function (p) { return prop(p, 'dark'); })));
-    parts.ledge = el('div', { class: 'ledge', 'aria-hidden': 'true' }, (wall.ledge || []).map(function (p) {
-      return el('img', { class: 'lp ' + p.name, src: p.src, alt: '' });
-    }));
+    var chosen = {
+      light: pick(desk0.props, desk0.show || 7, ['lamp']),
+      dark: pick(wall.props, wall.show || 3, [])
+    };
+    var props = el('div', { class: 'props', 'aria-hidden': 'true' });
+    parts.ledge = el('div', { class: 'ledge', 'aria-hidden': 'true' });
+    var narrow = W.matchMedia ? W.matchMedia('(max-width: 860px)') : null;
+    var HIDE_NARROW = ['sticky', 'eraser', 'sharpener', 'paperclips', 'magnets', 'dne'];
+    var mountedProps = { light: false, dark: false };
+    var handsTimer = 0;
+    function activeRoom() { return root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+    function clockHands() {
+      var clock = props.querySelector('.prop.clock');
+      if (!clock) return;
+      var d = new Date(), m = d.getMinutes() + d.getSeconds() / 60;
+      clock.style.setProperty('--hr', ((d.getHours() % 12) + m / 60) * 30 + 'deg');
+      clock.style.setProperty('--mn', m * 6 + 'deg');
+    }
+    function mountRoom(room, rebuild) {
+      if (activeRoom() !== room) return;
+      if (mountedProps[room] && !rebuild) return;
+      var narrowNow = !!(narrow && narrow.matches);
+      if (rebuild) {
+        [].slice.call(props.children).forEach(function (n) { if (n.getAttribute('data-room') === room) n.remove(); });
+        if (room === 'dark') parts.ledge.replaceChildren();
+      }
+      mountedProps[room] = true;
+      chosen[room].forEach(function (p) {
+        if (narrowNow && HIDE_NARROW.indexOf(p.name) >= 0) return;
+        props.appendChild(prop(p, room));
+      });
+      if (room === 'dark') {
+        (wall.ledge || []).forEach(function (p) {
+          parts.ledge.appendChild(el('img', Object.assign({ class: 'lp ' + p.name, src: p.src }, imgAttrs())));
+        });
+        if (!handsTimer && props.querySelector('.prop.clock')) handsTimer = setInterval(clockHands, 20000);
+        clockHands();
+      }
+    }
     // Phones: the flags fold into one bookmark that names the sheet you're on; it fans them out.
     parts.tabs.id = 'tabs-list';
     parts.index = el('button', { class: 'index', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'tabs-list' },
       [el('span', { class: 'ix-k', text: ui.index || 'Pages' }), el('span', { class: 'ix-v' })]);
     function fold(open) { parts.index.setAttribute('aria-expanded', String(open)); }
     parts.index.addEventListener('click', function () { fold(parts.index.getAttribute('aria-expanded') !== 'true'); });
-    parts.tabs.addEventListener('click', function (e) { if (e.target.closest('a')) fold(false); });
+    parts.tabs.addEventListener('click', function (e) {
+      var a = e.target.closest('a');
+      if (!a) return;
+      fold(false);
+      if (C.standalone && a.getAttribute('data-page') === C.standalone) {
+        e.preventDefault();
+        if (location.hash) {
+          try {
+            history.pushState(null, '', location.pathname + location.search);
+            C.shell.show(C.shell.route(), true);
+          } catch (_) { location.hash = ''; }
+        } else W.scrollTo(0, 0);
+      }
+    });
     document.addEventListener('click', function (e) { if (!e.target.closest('.index,.tabs')) fold(false); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && parts.index.getAttribute('aria-expanded') === 'true') { fold(false); parts.index.focus(); }
@@ -278,7 +436,7 @@
         el('a', { class: 'brand', href: C.target({ page: 'home' }), text: g.site.logo }),
         el('div', { class: 'tools' }, [dark])]),
       el('main', { class: 'file', id: 'main' }, [el('div', { class: 'board' }, [
-        clamp ? el('img', { class: 'clamp', src: clamp, alt: '' }) : null, stamp,
+        clamp ? el('img', { class: 'clamp', src: clamp, alt: '', loading: 'lazy', decoding: 'async', fetchpriority: 'low' }) : null, stamp,
         el('div', { class: 'stack' }, [parts.index, parts.tabs, parts.sheet]), parts.ledge])]),
       el('footer', { class: 'desk-foot' }, [
         el('ul', { class: 'links' }, (f.links || []).map(function (l) {
@@ -288,20 +446,24 @@
         el('p', { class: 'copy', text: C.fmt(f.copyright, { year: new Date().getFullYear() }) })])]);
     var skip = el('a', { class: 'skip', href: '#sheet', text: ui.skip, onclick: function (e) { e.preventDefault(); focusSheet(); } });
     document.body.prepend.apply(document.body, [skip, props, desk].concat(light));
+    mountRoom(activeRoom());
+    function idle(fn) { if (W.requestIdleCallback) W.requestIdleCallback(fn, { timeout: 700 }); else setTimeout(fn, 200); }
+    C.on('look', function () { mountRoom(activeRoom()); });
+    if (narrow && narrow.addEventListener) narrow.addEventListener('change', function () { mountRoom(activeRoom(), true); });
     // Where the desk sits for a scroll position p (0 top, 1 bottom): it moves with the file near both ends and lags in
     // the middle, so the file slides over it and both arrive together. Cubic: f(0)=0, f(1)=1, f'(0)=f'(1)=k.
-    var travel = 0, tick = 0, k = 1, kf = el('style'), timeline = !!(W.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'));
+    var travel = 0, maxScroll = 0, tick = 0, k = 1, kf = el('style'), timeline = !!(W.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()'));
     document.head.appendChild(kf);
     function lag(p) { var a = 2 * (k - 1), b = -3 * (k - 1); return ((a * p + b) * p + k) * p; }
     function room() { tick = 0;
       if (timeline || C.still()) return;
-      var max = root.scrollHeight - W.innerHeight, p = max > 0 ? Math.min(1, Math.max(0, W.scrollY / max)) : 0;
+      var p = maxScroll > 0 ? Math.min(1, Math.max(0, W.scrollY / maxScroll)) : 0;
       props.style.transform = 'translate3d(0,' + (-travel * lag(p)).toFixed(1) + 'px,0)';
     }
     function measure() {
-      var max = root.scrollHeight - W.innerHeight;
-      travel = Math.round(Math.max(0, Math.min(max * 0.45, 2600)));
-      k = travel > 0 ? Math.min(2.6, Math.max(1, max / travel)) : 1;
+      maxScroll = root.scrollHeight - W.innerHeight;
+      travel = Math.round(Math.max(0, Math.min(maxScroll * 0.45, 2600)));
+      k = travel > 0 ? Math.min(2.6, Math.max(1, maxScroll / travel)) : 1;
       root.style.setProperty('--travel', travel + 'px');
       if (timeline) {
         for (var i = 0, s = '@keyframes room-travel{'; i <= 20; i++) s += i * 5 + '%{transform:translate3d(0,' + (-travel * lag(i / 20)).toFixed(1) + 'px,0)}';
@@ -309,19 +471,10 @@
       }
       room();
     }
-    W.addEventListener('scroll', function () { if (!tick) tick = requestAnimationFrame(room); }, { passive: true });
+    if (!timeline) W.addEventListener('scroll', function () { if (!tick && !C.still()) tick = requestAnimationFrame(room); }, { passive: true });
     W.addEventListener('resize', measure);
     if (W.ResizeObserver) new ResizeObserver(function () { requestAnimationFrame(measure); }).observe(desk);
     measure();
-    var clock = props.querySelector('.prop.clock'); // the classroom clock keeps the visitor's time
-    function hands() {
-      if (!clock) return;
-      var d = new Date(), m = d.getMinutes() + d.getSeconds() / 60;
-      clock.style.setProperty('--hr', ((d.getHours() % 12) + m / 60) * 30 + 'deg');
-      clock.style.setProperty('--mn', m * 6 + 'deg');
-    }
-    hands();
-    setInterval(hands, 20000);
     // Easter egg: type c, i, a anywhere outside a text field and the clipboard becomes a classified file. Again to put it back.
     var typed = '';
     document.addEventListener('keydown', function (e) {
@@ -356,13 +509,13 @@
     else location.hash = page;
   };
 
-  function show(r, user) {
+  function show(r, user, pagePromise) {
     var my = ++seq, waits = [];
     var ctx = { route: r, t0: performance.now(), extra: null, open: 1, actions: {},
       files: [current ? Object.assign({}, C.files.global, { cached: true }) : C.files.global],
       wait: function (p) { waits.push(p); return p; } };
     parts.sheet.setAttribute('aria-busy', 'true');
-    return C.fetchLogged('/data/pages/' + r.page + '.json', 'json').then(function (res) {
+    return (pagePromise || C.fetchLogged('/data/pages/' + r.page + '.json', 'json')).then(function (res) {
       ctx.files.push(res);
       ctx.data = res.data;
       return (C.renderers[res.data.type] || C.renderers.generic)(res.data, ctx);
@@ -377,11 +530,28 @@
       put(el('p', { text: C.fmt(C.ui.broken, { error: e.message }) }), ctx, user);
     });
   }
-  var turning = false;
+  var turning = false, queued = null;
   function dark() { return document.documentElement.getAttribute('data-theme') === 'dark'; }
   function tidy() { [parts.front, parts.back].forEach(function (n) { if (n.getAttribute('style') === '') n.removeAttribute('style'); }); }
   function tabOrder() { return [].map.call(parts.tabs.children, function (a) { return a.getAttribute('data-page'); }); }
+  function cloneSheet(node) {
+    var c = node.cloneNode(true);
+    c.removeAttribute('id');
+    c.removeAttribute('hidden');
+    c.hidden = false;
+    c.setAttribute('aria-hidden', 'true');
+    c.inert = true;
+    [].forEach.call(c.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
+    return c;
+  }
+  function flushQueued() {
+    if (!queued) return;
+    var q = queued;
+    queued = null;
+    put(q.node, q.ctx, q.user);
+  }
   function put(node, ctx, user) {
+    if (turning) { queued = { node: node, ctx: ctx, user: user }; return; }
     var first = !current, hold = false;
     function fill() {
       if (!parts.back.hidden) flip(false, true);
@@ -403,31 +573,36 @@
       if (pending) reveal(); else if (user) focusSheet();
       C.emit('sheet', ctx);
     }
-    if (first || turning || !W.Turn || C.still()) { fill(); return; }
-    // the old sheet stays as a stand-in and turns away (or gets rubbed out) over the new one
+    if (first) {
+      hold = true;
+      fill();
+      var firstLand = function () { hold = false; land(); };
+      C.mediaReady().then(function () { return C.warmMedia(C.mediaUrls()); }).then(firstLand, firstLand);
+      return;
+    }
+    if (turning || !W.Turn || C.still()) { fill(); return; }
+    // Old sheet snapshot (1 clone). Turn adds at most one more copy for the lifted corner; new sheet stays visible under it.
     var from = parts.back.hidden ? parts.front : parts.back, order = tabOrder();
     var dir = order.indexOf(ctx.route.page) < order.indexOf(current.route.page) ? 'back' : 'forward';
-    var ghost = from.cloneNode(true);
-    ghost.removeAttribute('id');
-    ghost.setAttribute('aria-hidden', 'true');
-    ghost.inert = true;
-    [].forEach.call(ghost.querySelectorAll('[id]'), function (n) { n.removeAttribute('id'); });
-    parts.sheet.insertBefore(ghost, parts.front);
+    var oldBox = from.getBoundingClientRect();
+    var oldSnapshot = cloneSheet(from);
     hold = true;
     turning = true;
     fill();
-    parts.front.hidden = true;
-    var run = dark() ? W.Turn.board(ghost, parts.front, { home: parts.ledge.querySelector('.duster') })
-      : W.Turn.page(ghost, parts.front, { dir: dir });
-    run.then(function () {
-      ghost.remove();
+    parts.front.hidden = false;
+    var run;
+    try { run = dark() ? W.Turn.board(oldSnapshot, { rect: oldBox, home: parts.ledge.querySelector('.duster') })
+      : W.Turn.page(oldSnapshot, { rect: oldBox, dir: dir, newSource: dir === 'back' ? parts.front : null }); }
+    catch (e) { run = Promise.reject(e); }
+    function finish() {
       turning = false;
       tidy();
       parts.front.hidden = false;
       var top = parts.sheet.getBoundingClientRect().top;
       if (top < 0) W.scrollTo(0, W.scrollY + top - 12);
-      land();
-    });
+      if (queued) flushQueued(); else land();
+    }
+    run.then(finish, finish);
   }
   function stamp(ctx) { // late files (GitHub) arrived: the receipt and the back say so
     var old = parts.front.querySelector('.receipt');
@@ -439,14 +614,22 @@
     var want = toBack == null ? parts.back.hidden : !!toBack;
     if (!current || turning || want === !parts.back.hidden) return;
     if (!W.Turn || C.still()) { flip(want); return; }
-    if (want) back(current);
-    turning = true;
     var from = want ? parts.front : parts.back, to = want ? parts.back : parts.front;
-    (dark() ? W.Turn.board(from, to, { home: parts.ledge.querySelector('.duster') })
-      : W.Turn.page(from, to, { dir: want ? 'forward' : 'back' })).then(function () { turning = false; tidy(); flip(want); });
+    var oldBox = from.getBoundingClientRect();
+    var oldSnapshot = cloneSheet(from);
+    if (want) back(current);
+    parts.front.hidden = want;
+    parts.back.hidden = !want;
+    turning = true;
+    var run;
+    try { run = dark() ? W.Turn.board(oldSnapshot, { rect: oldBox, home: parts.ledge.querySelector('.duster') })
+      : W.Turn.page(oldSnapshot, { rect: oldBox, dir: want ? 'forward' : 'back', newSource: want ? null : parts.front }); }
+    catch (e) { run = Promise.reject(e); }
+    function finish() { turning = false; tidy(); flip(want, false, true); }
+    run.then(finish, finish);
   };
-  function flip(toBack, quiet) {
-    if (toBack) back(current);
+  function flip(toBack, quiet, noRebuild) {
+    if (toBack && !noRebuild) back(current);
     parts.front.hidden = toBack;
     parts.back.hidden = !toBack;
     parts.turn.textContent = toBack ? C.ui.turnBack : C.ui.turn;
@@ -475,7 +658,7 @@
     return out + esc(text.slice(last));
   }
 
-  C.shell = { chrome: chrome, show: show, route: route };
+  C.shell = { chrome: chrome, show: show, route: route, guessRoute: guessRoute };
 })(window);
 /* clipped.js part 3 of 4: Clippy. He holds the file shut. When a sheet's JSON has a clippy block he wakes up and says it,
    once per visit. His line also goes to a polite live region, so screen readers hear what sighted visitors read. */
@@ -577,11 +760,11 @@
   'use strict';
   var C = W.Clipped, el = C.el;
 
-  // Shown only if the first sheet takes longer than preloader.showAfter ms. It lists the files as they really
-  // arrive, then Clippy lets go and the file opens. No minimum display time.
+  // Cover is in the HTML, so it is visible from the first paint. It is a true minimum-delay loader:
+  // dismissal starts at max(sheetReadyAt, coverStart + minShow), so a slow load keeps the cover on until the sheet is ready.
   function cover(g, t0) {
-    var pre = g.preloader || {}, ui = C.ui, node = document.getElementById('cover'), log = null, done = false, timer = 0, ready;
-    var shown = 0; // the cover written into the HTML has been up since the first paint
+    var pre = g.preloader || {}, ui = C.ui, node = document.getElementById('cover'), log = null, done = false, ready;
+    var shown = (typeof W.__coverStart === 'number' && isFinite(W.__coverStart)) ? W.__coverStart : 0;
     C.opened = new Promise(function (ok) { ready = ok; });
     if (!pre.enabled) { if (node) node.remove(); ready(); return; }
     function row(f) {
@@ -602,38 +785,68 @@
       log = node.querySelector('.cover-log');
       if (log) { log.replaceChildren(); C.log.forEach(row); }
     }
-    if (node || !pre.showAfter) make();
-    else timer = setTimeout(make, Math.max(0, pre.showAfter - (performance.now() - t0)));
+    make();
     C.on('file', row);
     C.on('sheet', function () {
       if (done) return;
       done = true;
-      clearTimeout(timer);
       if (!node) { ready(); return; }
-      later(Math.max(0, (pre.minShow || 0) - (performance.now() - shown)), function () {
+      var sheetReadyAt = performance.now();
+      var dismissAt = Math.max(sheetReadyAt, shown + (pre.minShow || 0));
+      var wait = Math.max(0, dismissAt - sheetReadyAt);
+      function exitNow() {
         node.classList.add('unclip');
         later(900, function () {
           node.classList.add('open');
           later(1050, function () { node.remove(); log = null; ready(); });
         });
-      });
+      }
+      if (wait > 0) setTimeout(exitNow, wait); else exitNow();
     });
+  }
+
+  function schedulePrefetch() {
+    if (C.mock) return;
+    try {
+      var conn = W.navigator.connection;
+      if (conn && (conn.saveData || /^(2g|slow-2g)$/.test(conn.effectiveType || ''))) return;
+    } catch (e) {}
+    var pages = (C.pages || []).filter(function (p) { return p !== '404'; });
+    var run = function () {
+      pages.forEach(function (p) { C.prefetch('/data/pages/' + p + '.json', 'json'); });
+    };
+    if (W.requestIdleCallback) W.requestIdleCallback(run, { timeout: 2500 });
+    else setTimeout(run, 1200);
   }
 
   C.boot = function () {
     var t0 = performance.now(), S = C.shell, M = C.mock;
     if (M && M.theme) C.store.set('clipped.theme', M.theme);
-    return C.fetchLogged('/data/global.json', 'json').then(function (res) {
-      var g = C.global = res.data;
+    var guess = S.guessRoute();
+    var globalP = C.fetchLogged('/data/global.json', 'json');
+    var pageP = C.fetchLogged('/data/pages/' + guess.page + '.json', 'json');
+    var pageSettled = pageP.then(function (r) { return { ok: true, r: r }; }, function () { return { ok: false }; });
+    return Promise.all([globalP, pageSettled]).then(function (all) {
+      var res = all[0], ps = all[1], g = C.global = res.data;
       C.ui = g.ui || {};
       C.files = { global: res };
       W.Tags.configure({ fontBase: C.url('/data/fonts/'), heard: C.ui.heard });
       C.look();
+      if (ps.ok && ps.r && ps.r.data) C.preloadDataImages(ps.r.data);
       S.chrome(g);
       if (g.clippy) C.clippy.build(g);
       cover(g, t0);
       W.addEventListener('hashchange', function () { S.show(S.route(), true); });
-      return S.show(S.route(), false);
+      var r = S.route();
+      var pp = r.page === guess.page ? pageP : C.fetchLogged('/data/pages/' + r.page + '.json', 'json');
+      if (r.page !== guess.page) pp.then(function (x) { if (x && x.data) C.preloadDataImages(x.data); }, function () {});
+      var prefetched = false;
+      C.on('sheet', function () {
+        if (prefetched) return;
+        prefetched = true;
+        schedulePrefetch();
+      });
+      return S.show(r, false, pp);
     }).catch(function (e) {
       console.error(e);
       var fail = document.getElementById('boot-fail'); // plain words kept in the HTML for when global.json can't load

@@ -28,8 +28,7 @@
       },
       {
         "label": "devLOGS",
-        "page": "devlogs",
-        "href": "/devlogs/"
+        "page": "devlogs"
       },
       {
         "label": "CV",
@@ -66,7 +65,6 @@
   },
   "preloader": {
     "enabled": true,
-    "showAfter": 0,
     "minShow": 2200
   },
   "desk": {
@@ -180,8 +178,9 @@
     "receipt": "Drawn in your browser just now from {files} files, {size} in all, in {ms}.",
     "github": {
       "live": "GitHub: {calls} calls, fresh.",
-      "cached": "GitHub: reused from earlier in this visit.",
-      "saved": "GitHub: unreachable, so these are the saved names from home.json.",
+      "cached": "GitHub: reused from cache.",
+      "saved": "GitHub: unreachable, showing saved info.",
+      "savedSnapshot": "GitHub: unreachable, showing the snapshot from {date}.",
       "snapshot": "GitHub: a snapshot taken {date}. This preview never calls GitHub."
     },
     "cover": "Uzair Shaikh",

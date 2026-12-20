@@ -19,7 +19,37 @@
 <link rel="dns-prefetch" href="https://api.github.com">
 <link rel="dns-prefetch" href="https://opengraph.githubassets.com">
 <link rel="preload" href="/data/global.json" as="fetch" crossorigin fetchpriority="high">
-<link rel="preload" href="/data/pages/home.json" as="fetch" crossorigin fetchpriority="high">
+<script>
+(function () {
+  try {
+    var r = document.documentElement;
+    var saved = localStorage.getItem('clipped.theme');
+    var theme = (saved === 'light' || saved === 'dark') ? saved
+      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var m = /[?&]light=(morning|noon|afternoon|night)\b/.exec(location.search);
+    var h = new Date().getHours();
+    var light = m ? m[1] : (h >= 5 && h <= 10 ? 'morning' : h >= 11 && h <= 14 ? 'noon' : h >= 15 && h <= 18 ? 'afternoon' : 'night');
+    r.setAttribute('data-theme', theme);
+    r.setAttribute('data-light', light);
+  } catch (e) {
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+  window.__coverStart = performance.now();
+  try {
+    var hash = decodeURIComponent(location.hash.slice(1));
+    var page = (hash.split('/')[0] || 'home').toLowerCase();
+    if (!/^[a-z0-9-]+$/.test(page)) return;
+    if (['home', 'about', 'experience', 'contact', 'resources', 'devlogs', '404'].indexOf(page) < 0) return;
+    var pl = function (href) {
+      var l = document.createElement('link');
+      l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = href;
+      document.head.appendChild(l);
+    };
+    pl('/data/pages/' + page + '.json');
+    if (page === 'devlogs') pl('/devlogs/logs.xml');
+  } catch (e) {}
+})();
+</script>
 <link rel="icon" type="image/png" href="/res/img/clippy.png">
 <link rel="stylesheet" href="/clipped.css">
 <link rel="stylesheet" href="/turn.css">

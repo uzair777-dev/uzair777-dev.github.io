@@ -1,15 +1,19 @@
 /* devlogs.js: devLOGS as a sheet. logs.xml keeps its format; items are read with the same fields as
-   devlogs/parser.js parseItem. In the file an entry is #devlogs/<id>; on /devlogs/ it stays #<id>, so old links work. */
+   the old devlogs parser. In the file an entry is #devlogs/<id>; on /devlogs/ it stays #<id>, so old links work. */
 (function (W) {
   'use strict';
   var C = W.Clipped, el = C.el;
 
   function kid(it, sel) { var n = it.querySelector(':scope > ' + sel); return n ? n.textContent.trim() : ''; }
+  function plain(s) { return String(s || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim(); }
   function items(doc) {
     return [].map.call(doc.querySelectorAll('feed > channel > item'), function (it) {
       var c = it.querySelector(':scope > content');
-      return { id: kid(it, 'id'), title: kid(it, 'title'), type: kid(it, 'type'), heading: kid(it, 'heading'),
-        description: kid(it, 'description'), content: c ? c.innerHTML : '', date: +kid(it, 'pubDate > date') || 0 };
+      var content = c ? c.innerHTML : '';
+      var x = { id: kid(it, 'id'), title: kid(it, 'title'), type: kid(it, 'type'), heading: kid(it, 'heading'),
+        description: kid(it, 'description'), content: content, date: +kid(it, 'pubDate > date') || 0 };
+      x.search = plain([x.title, x.heading, x.description, content, x.type].join(' ')).toLowerCase();
+      return x;
     }).filter(function (x) { return x.id && x.title; }).sort(function (a, b) { return b.date - a.date; });
   }
   function indent(l) { return /^[ \t]*/.exec(l)[0].length; }
@@ -18,7 +22,7 @@
     var pad = Math.min.apply(Math, lines.filter(function (l) { return l.trim(); }).map(indent));
     return lines.map(function (l) { return l.slice(Math.min(pad, indent(l))); }).join('\n');
   }
-  // One <item> exactly as it is in the downloaded file, for the back of an entry and the tag box.
+  // One <item> exactly as it is in the downloaded file, for the back of an entry.
   function cut(raw, id) {
     return dedent((raw.match(/(^[ \t]*)?<item\b[\s\S]*?<\/item>/gm) || []).filter(function (s) {
       var m = /<id>([\s\S]*?)<\/id>/.exec(s);
@@ -48,20 +52,77 @@
   });
 
   function index(d, res, list, href) {
-    var t = d.try || {}, m = /<content>([\s\S]*?)<\/content>/.exec(cut(res.text, t.from)), sample = m ? dedent(m[1]) : '';
-    var box = el('textarea', { id: 'try-box', spellcheck: 'false' }), out = el('div', { class: 'try-out' }), queued = 0;
-    function draw() { queued = 0; out.innerHTML = W.Tags.render(box.value, { rewriteSrc: C.url }); }
-    box.value = sample;
-    box.addEventListener('input', function () { if (!queued) queued = requestAnimationFrame(draw); });
-    draw();
-    return el('div', { class: 'page devlogs' }, [
-      el('h1', { html: d.title }), el('p', { class: 'tagline', html: d.tagline }),
-      el('ol', { class: 'logs' }, list.map(function (x) {
+    var cfg = d.controls || {};
+    var state = { q: '', type: 'all', order: 'desc' };
+    var rows = el('ol', { class: 'logs' });
+    var empty = el('p', { class: 'log-empty', hidden: true, text: cfg.empty || '' });
+    var filterBtns = [];
+    var filterGroup = null;
+    var sortBtn = el('button', { class: 'log-sort', type: 'button', text: cfg.sortNewest || '' });
+
+    var searchId = 'devlog-search';
+    var search = el('input', { id: searchId, type: 'search', placeholder: cfg.searchPlaceholder || '' });
+    search.value = '';
+
+    function renderList() {
+      var q = state.q.trim().toLowerCase();
+      var filtered = list.filter(function (x) {
+        return (state.type === 'all' || x.type === state.type) && (!q || x.search.indexOf(q) >= 0);
+      }).sort(function (a, b) {
+        return state.order === 'desc' ? b.date - a.date : a.date - b.date;
+      });
+      rows.replaceChildren.apply(rows, filtered.map(function (x) {
         return el('li', null, [stamp(x), el('div', null, [el('a', { class: 'title', href: href(x.id), html: x.title }),
           x.description ? el('p', { html: x.description }) : null])]);
-      })),
-      sample ? el('section', { class: 'try', 'aria-labelledby': 'try-h' }, [
-        el('h2', { id: 'try-h', html: t.title }), el('label', { for: 'try-box', html: t.label }), box, out]) : null]);
+      }));
+      empty.hidden = filtered.length > 0;
+    }
+
+    var queuedDraw = 0;
+    search.addEventListener('input', function () {
+      state.q = search.value;
+      if (!queuedDraw) queuedDraw = requestAnimationFrame(function () { queuedDraw = 0; renderList(); });
+    });
+
+    var types = [];
+    list.forEach(function (x) { if (x.type && types.indexOf(x.type) < 0) types.push(x.type); });
+    if (types.length > 1) {
+      var addFilter = function (label, value) {
+        var b = el('button', { class: 'log-filter', type: 'button', text: label, 'aria-pressed': String(value === state.type) });
+        b.addEventListener('click', function () {
+          state.type = value;
+          filterBtns.forEach(function (x) { x.b.setAttribute('aria-pressed', String(x.value === value)); });
+          renderList();
+        });
+        filterBtns.push({ b: b, value: value });
+        return b;
+      };
+      var filterChildren = [addFilter(cfg.all || '', 'all')];
+      types.forEach(function (t) { filterChildren.push(addFilter(t, t)); });
+      filterGroup = el('div', { class: 'log-filters', role: 'group', 'aria-label': cfg.filterLabel || '' }, filterChildren);
+    }
+
+    function sortText() { sortBtn.textContent = state.order === 'desc' ? (cfg.sortNewest || '') : (cfg.sortOldest || ''); }
+    sortText();
+    sortBtn.addEventListener('click', function () {
+      state.order = state.order === 'desc' ? 'asc' : 'desc';
+      sortText();
+      renderList();
+    });
+
+    var controls = el('div', { class: 'log-controls' }, [
+      el('div', { class: 'log-search-wrap' }, [el('label', { class: 'log-label', for: searchId, text: cfg.searchLabel || '' }), search]),
+      filterGroup,
+      sortBtn
+    ]);
+    var editor = d.editor ? el('p', { class: 'composer-link-wrap' }, [C.link(d.editor, 'composer-link')]) : null;
+    renderList();
+    return el('div', { class: 'page devlogs' }, [
+      el('h1', { html: d.title }), el('p', { class: 'tagline', html: d.tagline }),
+      editor,
+      controls,
+      rows,
+      empty]);
   }
 
   function entry(d, ctx, res, list, i, href) {

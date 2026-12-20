@@ -13,10 +13,18 @@
   "newer": "Newer: {title}",
   "older": "Older: {title}",
   "pager": "Other entries",
-  "try": {
-    "title": "Try the tags",
-    "label": "Same tags as the devlogs. Edit it and watch it redraw.",
-    "from": "1"
+  "editor": {
+    "label": "Custom XML Composer",
+    "href": "/devlogs/editor.html"
+  },
+  "controls": {
+    "searchLabel": "Search devLOGS",
+    "searchPlaceholder": "Search titles, notes or keywords",
+    "filterLabel": "Filter by type",
+    "all": "All",
+    "sortNewest": "Newest first",
+    "sortOldest": "Oldest first",
+    "empty": "Nothing in the log matches that."
   },
   "clippy": {
     "say": "It looks like you're reading a blog. He swears a <PCensor>freaking</PCensor> lot in these. Open one and I'll offer you the short version. <span aria-hidden=\"true\">👉👈</span>",
