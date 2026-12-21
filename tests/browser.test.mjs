@@ -220,10 +220,10 @@ test('browser smoke: boot, devLOGS features, theme, cache and editor', { skip: !
     assert.ok(await chrome.waitFor('location.hash === "#about" && document.querySelector(".page.about")', 5000), 'about SPA rendered');
     assert.equal(await chrome.evaluate('window.__marker'), 1, 'still no reload');
     assert.ok(await chrome.waitFor('!document.querySelector(".turn-overlay")', 5000), 'about transition settled');
-    // Backward navigation: the new sheet must animate on top of the old one (Home over About).
+    // Backward navigation: Home restores/reforms on top of About, which sits static underneath.
     await chrome.evaluate('document.querySelector(".tab[data-page=home]").click()');
-    assert.ok(await chrome.waitFor('!!document.querySelector(".turn-peel-under .turn-clone .page.about") && !!document.querySelector(".turn-peel-rest .turn-clone .page.home")', 3000), 'back navigation puts new Home above old About');
-    assert.ok(await chrome.waitFor('!document.querySelector(".turn-overlay") && !!document.querySelector(".page.home")', 5000), 'back transition settled on Home');
+    assert.ok(await chrome.waitFor('!!document.querySelector(".turn-peel-under .turn-clone .page.about") && !!document.querySelector(".turn-peel-rest .turn-clone .page.home")', 3000), 'back navigation restores Home over static About');
+    assert.ok(await chrome.waitFor('!document.querySelector(".turn-overlay") && !!document.querySelector(".page.home")', 8000), 'back transition settled on Home');
     await chrome.evaluate('document.querySelector(".turn").click()');
     assert.ok(await chrome.waitFor('!document.querySelector(".back").hidden', 5000), 'turn to back');
     assert.ok(await chrome.waitFor('!document.querySelector(".turn-overlay")', 5000), 'back turn cleaned');

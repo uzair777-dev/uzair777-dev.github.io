@@ -13,9 +13,9 @@
 .turn-peel-flap{transform-origin:0 0;background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 45%,rgba(80,56,30,.12)),url(/res/svg/paper/paper-fibre.svg) 0 0/509px,#ebe4d6;will-change:transform,clip-path}
 .turn-peel-flap .turn-clone{opacity:.08;filter:grayscale(1)}
 :root[data-board=cia] .turn-peel-flap{background-color:#dccb9e}
-/* Backward nav: the flap carries the NEW page, not the old page's blank back - it must look like the
-   live sheet (full opacity, its own paper background), not the faint ghost used when peeling old paper. */
-.turn-peel-flap.turn-peel-flap-fresh{background:url(/res/svg/paper/paper-fibre.svg) 0 0/509px,var(--sheet,#fdfcf8)}
-.turn-peel-flap.turn-peel-flap-fresh .turn-clone{opacity:1;filter:none}
+/* turn-peel-fresh: carries the page being restored (its live front, not a removed page's blank back),
+   so it must stay full opacity with its own paper background, not the faint peeled-paper ghost. */
+.turn-peel-rest.turn-peel-fresh,.turn-peel-flap.turn-peel-fresh{background:url(/res/svg/paper/paper-fibre.svg) 0 0/509px,var(--sheet,#fdfcf8)}
+.turn-peel-flap.turn-peel-fresh .turn-clone{opacity:1;filter:none}
 @media (prefers-reduced-motion:reduce){.turn-overlay{display:none!important}}
 @media print{.turn-overlay{display:none!important}}

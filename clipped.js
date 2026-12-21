@@ -435,9 +435,9 @@
       el('header', { class: 'desk-top' }, [
         el('a', { class: 'brand', href: C.target({ page: 'home' }), text: g.site.logo }),
         el('div', { class: 'tools' }, [dark])]),
-      el('main', { class: 'file', id: 'main' }, [el('div', { class: 'board' }, [
+      el('main', { class: 'file', id: 'main' }, [(parts.board = el('div', { class: 'board' }, [
         clamp ? el('img', { class: 'clamp', src: clamp, alt: '', loading: 'lazy', decoding: 'async', fetchpriority: 'low' }) : null, stamp,
-        el('div', { class: 'stack' }, [parts.index, parts.tabs, parts.sheet]), parts.ledge])]),
+        el('div', { class: 'stack' }, [parts.index, parts.tabs, parts.sheet]), parts.ledge]))]),
       el('footer', { class: 'desk-foot' }, [
         el('ul', { class: 'links' }, (f.links || []).map(function (l) {
           return el('li', null, el('a', { href: l.url, target: away(l.url), rel: away(l.url) && 'noopener' }, [C.icon(l.icon), l.name]));
@@ -448,6 +448,23 @@
     document.body.prepend.apply(document.body, [skip, props, desk].concat(light));
     mountRoom(activeRoom());
     function idle(fn) { if (W.requestIdleCallback) W.requestIdleCallback(fn, { timeout: 700 }); else setTimeout(fn, 200); }
+    // Only the active room's props ever get mounted, and a few board textures (chalk grain/smudge/swirl,
+    // frame, ledge, the chalk cursor, the turn's duster + chalk) are CSS/JS that only loads once dark is
+    // actually on - so whichever theme didn't load first has never fetched any of this. Warm the whole
+    // set - both rooms' props and every dark-only texture - into the shared cache on idle: lazy (runs
+    // after the active room's own first paint, not before) but aggressive (one batch, not trickled).
+    idle(function () {
+      var urls = [];
+      function addSrc(s) { if (Array.isArray(s)) urls.push.apply(urls, s); else if (s) urls.push(s); }
+      (desk0.props || []).forEach(function (p) { addSrc(p.src); });
+      (wall.props || []).forEach(function (p) { addSrc(p.src); });
+      (wall.ledge || []).forEach(function (p) { addSrc(p.src); });
+      ['res/svg/paper/chalk-grain.svg', 'res/svg/paper/chalk-smudge.svg', 'res/svg/paper/chalk-swirl.svg',
+        'res/svg/board/frame.svg', 'res/svg/board/ledge.svg', 'res/svg/board/chalk-cursor.svg',
+        'res/svg/board/duster.svg', 'res/svg/board/chalk-white.svg', 'res/svg/desk/pencil-cursor.svg'
+      ].forEach(function (p) { urls.push(p); });
+      C.warmMedia(urls.map(C.url));
+    });
     C.on('look', function () { mountRoom(activeRoom()); });
     if (narrow && narrow.addEventListener) narrow.addEventListener('change', function () { mountRoom(activeRoom(), true); });
     // Where the desk sits for a scroll position p (0 top, 1 bottom): it moves with the file near both ends and lags in
@@ -598,7 +615,7 @@
     fill();
     parts.front.hidden = false;
     var run;
-    try { run = dark() ? W.Turn.board(oldSnapshot, { rect: oldBox, home: parts.ledge.querySelector('.duster') })
+    try { run = dark() ? W.Turn.board(oldSnapshot, { rect: oldBox, boardRect: parts.board.getBoundingClientRect(), home: parts.ledge.querySelector('.duster') })
       : W.Turn.page(oldSnapshot, { rect: oldBox, dir: dir, newSource: dir === 'back' ? parts.front : null }); }
     catch (e) { run = Promise.reject(e); }
     function finish() {
@@ -631,7 +648,7 @@
     parts.back.hidden = !want;
     turning = true;
     var run;
-    try { run = dark() ? W.Turn.board(oldSnapshot, { rect: oldBox, home: parts.ledge.querySelector('.duster') })
+    try { run = dark() ? W.Turn.board(oldSnapshot, { rect: oldBox, boardRect: parts.board.getBoundingClientRect(), home: parts.ledge.querySelector('.duster') })
       : W.Turn.page(oldSnapshot, { rect: oldBox, dir: want ? 'forward' : 'back', newSource: want ? null : parts.front }); }
     catch (e) { run = Promise.reject(e); }
     function finish() { turning = false; tidy(); flip(want, false, true); }
