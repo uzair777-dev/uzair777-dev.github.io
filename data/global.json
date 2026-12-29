@@ -1,8 +1,8 @@
 {
   "site": {
-    "name": "portfolio",
-    "logo": "Portfolio",
-    "description": "My Portfolio Website"
+    "name": "Uzair Shaikh",
+    "logo": "Uzair Shaikh",
+    "description": "Uzair Shaikh's file: Linux tools, security notes and devLOGS. Clippy holds it shut."
   },
   "navigation": {
     "menu": [
@@ -25,11 +25,20 @@
       {
         "label": "Resources",
         "page": "resources"
+      },
+      {
+        "label": "devLOGS",
+        "page": "devlogs"
+      },
+      {
+        "label": "CV",
+        "href": "/res/resume/resume.pdf",
+        "note": "PDF"
       }
     ]
   },
-    "footer": {
-    "copyright": "© 2027 Uzair's Portfolio. All rights reserved by the developer.",
+  "footer": {
+    "copyright": "© {year} Uzair's Portfolio. All rights reserved by the developer.",
     "links": [
       {
         "name": "GitHub",
@@ -53,15 +62,220 @@
       }
     ],
     "footerNote": "<br>PS: This whole website is generated on the spot using various clever techniques. 😜 <br>  PS2: This whole website is accessibility friendly, for all my specially abled visitors <br> Visit the <a href='https://github.com/uzair777-dev/uzair777-dev.github.io'>GitHub repo</a>  for more info. This is still under heavy development, it might not be the best experience, but expect it to improve."
-
-  },
-  "theme": {
-    "primaryColor": "#6366f1",
-    "secondaryColor": "#8b5cf6"
   },
   "preloader": {
     "enabled": true,
-    "duration": 2000,
-    "customAnimation": "spin"
+    "minShow": 2200
+  },
+  "desk": {
+    "clamp": "res/svg/desk/clamp.svg",
+    "props": [
+      {
+        "name": "ring",
+        "src": "res/svg/desk/coffee-ring.svg"
+      },
+      {
+        "name": "paperclips",
+        "src": "res/svg/desk/paperclips.svg"
+      },
+      {
+        "name": "sticky",
+        "src": "res/svg/desk/sticky-notes.svg"
+      },
+      {
+        "name": "calculator",
+        "src": "res/svg/desk/calculator.svg"
+      },
+      {
+        "name": "pencils",
+        "src": "res/svg/desk/pencils.svg"
+      },
+      {
+        "name": "pen",
+        "src": "res/svg/desk/pen.svg"
+      },
+      {
+        "name": "duck",
+        "src": "res/svg/desk/rubber-duck.svg"
+      },
+      {
+        "name": "eraser",
+        "src": "res/svg/desk/eraser.svg"
+      },
+      {
+        "name": "pi",
+        "src": "res/svg/desk/raspberry-pi.svg"
+      },
+      {
+        "name": "glasses",
+        "src": "res/svg/desk/glasses.svg"
+      },
+      {
+        "name": "sharpener",
+        "src": "res/svg/desk/sharpener.svg"
+      },
+      {
+        "name": "phone",
+        "src": "res/svg/desk/phone.svg"
+      },
+      {
+        "name": "headphones",
+        "src": "res/svg/desk/headphones.svg"
+      },
+      {
+        "name": "crumpled",
+        "src": "res/svg/desk/crumpled.svg"
+      },
+      {
+        "name": "plant",
+        "src": "res/svg/desk/plant.svg"
+      },
+      {
+        "name": "mug",
+        "src": "res/svg/desk/mug.svg"
+      },
+      {
+        "name": "laptop",
+        "src": "res/svg/desk/laptop.svg"
+      },
+      {
+        "name": "lamp",
+        "src": "res/svg/desk/lamp.svg"
+      }
+    ]
+  },
+  "clippy": {
+    "image": "res/img/clippy.png",
+    "clip": "res/svg/clip.svg",
+    "back": {
+      "say": "It looks like you're reading {kind}. Would you like help? Every word on the front came out of these files, mine included. <span aria-hidden=\"true\">👉👈</span>",
+      "options": [
+        {
+          "label": "Turn it back over",
+          "action": "turn"
+        },
+        {
+          "label": "I can read {kind}, Clippy"
+        }
+      ]
+    }
+  },
+  "ui": {
+    "skip": "Skip to the sheet",
+    "tabs": "Sheets in this file",
+    "docTitle": "{page} – {site}",
+    "dark": "Help, my eyes hurt",
+    "darkName": "Help, my eyes hurt (switches to dark mode)",
+    "light": "Help, I am a psycho, my eyes don't hurt enough",
+    "lightName": "Help, I am a psycho, my eyes don't hurt enough (switches to light mode)",
+    "turn": "See the guts",
+    "turnBack": "Put the guts back",
+    "backTitle": "How this sheet was built",
+    "backIntro": "Nothing on the front is typed into the code. Your browser fetched these files a moment ago and drew the sheet from them.",
+    "backFile": "{file}, {size}, {ms}",
+    "srcLabel": "{file}, raw source",
+    "reused": "already loaded",
+    "receipt": "Drawn in your browser just now from {files} files, {size} in all, in {ms}.",
+    "github": {
+      "live": "GitHub: {calls} calls, fresh.",
+      "cached": "GitHub: reused from cache.",
+      "saved": "GitHub: unreachable, showing saved info.",
+      "savedSnapshot": "GitHub: unreachable, showing the snapshot from {date}.",
+      "snapshot": "GitHub: a snapshot taken {date}. This preview never calls GitHub."
+    },
+    "cover": "Uzair Shaikh",
+    "coverNote": "Clipping the sheets together. Hold your horses.",
+    "assistant": "Clippy",
+    "kinds": {
+      "json": "JSON",
+      "xml": "JSON and XML"
+    },
+    "broken": "This sheet fell off the desk ({error}). Reload and it'll probably come back.",
+    "close": "Close the tip",
+    "nomore": "Don't show me this tip again",
+    "awake": "Clippy, my mascot. Click to send him back to sleep.",
+    "asleep": "Clippy is asleep. Click to wake him up.",
+    "heard": {
+      "censor": "redacted",
+      "pcensor": "bleep"
+    },
+    "units": [
+      "B",
+      "KB",
+      "MB",
+      "ms",
+      "s"
+    ],
+    "cia": {
+      "stamp": "TOP SECRET",
+      "on": {
+        "say": "It looks like you found my CIA file. Would you like help forgetting you saw it? <span aria-hidden=\"true\">🕶️</span>",
+        "options": [
+          {
+            "label": "I saw nothing"
+          }
+        ]
+      },
+      "off": {
+        "say": "File's back to normal. We never speak of this.",
+        "options": [
+          {
+            "label": "Speak of what?"
+          }
+        ]
+      },
+      "label": "CASE 0x7734. SUBJECT: SHAIKH, UZAIR A. STATUS: STILL WATCHING"
+    },
+    "index": "Lost?"
+  },
+  "wall": {
+    "props": [
+      {
+        "name": "clock",
+        "src": [
+          "res/svg/board/clock-face.svg",
+          "res/svg/board/clock-hour.svg",
+          "res/svg/board/clock-minute.svg"
+        ]
+      },
+      {
+        "name": "magnets",
+        "src": "res/svg/board/magnets.svg"
+      },
+      {
+        "name": "setsquare",
+        "src": "res/svg/board/set-square.svg"
+      },
+      {
+        "name": "protractor",
+        "src": "res/svg/board/protractor.svg"
+      },
+      {
+        "name": "compass",
+        "src": "res/svg/board/compass.svg"
+      },
+      {
+        "name": "dne",
+        "src": "res/svg/board/sticky-dne.svg"
+      }
+    ],
+    "ledge": [
+      {
+        "name": "duster",
+        "src": "res/svg/board/duster.svg"
+      },
+      {
+        "name": "chalk",
+        "src": "res/svg/board/chalk-white.svg"
+      },
+      {
+        "name": "pieces",
+        "src": "res/svg/board/chalk-pieces.svg"
+      },
+      {
+        "name": "box",
+        "src": "res/svg/board/chalk-box.svg"
+      }
+    ]
   }
 }

@@ -53,20 +53,6 @@
       </pubDate>
     </item>
     <item>
-      <title>Ummm, an AI Agent cant read this</title>
-      <id>2</id>
-      <type></type>
-      <heading>AI agent cant read this blog</heading>
-      <description><![CDATA[Lemme shorten the read for ya if you dont have time, AI agent cant render javascript.]]></description>
-      <content>
-        
-      </content>
-      <pubDate>
-        <date>1771125349</date>
-        <timezone>IST</timezone>
-      </pubDate>
-    </item>
-    <item>
       <title>List of Linux kernels code names</title>
       <id>3</id>
       <type></type>
@@ -251,9 +237,9 @@
         
         Here is an Before and after image of this overhaul:<br/><br/>
         <b>Before:</b>
-        <img src="/public/res/img/website-before.png" alt=""/><br/><br/>
+        <img src="/res/img/website-before.png" alt=""/><br/><br/>
         <b>After:</b>
-        <img src="/public/res/img/website-after.png" alt=""/>
+        <img src="/res/img/website-after.png" alt=""/>
         <br/><br/>
         Now, with this over, I can truly focus on the real project, Wrench. The one I am banging head with. TLDR; It has been a pain in the <PCensor>ass</PCensor>. I am very well thiking, I bit more than i could chew.......<br/><br/>
         

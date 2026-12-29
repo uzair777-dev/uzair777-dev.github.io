@@ -1,0 +1,23 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='210' height='210' viewBox='0 0 210 210'>
+<defs>
+<linearGradient id='clock-hour-metal' x1='0' y1='0' x2='1' y2='.25'>
+<stop offset='0' stop-color='#0b100f'/><stop offset='.22' stop-color='#303a35'/><stop offset='.42' stop-color='#697069'/><stop offset='.52' stop-color='#3d4640'/><stop offset='.75' stop-color='#181f1b'/><stop offset='1' stop-color='#070b09'/>
+</linearGradient>
+<linearGradient id='clock-hour-inset' x1='0' y1='0' x2='1' y2='1'>
+<stop offset='0' stop-color='#d9d5b9'/><stop offset='.45' stop-color='#a8aa96'/><stop offset='1' stop-color='#545f54'/>
+</linearGradient>
+<radialGradient id='clock-hour-hub' cx='.32' cy='.25' r='.8'>
+<stop offset='0' stop-color='#e2d4a7'/><stop offset='.25' stop-color='#a99a70'/><stop offset='.6' stop-color='#6b644c'/><stop offset='.84' stop-color='#373d32'/><stop offset='1' stop-color='#171e18'/>
+</radialGradient>
+</defs>
+<path d='M105 43 L109 51 L109 61 L116 67 Q119 70 116 74 L110 82 L110 99 L113 105 L110 112 L108 120 L105 124 L102 120 L100 112 L97 105 L100 99 L100 82 L94 74 Q91 70 94 67 L101 61 L101 51 Z' fill='#080d0a' stroke='#080d0a' stroke-width='1.8' stroke-linejoin='round'/>
+<path d='M105 43 L109 51 L109 61 L116 67 Q119 70 116 74 L110 82 L110 99 L113 105 L110 112 L108 120 L105 124 L102 120 L100 112 L97 105 L100 99 L100 82 L94 74 Q91 70 94 67 L101 61 L101 51 Z' fill='url(#clock-hour-metal)' stroke='#242c26' stroke-width='.7' stroke-linejoin='round'/>
+<path d='M105 49 L106 64 L112 70 L107 79 L107 99 L109 105 L106 113 L105 116 L104 113 L101 105 L103 99 L103 79 L98 70 L104 64 Z' fill='url(#clock-hour-inset)' opacity='.7'/>
+<path d='M103 53 L103 63 L97 69 Q96 70 97 72 L102 79 L102 99' fill='none' stroke='#adb5a6' stroke-width='.65' opacity='.62' stroke-linecap='round'/>
+<path d='M109 83 L109 99 L111 105 L108 112' fill='none' stroke='#020604' stroke-width='.8' opacity='.7'/>
+<path d='M99 72 l5 -5 M105 90v7 M104 118l1 2' fill='none' stroke='#d4d4bd' stroke-width='.45' opacity='.36' stroke-linecap='round'/>
+<circle cx='105' cy='105' r='8' fill='#111812' stroke='#060a07' stroke-width='1'/>
+<circle cx='105' cy='105' r='6.9' fill='url(#clock-hour-hub)' stroke='#9a906e' stroke-width='.55'/>
+<circle cx='105' cy='105' r='4.3' fill='none' stroke='#2c352b' stroke-width='.8' opacity='.8'/>
+<path d='M100.7 102.5 A4.8 4.8 0 0 1 105 100.2' fill='none' stroke='#eee1b8' stroke-width='.7' opacity='.58' stroke-linecap='round'/>
+</svg>

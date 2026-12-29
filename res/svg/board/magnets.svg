@@ -1,0 +1,73 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='132' height='40' viewBox='0 0 132 40'>
+<defs>
+<radialGradient id='magnets-red' cx='.36' cy='.3' r='.78'>
+<stop offset='0' stop-color='#e26350'/><stop offset='.42' stop-color='#c24533'/><stop offset='.78' stop-color='#99291c'/><stop offset='1' stop-color='#6d180f'/>
+</radialGradient>
+<radialGradient id='magnets-yellow' cx='.36' cy='.3' r='.78'>
+<stop offset='0' stop-color='#f4cf72'/><stop offset='.42' stop-color='#dfab3f'/><stop offset='.78' stop-color='#b98025'/><stop offset='1' stop-color='#8a5a14'/>
+</radialGradient>
+<radialGradient id='magnets-teal' cx='.36' cy='.3' r='.78'>
+<stop offset='0' stop-color='#5da49b'/><stop offset='.42' stop-color='#357c74'/><stop offset='.78' stop-color='#1f5b56'/><stop offset='1' stop-color='#123f3b'/>
+</radialGradient>
+<radialGradient id='magnets-bone' cx='.36' cy='.3' r='.78'>
+<stop offset='0' stop-color='#fbf7ea'/><stop offset='.45' stop-color='#e7e0cd'/><stop offset='.8' stop-color='#c3baa4'/><stop offset='1' stop-color='#948b76'/>
+</radialGradient>
+<linearGradient id='magnets-rim' x1='0' y1='0' x2='.3' y2='1'>
+<stop offset='0' stop-color='#ffffff' stop-opacity='.5'/><stop offset='.4' stop-color='#ffffff' stop-opacity='0'/><stop offset='1' stop-color='#000000' stop-opacity='.42'/>
+</linearGradient>
+<filter id='magnets-blur' x='-50%' y='-50%' width='200%' height='200%'><feGaussianBlur stdDeviation='.7'/></filter>
+<filter id='magnets-dust' x='-30%' y='-30%' width='160%' height='160%'>
+<feTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' seed='4'/>
+<feColorMatrix values='0 0 0 0 .95 0 0 0 0 .94 0 0 0 0 .9 0 0 0 2.4 -.95'/>
+<feComposite in2='SourceGraphic' operator='in'/>
+</filter>
+</defs>
+
+<g>
+<circle cx='16' cy='20' r='11.2' fill='#5c130b'/>
+<circle cx='16' cy='20' r='11.2' fill='url(#magnets-red)'/>
+<circle cx='16' cy='20' r='10' fill='none' stroke='url(#magnets-rim)' stroke-width='1.3'/>
+<ellipse cx='12.4' cy='15.4' rx='4.6' ry='3.1' fill='#ffffff' opacity='.5' filter='url(#magnets-blur)' transform='rotate(-38 12.4 15.4)'/>
+<ellipse cx='11.8' cy='14.8' rx='2.2' ry='1.2' fill='#ffffff' opacity='.85' transform='rotate(-38 11.8 14.8)'/>
+<path d='M8.4,27.4 A8.4,8.4 0 0 0 24,26.4' stroke='#ff9f83' stroke-width='.8' fill='none' opacity='.4'/>
+<circle cx='16' cy='20' r='11.2' fill='none' stroke='#3c0c06' stroke-width='.4' opacity='.5'/>
+<circle cx='20.4' cy='24.6' r='1.5' fill='#f2ead8' opacity='.35'/>
+<circle cx='22.6' cy='22.2' r='.8' fill='#f2ead8' opacity='.3'/>
+</g>
+
+<g>
+<circle cx='49' cy='20.4' r='10.6' fill='#6d450c'/>
+<circle cx='49' cy='20.4' r='10.6' fill='url(#magnets-yellow)'/>
+<circle cx='49' cy='20.4' r='9.4' fill='none' stroke='url(#magnets-rim)' stroke-width='1.2'/>
+<ellipse cx='45.6' cy='16.2' rx='4.2' ry='2.8' fill='#ffffff' opacity='.5' filter='url(#magnets-blur)' transform='rotate(-38 45.6 16.2)'/>
+<ellipse cx='45.2' cy='15.8' rx='2' ry='1.1' fill='#ffffff' opacity='.85' transform='rotate(-38 45.2 15.8)'/>
+<path d='M41.8,27.2 A8 8 0 0 0 56.2,26.2' stroke='#ffe3a0' stroke-width='.75' fill='none' opacity='.4'/>
+<circle cx='49' cy='20.4' r='10.6' fill='none' stroke='#4c2d05' stroke-width='.4' opacity='.5'/>
+<path d='M52.6,25.2 l2,-.6' stroke='#6b4a12' stroke-width='.4' opacity='.4'/>
+<circle cx='54.4' cy='22.4' r='.7' fill='#f7efd9' opacity='.35'/>
+</g>
+
+<g>
+<circle cx='82' cy='19.6' r='11.4' fill='#0d302c'/>
+<circle cx='82' cy='19.6' r='11.4' fill='url(#magnets-teal)'/>
+<circle cx='82' cy='19.6' r='10.2' fill='none' stroke='url(#magnets-rim)' stroke-width='1.3'/>
+<ellipse cx='78.2' cy='15' rx='4.8' ry='3.2' fill='#ffffff' opacity='.5' filter='url(#magnets-blur)' transform='rotate(-38 78.2 15)'/>
+<ellipse cx='77.6' cy='14.4' rx='2.3' ry='1.2' fill='#ffffff' opacity='.85' transform='rotate(-38 77.6 14.4)'/>
+<path d='M74.4,27.2 A8.6 8.6 0 0 0 90,26' stroke='#9ad8ce' stroke-width='.8' fill='none' opacity='.35'/>
+<circle cx='82' cy='19.6' r='11.4' fill='none' stroke='#08211e' stroke-width='.4' opacity='.5'/>
+<circle cx='86.6' cy='24' r='1.2' fill='#f2ead8' opacity='.35'/>
+<path d='M84.6,26.4 l1.8,.4' stroke='#0a2a26' stroke-width='.4' opacity='.4'/>
+</g>
+
+<g>
+<circle cx='115' cy='20.6' r='10.2' fill='#6d634c'/>
+<circle cx='115' cy='20.6' r='10.2' fill='url(#magnets-bone)'/>
+<circle cx='115' cy='20.6' r='9.1' fill='none' stroke='url(#magnets-rim)' stroke-width='1.2'/>
+<ellipse cx='111.8' cy='16.6' rx='4' ry='2.7' fill='#ffffff' opacity='.6' filter='url(#magnets-blur)' transform='rotate(-38 111.8 16.6)'/>
+<ellipse cx='111.4' cy='16.2' rx='1.9' ry='1' fill='#ffffff' opacity='.9' transform='rotate(-38 111.4 16.2)'/>
+<path d='M108.6,27 A7.7 7.7 0 0 0 122.2,26.2' stroke='#fffdf4' stroke-width='.7' fill='none' opacity='.4'/>
+<circle cx='115' cy='20.6' r='10.2' fill='none' stroke='#57503d' stroke-width='.4' opacity='.5'/>
+<path d='M118.4,25.4 q1.4,.4 2.4,-.2' stroke='#8b8167' stroke-width='.35' fill='none' opacity='.6'/>
+<g fill='#f7f2e4' opacity='.45'><circle cx='106.4' cy='27.8' r='.3'/><circle cx='108' cy='29.4' r='.22'/><circle cx='104.6' cy='29.6' r='.24'/></g>
+</g>
+</svg>

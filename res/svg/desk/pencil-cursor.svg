@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+<defs>
+<linearGradient id="pencil-cursor-body" x1="0" y1="-3" x2="0" y2="3" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe285"/><stop offset=".33" stop-color="#f7c733"/><stop offset=".34" stop-color="#e9b023"/><stop offset=".66" stop-color="#d69813"/><stop offset=".67" stop-color="#bf830b"/><stop offset="1" stop-color="#946405"/></linearGradient>
+<linearGradient id="pencil-cursor-wood" x1="0" y1="-3" x2="0" y2="3" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f7dcb3"/><stop offset="1" stop-color="#c4935a"/></linearGradient>
+<linearGradient id="pencil-cursor-fer" x1="0" y1="-3" x2="0" y2="3" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f4f5f7"/><stop offset=".5" stop-color="#a9adb4"/><stop offset="1" stop-color="#6c7078"/></linearGradient>
+</defs>
+<g transform="translate(1.7 1.7) rotate(45)" stroke="#2b1d0e" stroke-width=".65" stroke-linejoin="round">
+<path d="M9 -3 L30.6 -3 L30.6 3 L9 3 Z" fill="url(#pencil-cursor-body)"/>
+<path d="M0 0 L9 -3 L9 3 Z" fill="url(#pencil-cursor-wood)"/>
+<path d="M0 0 L3.3 -1.1 L3.3 1.1 Z" fill="#36363b" stroke="none"/>
+<path d="M9 -3 q.8 1 0 2 q.8 1 0 2 q.8 1 0 2" fill="none" stroke="#b8854d" stroke-width=".5"/>
+<rect x="30.6" y="-3.15" width="3.6" height="6.3" fill="url(#pencil-cursor-fer)"/>
+<path d="M31.8 -3.1 v6.2 M33 -3.1 v6.2" stroke="#5d6168" stroke-width=".45"/>
+<path d="M34.2 -3 h2 a1.9 3 0 0 1 0 6 h-2 Z" fill="#e98d97"/>
+</g>
+</svg>
